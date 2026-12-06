@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Belajar Ceria & Fun Thinkers PAUD (2-3 Tahun)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Pengaturan font dan dasar sentuhan */
+    * {
+      font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      background: radial-gradient(circle at 12% 10%, #FEF3C7 0%, transparent 32%),
+                  radial-gradient(circle at 88% 18%, #DBEAFE 0%, transparent 30%),
+                  radial-gradient(circle at 50% 90%, #FCE7F3 0%, transparent 36%),
+                  #FFFBF2;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Halus */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen { display: none; animation: fadeIn 0.28s ease-out; }
+    .screen.active { display: block; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg) scale(0.8); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      z-index: 60;
+      pointer-events: none;
+      border-radius: 4px;
+      animation: confettiFall 1.35s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
+
+    /* Bingkai Stiker Buku Cerita & Foto Montessori */
+    .sticker-medallion {
+      background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FFF7ED 62%, #FFEDD5 100%);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.9), 0 6px 14px rgba(249, 115, 22, 0.14);
+    }
+    .emoji-sticker {
+      filter: drop-shadow(0 6px 6px rgba(15, 23, 42, 0.16));
+    }
+    .montessori-photo-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .montessori-photo-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .montessori-photo-img.loaded {
+      opacity: 1;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.38s ease-in-out; }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop { animation: popBounce 0.35s ease-out; }
+
+    /* Efek tombol 3D ramah anak */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    /* 3D Flip untuk Fun Thinkers & Memory Card */
+    .perspective-800 { perspective: 800px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+    /* Efek Bayangan Hitam untuk Tebak Bayangan */
+    .shadow-silhouette {
+      filter: brightness(0);
+      opacity: 0.88;
+    }
+
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER UTAMA -->
+  <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-400 text-white px-4 py-3 shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto flex justify-between items-center gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="goHomeSafe()">
+        <!-- Maskot Mini SVG Beruang Ceria -->
+        <svg class="w-10 h-10 shrink-0 drop-shadow" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="16" cy="18" r="10" fill="#B45309"/>
+          <circle cx="16" cy="18" r="5" fill="#FDE68A"/>
+          <circle cx="48" cy="18" r="10" fill="#B45309"/>
+          <circle cx="48" cy="18" r="5" fill="#FDE68A"/>
+          <circle cx="32" cy="35" r="22" fill="#D97706"/>
+          <ellipse cx="32" cy="41" rx="11" ry="8.5" fill="#FEF3C7"/>
+          <circle cx="24" cy="31" r="3" fill="#1E293B"/>
+          <circle cx="25" cy="30" r="1" fill="#FFFFFF"/>
+          <circle cx="40" cy="31" r="3" fill="#1E293B"/>
+          <circle cx="41" cy="30" r="1" fill="#FFFFFF"/>
+          <circle cx="18" cy="37" r="3.2" fill="#FB7185" opacity="0.65"/>
+          <circle cx="46" cy="37" r="3.2" fill="#FB7185" opacity="0.65"/>
+          <ellipse cx="32" cy="38" rx="3.5" ry="2.5" fill="#1E293B"/>
+          <path d="M28 43 Q32 47 36 43" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="truncate">
+          <h1 class="text-base sm:text-xl font-black leading-tight tracking-tight truncate">Belajar Ceria PAUD</h1>
+          <p class="text-[10px] sm:text-xs text-orange-100 font-bold -mt-0.5 truncate">42 Modul • EYFS & Montessori</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Sakelar Mode Visual: Foto Nyata (Montessori) vs Ilustrasi -->
+        <button id="btn-visual-toggle" onclick="toggleVisualMode()" class="bg-white/20 hover:bg-white/30 border-2 border-white/70 rounded-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-extrabold transition active:scale-95 flex items-center gap-1" title="Ganti Mode Foto Nyata / Ilustrasi">
+          <span>📷</span> <span class="hidden sm:inline">Foto</span>
+        </button>
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 border-2 border-white/60 rounded-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-extrabold transition active:scale-95" title="Suara Aktif/Mati">
+          🔊
+        </button>
+        <button onclick="openParentGate()" class="bg-white/20 hover:bg-white/30 border-2 border-white rounded-full px-3 py-1.5 text-xs sm:text-sm font-extrabold transition active:scale-95 flex items-center gap-1">
+          <span>🔒</span> <span class="hidden xs:inline sm:inline">Orang Tua</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-5 pb-12">
+
+    <!-- 1. LAYAR PILIH PROFIL -->
+    <section id="screen-profiles" class="screen active">
+      <!-- Banner Ilustrasi Buku Cerita -->
+      <div class="relative overflow-hidden bg-gradient-to-r from-sky-100 via-amber-50 to-rose-100 border-2 border-white rounded-3xl p-4 sm:p-5 mb-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+          <div class="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
+            <!-- Ilustrasi SVG Maskot Bimo di Pelangi -->
+            <svg class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 animate-float drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M10 68 A40 40 0 0 1 90 68" fill="none" stroke="#F87171" stroke-width="6" stroke-linecap="round"/>
+              <path d="M16 68 A34 34 0 0 1 84 68" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+              <path d="M22 68 A28 28 0 0 1 78 68" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round"/>
+              <path d="M28 68 A22 22 0 0 1 72 68" fill="none" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="22" cy="70" r="11" fill="#FFFFFF"/>
+              <circle cx="34" cy="72" r="9" fill="#FFFFFF"/>
+              <circle cx="78" cy="70" r="11" fill="#FFFFFF"/>
+              <circle cx="66" cy="72" r="9" fill="#FFFFFF"/>
+              <circle cx="36" cy="40" r="9" fill="#B45309"/>
+              <circle cx="36" cy="40" r="4.5" fill="#FDE68A"/>
+              <circle cx="64" cy="40" r="9" fill="#B45309"/>
+              <circle cx="64" cy="40" r="4.5" fill="#FDE68A"/>
+              <circle cx="50" cy="55" r="20" fill="#D97706"/>
+              <ellipse cx="50" cy="61" rx="10" ry="7.5" fill="#FEF3C7"/>
+              <circle cx="43" cy="51" r="2.8" fill="#1E293B"/>
+              <circle cx="44" cy="50" r="1" fill="#FFFFFF"/>
+              <circle cx="57" cy="51" r="2.8" fill="#1E293B"/>
+              <circle cx="58" cy="50" r="1" fill="#FFFFFF"/>
+              <circle cx="37" cy="57" r="3" fill="#FB7185" opacity="0.65"/>
+              <circle cx="63" cy="57" r="3" fill="#FB7185" opacity="0.65"/>
+              <ellipse cx="50" cy="58" rx="3.2" ry="2.2" fill="#1E293B"/>
+              <path d="M46 63 Q50 67 54 63" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+              <polygon points="84,18 86,23 91,24 87,27 88,32 84,29 80,32 81,27 77,24 82,23" fill="#FACC15"/>
+              <polygon points="16,22 17.5,26 21.5,27 18.5,29.5 19.5,33.5 16,31 12.5,33.5 13.5,29.5 10.5,27 14.5,26" fill="#F472B6"/>
+            </svg>
+            <div>
+              <span class="inline-block bg-white/80 text-orange-600 text-[11px] font-black px-3 py-1 rounded-full mb-1.5 shadow-xs">✨ Usia 2–3 Tahun • Mode Foto Montessori & Ilustrasi</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-800 leading-tight">Siapa yang mau bermain?</h2>
+              <p id="profile-subtitle" class="text-slate-600 font-semibold text-sm sm:text-base mt-0.5">Ketuk gambar profilmu untuk mulai petualangan!</p>
+            </div>
+          </div>
+          <div class="flex justify-center sm:justify-end shrink-0">
+            <button id="btn-manage-profiles" onclick="toggleManageMode()" class="bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-extrabold px-4 py-2 rounded-full text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center gap-1.5">
+              <span>⚙️</span> <span>Kelola Profil</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Info Mode Kelola -->
+      <div id="manage-banner" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-800 rounded-2xl px-4 py-2.5 text-center text-xs sm:text-sm font-extrabold mb-4">
+        🔧 Mode Kelola Aktif — Pilih tombol ✏️ Edit atau 🗑️ Hapus pada profil anak.
+      </div>
+
+      <div id="profile-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 2. LAYAR MENU UTAMA (3 MODE, 42 VARIAN) -->
+    <section id="screen-menu" class="screen">
+      <!-- Info Profil Aktif -->
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5 bg-white p-3 rounded-3xl shadow-sm border-2 border-orange-100">
+        <button onclick="showScreen('screen-profiles')" class="flex items-center gap-2 bg-orange-50 hover:bg-orange-100 px-4 py-2 rounded-full font-extrabold text-slate-700 transition active:scale-95">
+          <span id="menu-avatar" class="text-2xl">🐻</span>
+          <span id="menu-name" class="text-base">Adik</span>
+          <span class="text-xs text-orange-500 font-bold ml-1">(Ganti)</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="menu-visual-pill" onclick="toggleVisualMode()" class="cursor-pointer text-xs font-extrabold px-3 py-1.5 rounded-full border transition bg-emerald-50 text-emerald-700 border-emerald-200">
+            📷 Mode Foto Nyata
+          </span>
+          <div class="flex items-center gap-1.5 bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200">
+            <span class="text-lg">⭐</span>
+            <span id="menu-stars" class="text-base sm:text-lg font-black text-amber-600">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigasi 3 Mode -->
+      <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-slate-200/80 p-1.5 rounded-3xl mb-6">
+        <button id="tab-quiz" onclick="switchMenuTab('quiz')" class="py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all bg-white text-orange-600 shadow-sm">
+          🎯 Tebak Cepat <span class="hidden sm:inline">(18)</span>
+        </button>
+        <button id="tab-ft" onclick="switchMenuTab('ft')" class="py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all text-slate-600 hover:text-slate-800">
+          🧩 Fun Thinkers <span class="hidden sm:inline">(16)</span>
+        </button>
+        <button id="tab-mini" onclick="switchMenuTab('mini')" class="py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all text-slate-600 hover:text-slate-800">
+          🎲 Mini-Game <span class="hidden sm:inline">(8)</span>
+        </button>
+      </div>
+
+      <!-- Grid Kartu Modul -->
+      <div id="menu-quiz" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4"></div>
+      <div id="menu-ft" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4 hidden"></div>
+      <div id="menu-mini" class="grid grid-cols-1 sm:grid-cols-2 gap-4 hidden"></div>
+    </section>
+
+    <!-- 3. LAYAR MODE 1: TEBAK CEPAT -->
+    <section id="screen-quiz" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white hover:bg-slate-100 text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200 active:scale-95">⬅ Menu</button>
+        <span id="quiz-badge" class="text-sm font-extrabold text-teal-700 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200">Warna</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="quiz-stars">0</span></div>
+      </div>
+
+      <div onclick="speakQuizPrompt()" class="bg-white border-4 border-orange-200 rounded-3xl p-5 text-center shadow-sm mb-6 cursor-pointer active:scale-[0.99] transition">
+        <p id="quiz-prompt" class="text-xl sm:text-2xl font-black text-slate-800">Mana warna Merah?</p>
+        <p class="text-xs sm:text-sm text-orange-500 font-bold mt-1.5">🔊 Ketuk kotak ini untuk dengar suara lagi</p>
+      </div>
+
+      <div id="quiz-choices" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      <div id="quiz-feedback" class="text-center text-xl sm:text-2xl font-black mt-6 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 4. LAYAR MODE 2: FUN THINKERS (2x2) -->
+    <section id="screen-ft" class="screen">
+      <div class="flex justify-between items-center mb-3">
+        <button onclick="showScreen('screen-menu')" class="bg-white hover:bg-slate-100 text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200 active:scale-95">⬅ Menu</button>
+        <span id="ft-badge" class="text-sm font-extrabold text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">Fun Thinkers</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="ft-stars">0</span></div>
+      </div>
+
+      <!-- Banner Instruksi -->
+      <div id="ft-instruction" onclick="speakFtInstruction()" class="bg-orange-50 border-2 border-orange-300 rounded-2xl px-4 py-3 text-center font-extrabold text-slate-800 text-sm sm:text-base mb-4 cursor-pointer shadow-sm">
+        1️⃣ Ketuk salah satu keping soal di bawah!
+      </div>
+
+      <!-- Tray Keping Soal 1-4 -->
+      <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2">Keping Soal (Ketuk untuk memilih):</div>
+      <div id="tiles-tray" class="grid grid-cols-4 gap-2.5 sm:gap-3 mb-5"></div>
+
+      <!-- Papan Match-Frame 2x2 + Pola Kunci -->
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-center gap-5">
+        <div class="bg-slate-800 p-3.5 sm:p-4 rounded-3xl w-full max-w-[340px] shadow-xl">
+          <div id="frame-grid" class="grid grid-cols-2 gap-3 perspective-800"></div>
+        </div>
+
+        <div class="bg-white p-4 rounded-3xl shadow-sm border-2 border-slate-100 text-center w-full max-w-[220px]">
+          <div class="font-black text-slate-800 text-sm">🎯 Pola Kunci</div>
+          <div class="text-xs text-slate-500 font-semibold mt-0.5 mb-3">Balik bingkai & cocokkan polanya!</div>
+          <div id="key-grid" class="grid grid-cols-2 gap-1.5 w-28 h-28 mx-auto bg-slate-800 p-1.5 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-wrap justify-center gap-3 mt-5">
+        <button id="btn-flip" onclick="toggleFlip()" disabled class="btn-3d bg-teal-500 hover:bg-teal-600 disabled:bg-slate-300 text-white font-black px-7 py-3.5 rounded-full text-base sm:text-lg shadow-[0_5px_0_#0F766E] disabled:shadow-[0_4px_0_#94A3B8]">
+          🔄 Balik Bingkai!
+        </button>
+        <button id="btn-ft-next" onclick="startBoard(ftModule)" class="hidden btn-3d bg-orange-500 hover:bg-orange-600 text-white font-black px-7 py-3.5 rounded-full text-base sm:text-lg shadow-[0_5px_0_#C2410C]">
+          🎲 Papan Baru
+        </button>
+      </div>
+      <div id="ft-feedback" class="text-center text-lg sm:text-xl font-black mt-4 min-h-[32px]"></div>
+    </section>
+
+    <!-- 5. LAYAR MODE 3A: CARI PASANGAN (MEMORY CARD) -->
+    <section id="screen-memory" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <div class="flex gap-1.5 bg-slate-200 p-1 rounded-full">
+          <button id="mem-lvl-2x2" onclick="startMemory(4)" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white text-teal-700 shadow-sm">2×2 (Mudah)</button>
+          <button id="mem-lvl-3x2" onclick="startMemory(6)" class="px-3 py-1 rounded-full text-xs font-extrabold text-slate-600">3×2 (Seru)</button>
+        </div>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="mem-stars">0</span></div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h3 class="text-xl font-black text-slate-800">🃏 Cari 2 Gambar yang Sama!</h3>
+        <p id="mem-theme-label" class="text-sm font-bold text-teal-600">Tema: Hewan Lucu</p>
+      </div>
+
+      <div id="memory-grid" class="grid gap-3.5 max-w-md mx-auto perspective-800"></div>
+      <div id="mem-feedback" class="text-center text-xl font-black text-emerald-600 mt-5 min-h-[32px]"></div>
+      <div class="text-center mt-3">
+        <button id="btn-mem-next" onclick="startMemory(memSize)" class="hidden btn-3d bg-orange-500 text-white font-black px-7 py-3 rounded-full shadow-[0_5px_0_#C2410C]">🎲 Main Lagi</button>
+      </div>
+    </section>
+
+    <!-- 6. LAYAR MODE 3B: BESAR ATAU KECIL -->
+    <section id="screen-size" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-purple-700 bg-purple-50 px-3.5 py-1.5 rounded-full border border-purple-200">Besar vs Kecil</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="size-stars">0</span></div>
+      </div>
+
+      <div onclick="speakSizePrompt()" class="bg-white border-4 border-purple-200 rounded-3xl p-5 text-center shadow-sm mb-6 cursor-pointer">
+        <p id="size-prompt" class="text-xl sm:text-2xl font-black text-slate-800">Mana yang lebih BESAR?</p>
+        <p class="text-xs sm:text-sm text-purple-500 font-bold mt-1">🔊 Ketuk untuk dengar suara lagi</p>
+      </div>
+
+      <div id="size-choices" class="grid grid-cols-2 gap-4 sm:gap-6 max-w-xl mx-auto"></div>
+      <div id="size-feedback" class="text-center text-xl sm:text-2xl font-black mt-6 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 7. LAYAR MODE 3C: TEBAK BAYANGAN CEPAT -->
+    <section id="screen-shadow" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-slate-700 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-300">Tebak Bayangan</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="shadow-stars">0</span></div>
+      </div>
+
+      <div onclick="speakShadowPrompt()" class="bg-white border-4 border-slate-200 rounded-3xl p-5 text-center shadow-sm mb-6 cursor-pointer max-w-md mx-auto">
+        <p class="text-base sm:text-lg font-extrabold text-slate-600 mb-2">Bayangan siapakah ini? 🔊</p>
+        <div id="shadow-target" class="text-8xl leading-none py-2 shadow-silhouette">🐘</div>
+      </div>
+
+      <div id="shadow-choices" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto"></div>
+      <div id="shadow-feedback" class="text-center text-xl sm:text-2xl font-black mt-6 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 8. LAYAR MODE 3D: PAPAN SUARA BEBAS (EKSPLORASI) -->
+    <section id="screen-soundboard" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">Papan Suara Bebas</span>
+        <div class="w-16"></div>
+      </div>
+
+      <div class="flex justify-center gap-2 mb-5 flex-wrap">
+        <button id="sb-tab-hewan" onclick="renderSoundboard('hewan')" class="px-4 py-2 rounded-full font-extrabold text-sm bg-orange-500 text-white shadow-sm">🐾 Hewan</button>
+        <button id="sb-tab-kendaraan" onclick="renderSoundboard('kendaraan')" class="px-4 py-2 rounded-full font-extrabold text-sm bg-white text-slate-600 border border-slate-200">🚗 Kendaraan</button>
+        <button id="sb-tab-buah" onclick="renderSoundboard('buah')" class="px-4 py-2 rounded-full font-extrabold text-sm bg-white text-slate-600 border border-slate-200">🍓 Buah</button>
+        <button id="sb-tab-alam" onclick="renderSoundboard('alam')" class="px-4 py-2 rounded-full font-extrabold text-sm bg-white text-slate-600 border border-slate-200">🌦️ Alam</button>
+        <button id="sb-tab-musik" onclick="renderSoundboard('musik')" class="px-4 py-2 rounded-full font-extrabold text-sm bg-white text-slate-600 border border-slate-200">🎵 Musik</button>
+        <button id="sb-tab-laut" onclick="renderSoundboard('laut')" class="px-4 py-2 rounded-full font-extrabold text-sm bg-white text-slate-600 border border-slate-200">🐠 Laut</button>
+      </div>
+
+      <div id="soundboard-grid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto"></div>
+      <div id="sb-caption" class="text-center text-lg sm:text-xl font-black text-orange-600 mt-5 min-h-[32px]">Ketuk gambar mana saja untuk mendengar suaranya! 🔊</div>
+    </section>
+
+    <!-- 8B. LAYAR MODE 3E: CARI YANG BERBEDA (ODD ONE OUT - MONTESSORI) -->
+    <section id="screen-odd" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-rose-700 bg-rose-50 px-3.5 py-1.5 rounded-full border border-rose-200">🔍 Cari yang Berbeda</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="odd-stars">0</span></div>
+      </div>
+
+      <div onclick="speakOddPrompt()" class="bg-white border-4 border-rose-200 rounded-3xl p-5 text-center shadow-sm mb-6 cursor-pointer">
+        <p id="odd-prompt" class="text-xl sm:text-2xl font-black text-slate-800">Mana gambar yang BERBEDA sendiri?</p>
+        <p class="text-xs sm:text-sm text-rose-500 font-bold mt-1">🔊 Ketuk untuk dengar suara lagi</p>
+      </div>
+
+      <div id="odd-choices" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto"></div>
+      <div id="odd-feedback" class="text-center text-lg sm:text-xl font-black mt-6 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 8C. LAYAR MODE 3F: LANJUTKAN POLA ABAB (EYFS EARLY MATH) -->
+    <section id="screen-pattern" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">🔴🔵 Pola ABAB</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="pattern-stars">0</span></div>
+      </div>
+
+      <div onclick="speakPatternPrompt()" class="bg-white border-4 border-indigo-200 rounded-3xl p-5 text-center shadow-sm mb-6 cursor-pointer">
+        <p class="text-base sm:text-lg font-extrabold text-slate-600 mb-3">Gambar apa selanjutnya? 🔊</p>
+        <div id="pattern-seq" class="flex justify-center items-center gap-2 sm:gap-4 text-5xl sm:text-6xl"></div>
+      </div>
+
+      <div id="pattern-choices" class="grid grid-cols-2 gap-4 sm:gap-6 max-w-md mx-auto"></div>
+      <div id="pattern-feedback" class="text-center text-lg sm:text-xl font-black mt-6 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 8D. LAYAR MODE 3G: PILAH KERANJANG (SORTING - MONTESSORI) -->
+    <section id="screen-sorting" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">🧺 Pilah Keranjang</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="sorting-stars">0</span></div>
+      </div>
+
+      <div onclick="speakSortingPrompt()" class="bg-white border-4 border-emerald-200 rounded-3xl p-5 text-center shadow-sm mb-6 cursor-pointer max-w-md mx-auto flex flex-col items-center">
+        <p id="sorting-prompt" class="text-base sm:text-lg font-extrabold text-slate-600 mb-3">Masukkan ke keranjang yang tepat! 🔊</p>
+        <div id="sorting-item-wrap" class="flex items-center justify-center"></div>
+        <div id="sorting-item-name" class="text-lg font-black text-slate-800 mt-2">Apel</div>
+      </div>
+
+      <div id="sorting-baskets" class="grid grid-cols-2 gap-4 max-w-xl mx-auto"></div>
+      <div id="sorting-feedback" class="text-center text-lg sm:text-xl font-black mt-6 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 8E. LAYAR MODE 3H: HITUNG & KETUK 1-5 (1-TO-1 CORRESPONDENCE) -->
+    <section id="screen-counting" class="screen">
+      <div class="flex justify-between items-center mb-4">
+        <button onclick="showScreen('screen-menu')" class="bg-white text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Menu</button>
+        <span class="text-sm font-extrabold text-amber-700 bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200">🖐️ Hitung & Ketuk</span>
+        <div class="bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200 font-black text-amber-600">⭐ <span id="counting-stars">0</span></div>
+      </div>
+
+      <div class="bg-white border-4 border-amber-200 rounded-3xl p-5 text-center shadow-sm mb-6">
+        <p id="counting-instruction" class="text-lg sm:text-xl font-black text-slate-800 mb-4">Ketuk satu per satu untuk menghitung!</p>
+        <div id="counting-objects" class="flex flex-wrap justify-center gap-3 sm:gap-4 min-h-[96px] items-center"></div>
+        <div id="counting-progress" class="text-sm font-extrabold text-amber-600 mt-3">Terhitung: 0</div>
+      </div>
+
+      <div id="counting-choices-wrap" class="hidden">
+        <p class="text-center text-base font-black text-slate-700 mb-3">Jadi ada berapa semuanya? Pilih angkanya!</p>
+        <div id="counting-choices" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto"></div>
+      </div>
+      <div id="counting-feedback" class="text-center text-lg sm:text-xl font-black mt-5 min-h-[36px] text-emerald-600"></div>
+    </section>
+
+    <!-- 9. DASHBOARD ANALISIS ORANG TUA -->
+    <section id="screen-parent" class="screen">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <button onclick="showScreen('screen-profiles')" class="bg-white hover:bg-slate-100 text-slate-700 font-extrabold px-4 py-2 rounded-full shadow-sm border border-slate-200">⬅ Tutup Dashboard</button>
+        <h2 class="text-lg sm:text-xl font-black text-slate-800">📊 Area Orang Tua</h2>
+      </div>
+
+      <!-- Pengaturan Mode Visual (Montessori vs Ilustrasi) -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-emerald-100 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+            <span>🖼️</span> <span>Mode Visual Pembelajaran (Prinsip Montessori & EYFS)</span>
+          </div>
+          <p class="text-xs text-slate-500 font-semibold mt-0.5">
+            <b>Foto Nyata</b> disarankan untuk objek konkret (hewan, buah, sayur, kendaraan); otomatis kembali ke <b>Ilustrasi</b> jika offline.
+          </p>
+        </div>
+        <div class="flex gap-1.5 bg-slate-100 p-1 rounded-2xl shrink-0">
+          <button id="parent-mode-photo" onclick="setVisualMode('photo')" class="px-3.5 py-2 rounded-xl text-xs font-black transition">📷 Foto Nyata</button>
+          <button id="parent-mode-illus" onclick="setVisualMode('illustration')" class="px-3.5 py-2 rounded-xl text-xs font-black transition">🎨 Ilustrasi</button>
+        </div>
+      </div>
+
+      <!-- Tab Dashboard Orang Tua: Analisis vs Rujukan Kurikulum -->
+      <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-3xl mb-5">
+        <button id="ptab-analytics" onclick="switchParentTab('analytics')" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-orange-600 shadow-sm transition">
+          📈 Analisis Progres Profil
+        </button>
+        <button id="ptab-curriculum" onclick="switchParentTab('curriculum')" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-800 transition">
+          📚 Rujukan Kurikulum 2–3 Thn
+        </button>
+      </div>
+
+      <div id="analytics-container" class="space-y-6"></div>
+      <div id="curriculum-container" class="hidden space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: TAMBAH / EDIT PROFIL -->
+  <div id="modal-add" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
+      <h3 id="modal-profile-title" class="text-xl font-black text-slate-800 mb-3">Tambah Profil Anak</h3>
+      <input type="text" id="input-name" maxlength="16" placeholder="Nama panggilan anak..." class="w-full px-4 py-3 border-2 border-slate-200 focus:border-orange-400 rounded-2xl text-center font-bold text-lg outline-none mb-4">
+      <p class="text-xs font-bold text-slate-500 mb-2">Pilih Avatar Lucu:</p>
+      <div id="avatar-picker" class="grid grid-cols-4 gap-2 mb-5"></div>
+      <button id="modal-profile-submit" onclick="saveProfile()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-black py-3 rounded-full shadow-md active:scale-95 transition">Simpan Profil</button>
+      <button onclick="closeModals()" class="mt-3 text-sm font-bold text-slate-400 hover:text-slate-600">Batal</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PARENT GATE -->
+  <div id="modal-gate" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
+      <div class="text-4xl mb-2">🔒</div>
+      <h3 class="text-xl font-black text-slate-800">Area Orang Tua</h3>
+      <p class="text-xs text-slate-500 font-semibold mb-3">Jawab soal berikut untuk membuka laporan progres</p>
+      <p id="gate-q" class="text-2xl font-black text-orange-600 mb-3">Berapa 3 × 4 ?</p>
+      <input type="number" id="gate-ans" placeholder="Ketik jawaban..." class="w-full px-4 py-3 border-2 border-slate-200 focus:border-orange-400 rounded-2xl text-center font-bold text-lg outline-none mb-2">
+      <p id="gate-error" class="text-xs font-bold text-red-500 min-h-[18px] mb-3"></p>
+      <button onclick="checkGate()" class="w-full bg-teal-500 hover:bg-teal-600 text-white font-black py-3 rounded-full shadow-md active:scale-95 transition">Masuk Dashboard</button>
+      <button onclick="closeModals()" class="mt-3 text-sm font-bold text-slate-400 hover:text-slate-600">Batal</button>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI KUSTOM -->
+  <div id="modal-confirm" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
+      <div id="confirm-icon" class="text-5xl mb-2">⚠️</div>
+      <h3 id="confirm-title" class="text-lg font-black text-slate-800 mb-2">Konfirmasi</h3>
+      <p id="confirm-msg" class="text-sm text-slate-600 font-semibold mb-5"></p>
+      <div class="flex gap-3">
+        <button onclick="closeModals()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold py-2.5 rounded-full">Batal</button>
+        <button id="confirm-ok-btn" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-extrabold py-2.5 rounded-full">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-full font-bold text-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <!-- WADAH KONFETI PERAYAAN -->
+  <div id="confetti-container" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
+
+<script>
+/* ==========================================================================
+   1. KONFIGURASI DATA & BANK SOAL (42 VARIAN MODUL • EYFS & MONTESSORI)
+   ========================================================================== */
+const STORAGE_KEY = 'belajar_ceria_paud_24v1';
+const PHOTO_CACHE_KEY = 'belajar_ceria_photo_cache_v1';
+const AVATARS = ['🐻', '🐱', '🐰', '🦁', '🐼', '🦊', '🐸', '🦄'];
+
+/* ==========================================================================
+   1B. MESIN FOTO NYATA MONTESSORI (WIKIPEDIA REST API + CACHE + FALLBACK)
+   ========================================================================== */
+const PHOTO_WIKI_MAP = {
+  // Hewan Darat
+  '🐱':'Cat', '🐶':'Dog', '🐮':'Cattle', '🦆':'Duck', '🐘':'Elephant',
+  '🦁':'Lion', '🐸':'Frog', '🐔':'Chicken', '🐵':'Monkey', '🐰':'Rabbit',
+  '🐑':'Sheep', '🐻':'Brown_bear', '🐼':'Giant_panda', '🦒':'Giraffe',
+  '🐪':'Camel', '🐧':'Penguin', '🐦':'Bird', '🐭':'House_mouse', '🐢':'Turtle',
+  // Buah-buahan
+  '🍎':'Apple', '🍌':'Banana', '🍉':'Watermelon', '🍇':'Grape',
+  '🍊':'Orange_(fruit)', '🍓':'Strawberry', '🥭':'Mango', '🍍':'Pineapple', '🍐':'Pear',
+  // Sayuran
+  '🥕':'Carrot', '🥦':'Broccoli', '🌽':'Maize', '🍅':'Tomato', '🍆':'Eggplant', '🥔':'Potato',
+  // Kendaraan
+  '🚗':'Car', '✈️':'Airplane', '🚢':'Ship', '🚂':'Steam_locomotive',
+  '🚲':'Bicycle', '🚌':'Bus', '🚚':'Truck', '🚁':'Helicopter',
+  '🚓':'Police_car', '🚒':'Fire_engine', '🚀':'Rocket', '🚜':'Tractor',
+  // Serangga
+  '🦋':'Butterfly', '🐝':'Honey_bee', '🐜':'Ant', '🐞':'Coccinellidae',
+  '🐌':'Snail', '🕷️':'Spider', '🐛':'Caterpillar', '🦗':'Grasshopper',
+  // Hewan Laut
+  '🐠':'Clownfish', '🐟':'Fish', '🐳':'Whale', '🐙':'Octopus', '🦀':'Crab',
+  '🐬':'Dolphin', '🪼':'Jellyfish', '🦐':'Shrimp',
+  // Alam & Cuaca
+  '☀️':'Sun', '🌧️':'Rain', '☁️':'Cloud', '🌈':'Rainbow', '🌙':'Moon', '🌳':'Tree', '🌸':'Flower', '🌊':'Ocean',
+  // Makanan Sehat
+  '🍞':'Bread', '🥛':'Milk', '🥚':'Egg_as_food', '🧀':'Cheese', '🍰':'Cake',
+  '🍚':'Rice', '🍲':'Soup', '🍦':'Ice_cream', '🍕':'Pizza', '🍩':'Doughnut', '🍯':'Honey', '🍋':'Lemon',
+  // Alat Musik
+  '🎸':'Guitar', '🥁':'Drum', '🎹':'Piano', '🎻':'Violin', '🎺':'Trumpet', '🔔':'Bell',
+  // Benda Konkret Sehari-hari
+  '⚽':'Association_football', '☂️':'Umbrella', '☔':'Umbrella', '👟':'Sneakers',
+  '🧢':'Baseball_cap', '🧥':'Jacket', '🎒':'Backpack', '🪑':'Chair', '📖':'Book', '🔑':'Key_(lock)'
+};
+
+let photoCache = {};
+try {
+  const savedCache = localStorage.getItem(PHOTO_CACHE_KEY);
+  if (savedCache) photoCache = JSON.parse(savedCache);
+} catch (e) {}
+
+const inflightPhotoFetches = {};
+
+function fetchMontessoriPhoto(emoji) {
+  if (photoCache[emoji]) return Promise.resolve(photoCache[emoji]);
+  const title = PHOTO_WIKI_MAP[emoji];
+  if (!title) return Promise.resolve(null);
+  if (inflightPhotoFetches[emoji]) return inflightPhotoFetches[emoji];
+
+  inflightPhotoFetches[emoji] = fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)
+    .then(res => (res.ok ? res.json() : null))
+    .then(json => {
+      const url = json && json.thumbnail && json.thumbnail.source ? json.thumbnail.source : null;
+      if (url) {
+        photoCache[emoji] = url;
+        try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(photoCache)); } catch (e) {}
+      }
+      return url;
+    })
+    .catch(() => null)
+    .finally(() => { delete inflightPhotoFetches[emoji]; });
+
+  return inflightPhotoFetches[emoji];
+}
+
+function hydratePhotos(rootEl) {
+  if (!isPhotoMode()) return;
+  const scope = rootEl || document;
+  scope.querySelectorAll('img[data-photo-emoji]').forEach(img => {
+    const emoji = img.dataset.photoEmoji;
+    if (!emoji || img.dataset.hydrated === '1') return;
+    img.dataset.hydrated = '1';
+
+    const applyUrl = (url) => {
+      if (!url) return;
+      img.onload = () => img.classList.add('loaded');
+      img.onerror = () => img.classList.remove('loaded');
+      img.src = url;
+    };
+
+    if (photoCache[emoji]) {
+      applyUrl(photoCache[emoji]);
+    } else {
+      fetchMontessoriPhoto(emoji).then(applyUrl);
+    }
+  });
+}
+
+function isPhotoMode() {
+  return !(data && data.settings && data.settings.visualMode === 'illustration');
+}
+
+// Render visual cerdas: Foto Nyata (Montessori) jika aktif & tersedia, dengan fallback emoji instan
+function renderSmartVisual(emoji, boxClass = 'w-28 h-28 rounded-3xl', emojiClass = 'text-7xl', altText = '') {
+  const usePhoto = isPhotoMode() && Boolean(PHOTO_WIKI_MAP[emoji]);
+  if (!usePhoto) {
+    return `
+      <div class="${boxClass} sticker-medallion flex items-center justify-center shrink-0">
+        <span class="${emojiClass} leading-none emoji-sticker">${emoji}</span>
+      </div>`;
+  }
+  const cachedSrc = photoCache[emoji] || '';
+  return `
+    <div class="${boxClass} montessori-photo-wrap sticker-medallion border-2 border-slate-100 shadow-sm flex items-center justify-center shrink-0">
+      <span class="${emojiClass} leading-none emoji-sticker">${emoji}</span>
+      <img
+        data-photo-emoji="${emoji}"
+        ${cachedSrc ? `src="${cachedSrc}" onload="this.classList.add('loaded')"` : ''}
+        alt="${altText || 'Foto'}"
+        loading="lazy"
+        decoding="async"
+        class="montessori-photo-img"
+      />
+    </div>`;
+}
+
+// Helper Ilustrasi SVG Kawaii untuk Warna, Bentuk, dan Efek Konfeti
+function renderColorSplashSVG(hex, isWhite) {
+  const stroke = isWhite ? '#CBD5E1' : 'rgba(0,0,0,0.08)';
+  const eyeColor = hex === '#1E293B' ? '#FFFFFF' : '#1E293B';
+  return `
+    <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M60 12 C74 12 80 24 92 28 C105 32 108 48 100 60 C108 74 100 94 84 98 C72 101 68 110 56 108 C42 106 34 98 24 90 C12 80 12 62 20 50 C14 36 24 22 38 22 C46 22 50 12 60 12 Z" fill="${hex}" stroke="${stroke}" stroke-width="3"/>
+      <ellipse cx="42" cy="36" rx="10" ry="6" transform="rotate(-25 42 36)" fill="#FFFFFF" opacity="0.45"/>
+      <circle cx="48" cy="58" r="4.2" fill="${eyeColor}"/>
+      <circle cx="72" cy="58" r="4.2" fill="${eyeColor}"/>
+      <circle cx="40" cy="66" r="4" fill="#FB7185" opacity="0.55"/>
+      <circle cx="80" cy="66" r="4" fill="#FB7185" opacity="0.55"/>
+      <path d="M53 67 Q60 74 67 67" fill="none" stroke="${eyeColor}" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>`;
+}
+
+function renderKawaiiShapeSVG(shapeInnerSvg) {
+  return `
+    <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 100 100" aria-hidden="true">
+      ${shapeInnerSvg}
+      <circle cx="40" cy="48" r="3.5" fill="#1E293B"/>
+      <circle cx="41" cy="47" r="1.2" fill="#FFFFFF"/>
+      <circle cx="60" cy="48" r="3.5" fill="#1E293B"/>
+      <circle cx="61" cy="47" r="1.2" fill="#FFFFFF"/>
+      <circle cx="33" cy="55" r="3.2" fill="#FFFFFF" opacity="0.45"/>
+      <circle cx="67" cy="55" r="3.2" fill="#FFFFFF" opacity="0.45"/>
+      <path d="M45 56 Q50 62 55 56" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`;
+}
+
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  if (!container) return;
+  const colors = ['#F97316', '#FACC15', '#22C55E', '#3B82F6', '#EC4899', '#A855F7'];
+  for (let i = 0; i < 24; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (Math.random() * 96 + 2) + 'vw';
+    piece.style.width = (Math.random() * 8 + 7) + 'px';
+    piece.style.height = (Math.random() * 8 + 7) + 'px';
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.animationDelay = (Math.random() * 0.25) + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 1650);
+  }
+}
+
+// Pemetaan 4 Domain Kurikulum Internasional (EYFS Inggris + Montessori Toddler)
+const CURRICULUM_DOMAINS = [
+  { key: 'bahasa', icon: '🗣️', title: 'Bahasa & Pra-Literasi', ref: 'EYFS Communication & Literacy', color: 'bg-sky-500' },
+  { key: 'logika', icon: '🧮', title: 'Pra-Matematika & Sensorial', ref: 'EYFS Math & Montessori Sensorial', color: 'bg-indigo-500' },
+  { key: 'dunia', icon: '🌍', title: 'Mengenal Dunia & Seni', ref: 'EYFS Understanding the World', color: 'bg-emerald-500' },
+  { key: 'mandiri', icon: '💛', title: 'Kemandirian & Sosial-Emosi', ref: 'Montessori Practical Life & PSED', color: 'bg-amber-500' }
+];
+
+// --- MODE 1: TEBAK CEPAT (18 KATEGORI) ---
+const QUIZ_META = [
+  { key:'warna', icon:'🎨', title:'Warna', sub:'10 warna cerah', border:'border-b-red-400', domain:'logika' },
+  { key:'hewan', icon:'🐱', title:'Hewan', sub:'10 hewan & suara', border:'border-b-amber-400', domain:'dunia', supportsPhoto:true },
+  { key:'bentuk', icon:'⭐', title:'Bentuk Dasar', sub:'8 bentuk SVG', border:'border-b-blue-400', domain:'logika' },
+  { key:'buah', icon:'🍓', title:'Buah-buahan', sub:'8 buah segar', border:'border-b-pink-400', domain:'bahasa', supportsPhoto:true },
+  { key:'sayur', icon:'🥕', title:'Sayuran', sub:'6 sayur sehat', border:'border-b-green-500', domain:'bahasa', supportsPhoto:true },
+  { key:'kendaraan', icon:'🚗', title:'Kendaraan', sub:'8 transportasi', border:'border-b-teal-500', domain:'dunia', supportsPhoto:true },
+  { key:'angka', icon:'🔢', title:'Angka 1–10', sub:'Berhitung buah', border:'border-b-purple-500', domain:'logika' },
+  { key:'tubuh', icon:'👀', title:'Anggota Tubuh', sub:'6 bagian tubuh', border:'border-b-orange-400', domain:'mandiri' },
+  { key:'alam', icon:'🌈', title:'Alam & Cuaca', sub:'7 benda alam', border:'border-b-sky-400', domain:'dunia', supportsPhoto:true },
+  { key:'emosi', icon:'😊', title:'Emosi', sub:'6 perasaan hati', border:'border-b-yellow-400', domain:'mandiri' },
+  { key:'huruf_vokal', icon:'🔤', title:'Huruf & Bunyi', sub:'10 huruf awal', border:'border-b-indigo-400', domain:'bahasa' },
+  { key:'pakaian', icon:'👕', title:'Pakaian', sub:'8 benda dipakai', border:'border-b-cyan-500', domain:'mandiri' },
+  { key:'rumah', icon:'🏠', title:'Benda di Rumah', sub:'8 benda sekitar', border:'border-b-amber-500', domain:'dunia' },
+  { key:'makanan', icon:'🍞', title:'Makanan Sehat', sub:'8 menu harian', border:'border-b-rose-400', domain:'mandiri', supportsPhoto:true },
+  { key:'serangga', icon:'🦋', title:'Serangga Kecil', sub:'8 hewan taman', border:'border-b-lime-500', domain:'dunia', supportsPhoto:true },
+  { key:'musik', icon:'🎵', title:'Alat Musik', sub:'6 bunyi & nada', border:'border-b-fuchsia-500', domain:'dunia', supportsPhoto:true },
+  { key:'laut', icon:'🐠', title:'Hewan Laut', sub:'8 satwa samudra', border:'border-b-blue-500', domain:'dunia', supportsPhoto:true },
+  { key:'kebiasaan', icon:'🪥', title:'Kebiasaan Baik', sub:'6 rutinitas mandiri', border:'border-b-emerald-500', domain:'mandiri' }
+];
+
+const QUIZ_DATA = {
+  warna: [
+    { id:'merah', label:'Merah', color:'#EF4444', prompt:'Mana warna Merah?' },
+    { id:'kuning', label:'Kuning', color:'#FACC15', prompt:'Mana warna Kuning?' },
+    { id:'biru', label:'Biru', color:'#3B82F6', prompt:'Mana warna Biru?' },
+    { id:'hijau', label:'Hijau', color:'#22C55E', prompt:'Mana warna Hijau?' },
+    { id:'oranye', label:'Oranye', color:'#F97316', prompt:'Mana warna Oranye?' },
+    { id:'ungu', label:'Ungu', color:'#A855F7', prompt:'Mana warna Ungu?' },
+    { id:'pink', label:'Pink', color:'#EC4899', prompt:'Mana warna Pink?' },
+    { id:'hitam', label:'Hitam', color:'#1E293B', prompt:'Mana warna Hitam?' },
+    { id:'putih', label:'Putih', color:'#FFFFFF', prompt:'Mana warna Putih?' },
+    { id:'cokelat', label:'Cokelat', color:'#92400E', prompt:'Mana warna Cokelat?' }
+  ],
+  hewan: [
+    { id:'kucing', label:'Kucing', emoji:'🐱', prompt:'Mana gambar Kucing? Meong!' },
+    { id:'anjing', label:'Anjing', emoji:'🐶', prompt:'Mana gambar Anjing? Guk guk!' },
+    { id:'sapi', label:'Sapi', emoji:'🐮', prompt:'Mana gambar Sapi? Mooo!' },
+    { id:'bebek', label:'Bebek', emoji:'🦆', prompt:'Mana gambar Bebek? Kwek kwek!' },
+    { id:'gajah', label:'Gajah', emoji:'🐘', prompt:'Mana gambar Gajah yang besar?' },
+    { id:'singa', label:'Singa', emoji:'🦁', prompt:'Mana gambar Singa? Roar!' },
+    { id:'katak', label:'Katak', emoji:'🐸', prompt:'Mana gambar Katak yang suka melompat?' },
+    { id:'ayam', label:'Ayam', emoji:'🐔', prompt:'Mana gambar Ayam? Kukuruyuk!' },
+    { id:'monyet', label:'Monyet', emoji:'🐵', prompt:'Mana gambar Monyet yang lucu?' },
+    { id:'kelinci', label:'Kelinci', emoji:'🐰', prompt:'Mana gambar Kelinci bertelinga panjang?' }
+  ],
+  bentuk: [
+    { id:'lingkaran', label:'Lingkaran', svg:'<circle cx="50" cy="50" r="42" fill="#EF4444"/>', prompt:'Ketuk bentuk Lingkaran!' },
+    { id:'kotak', label:'Kotak', svg:'<rect x="12" y="12" width="76" height="76" rx="8" fill="#3B82F6"/>', prompt:'Ketuk bentuk Kotak!' },
+    { id:'segitiga', label:'Segitiga', svg:'<polygon points="50,10 92,88 8,88" fill="#22C55E"/>', prompt:'Ketuk bentuk Segitiga!' },
+    { id:'bintang', label:'Bintang', svg:'<polygon points="50,8 61,36 92,38 68,58 76,88 50,70 24,88 32,58 8,38 39,36" fill="#FACC15"/>', prompt:'Ketuk bentuk Bintang!' },
+    { id:'hati', label:'Hati', svg:'<path d="M50 86 C20 65 8 46 8 30 C8 16 20 8 32 8 C41 8 47 14 50 20 C53 14 59 8 68 8 C80 8 92 16 92 30 C92 46 80 65 50 86 Z" fill="#EC4899"/>', prompt:'Ketuk bentuk Hati!' },
+    { id:'bulan', label:'Bulan', svg:'<path d="M68 14 A38 38 0 1 0 68 86 A28 28 0 1 1 68 14 Z" fill="#F97316"/>', prompt:'Ketuk bentuk Bulan Sabit!' },
+    { id:'oval', label:'Oval', svg:'<ellipse cx="50" cy="50" rx="42" ry="28" fill="#A855F7"/>', prompt:'Ketuk bentuk Oval seperti telur!' },
+    { id:'wajik', label:'Wajik', svg:'<polygon points="50,8 88,50 50,92 12,50" fill="#14B8A6"/>', prompt:'Ketuk bentuk Wajik!' }
+  ],
+  buah: [
+    { id:'apel', label:'Apel', emoji:'🍎', prompt:'Mana buah Apel?' },
+    { id:'pisang', label:'Pisang', emoji:'🍌', prompt:'Mana buah Pisang?' },
+    { id:'semangka', label:'Semangka', emoji:'🍉', prompt:'Mana buah Semangka?' },
+    { id:'anggur', label:'Anggur', emoji:'🍇', prompt:'Mana buah Anggur?' },
+    { id:'jeruk', label:'Jeruk', emoji:'🍊', prompt:'Mana buah Jeruk?' },
+    { id:'stroberi', label:'Stroberi', emoji:'🍓', prompt:'Mana buah Stroberi?' },
+    { id:'mangga', label:'Mangga', emoji:'🥭', prompt:'Mana buah Mangga?' },
+    { id:'nanas', label:'Nanas', emoji:'🍍', prompt:'Mana buah Nanas?' }
+  ],
+  sayur: [
+    { id:'wortel', label:'Wortel', emoji:'🥕', prompt:'Mana sayur Wortel?' },
+    { id:'brokoli', label:'Brokoli', emoji:'🥦', prompt:'Mana sayur Brokoli hijau?' },
+    { id:'jagung', label:'Jagung', emoji:'🌽', prompt:'Mana Jagung kuning?' },
+    { id:'tomat', label:'Tomat', emoji:'🍅', prompt:'Mana buah Tomat merah?' },
+    { id:'terong', label:'Terong', emoji:'🍆', prompt:'Mana sayur Terong ungu?' },
+    { id:'kentang', label:'Kentang', emoji:'🥔', prompt:'Mana sayur Kentang?' }
+  ],
+  kendaraan: [
+    { id:'mobil', label:'Mobil', emoji:'🚗', prompt:'Mana gambar Mobil? Tin tin!' },
+    { id:'pesawat', label:'Pesawat', emoji:'✈️', prompt:'Mana Pesawat yang terbang di langit?' },
+    { id:'kapal', label:'Kapal', emoji:'🚢', prompt:'Mana Kapal yang berlayar di laut?' },
+    { id:'kereta', label:'Kereta', emoji:'🚂', prompt:'Mana Kereta Api? Tut tut!' },
+    { id:'sepeda', label:'Sepeda', emoji:'🚲', prompt:'Mana gambar Sepeda? Kring kring!' },
+    { id:'bus', label:'Bus', emoji:'🚌', prompt:'Mana gambar Bus yang besar?' },
+    { id:'truk', label:'Truk', emoji:'🚚', prompt:'Mana gambar Truk pengangkut?' },
+    { id:'helikopter', label:'Helikopter', emoji:'🚁', prompt:'Mana gambar Helikopter berbaling-baling?' }
+  ],
+  angka: [
+    { id:'1', label:'Satu', num:'1', dots:'🍎', prompt:'Mana angka Satu?' },
+    { id:'2', label:'Dua', num:'2', dots:'🍎🍎', prompt:'Mana angka Dua?' },
+    { id:'3', label:'Tiga', num:'3', dots:'🍎🍎🍎', prompt:'Mana angka Tiga?' },
+    { id:'4', label:'Empat', num:'4', dots:'🍎🍎🍎🍎', prompt:'Mana angka Empat?' },
+    { id:'5', label:'Lima', num:'5', dots:'🍎🍎🍎🍎🍎', prompt:'Mana angka Lima?' },
+    { id:'6', label:'Enam', num:'6', dots:'🍓🍓🍓<br>🍓🍓🍓', prompt:'Mana angka Enam?' },
+    { id:'7', label:'Tujuh', num:'7', dots:'🍓🍓🍓🍓<br>🍓🍓🍓', prompt:'Mana angka Tujuh?' },
+    { id:'8', label:'Delapan', num:'8', dots:'🍊🍊🍊🍊<br>🍊🍊🍊🍊', prompt:'Mana angka Delapan?' },
+    { id:'9', label:'Sembilan', num:'9', dots:'🍊🍊🍊🍊🍊<br>🍊🍊🍊🍊', prompt:'Mana angka Sembilan?' },
+    { id:'10', label:'Sepuluh', num:'10', dots:'🍇🍇🍇🍇🍇<br>🍇🍇🍇🍇🍇', prompt:'Mana angka Sepuluh?' }
+  ],
+  tubuh: [
+    { id:'mata', label:'Mata', emoji:'👀', prompt:'Mana gambar Mata untuk melihat?' },
+    { id:'hidung', label:'Hidung', emoji:'👃', prompt:'Mana gambar Hidung untuk mencium?' },
+    { id:'mulut', label:'Mulut', emoji:'👄', prompt:'Mana gambar Mulut untuk tersenyum?' },
+    { id:'telinga', label:'Telinga', emoji:'👂', prompt:'Mana gambar Telinga untuk mendengar?' },
+    { id:'tangan', label:'Tangan', emoji:'✋', prompt:'Mana gambar Tangan untuk melambai?' },
+    { id:'kaki', label:'Kaki', emoji:'🦶', prompt:'Mana gambar Kaki untuk berjalan?' }
+  ],
+  alam: [
+    { id:'matahari', label:'Matahari', emoji:'☀️', prompt:'Mana gambar Matahari yang bersinar?' },
+    { id:'hujan', label:'Hujan', emoji:'🌧️', prompt:'Mana gambar Hujan?' },
+    { id:'awan', label:'Awan', emoji:'☁️', prompt:'Mana gambar Awan putih?' },
+    { id:'pelangi', label:'Pelangi', emoji:'🌈', prompt:'Mana gambar Pelangi warna-warni?' },
+    { id:'bulan', label:'Bulan', emoji:'🌙', prompt:'Mana gambar Bulan di malam hari?' },
+    { id:'pohon', label:'Pohon', emoji:'🌳', prompt:'Mana gambar Pohon yang rindang?' },
+    { id:'bunga', label:'Bunga', emoji:'🌸', prompt:'Mana gambar Bunga yang cantik?' }
+  ],
+  emosi: [
+    { id:'senang', label:'Senang', emoji:'😊', prompt:'Mana wajah Senang dan tersenyum?' },
+    { id:'sedih', label:'Sedih', emoji:'😢', prompt:'Mana wajah Sedih yang menangis?' },
+    { id:'marah', label:'Marah', emoji:'😠', prompt:'Mana wajah Marah?' },
+    { id:'kaget', label:'Kaget', emoji:'😮', prompt:'Mana wajah Kaget?' },
+    { id:'mengantuk', label:'Mengantuk', emoji:'😴', prompt:'Mana wajah Mengantuk mau tidur?' },
+    { id:'tertawa', label:'Tertawa', emoji:'😂', prompt:'Mana wajah Tertawa gembira?' }
+  ],
+  huruf_vokal: [
+    { id:'A', label:'Huruf A', num:'A', dots:'🍎 Apel', prompt:'Mana huruf A? A untuk Apel!' },
+    { id:'B', label:'Huruf B', num:'B', dots:'⚽ Bola', prompt:'Mana huruf B? B untuk Bola!' },
+    { id:'C', label:'Huruf C', num:'C', dots:'🍒 Ceri', prompt:'Mana huruf C? C untuk Ceri!' },
+    { id:'D', label:'Huruf D', num:'D', dots:'🐑 Domba', prompt:'Mana huruf D? D untuk Domba!' },
+    { id:'E', label:'Huruf E', num:'E', dots:'🦅 Elang', prompt:'Mana huruf E? E untuk Elang!' },
+    { id:'G', label:'Huruf G', num:'G', dots:'🐘 Gajah', prompt:'Mana huruf G? G untuk Gajah!' },
+    { id:'I', label:'Huruf I', num:'I', dots:'🐟 Ikan', prompt:'Mana huruf I? I untuk Ikan!' },
+    { id:'K', label:'Huruf K', num:'K', dots:'🐱 Kucing', prompt:'Mana huruf K? K untuk Kucing!' },
+    { id:'O', label:'Huruf O', num:'O', dots:'💊 Obat', prompt:'Mana huruf O? O untuk Obat!' },
+    { id:'U', label:'Huruf U', num:'U', dots:'🐍 Ular', prompt:'Mana huruf U? U untuk Ular!' }
+  ],
+  pakaian: [
+    { id:'baju', label:'Baju', emoji:'👕', prompt:'Mana gambar Baju?' },
+    { id:'celana', label:'Celana', emoji:'👖', prompt:'Mana gambar Celana?' },
+    { id:'topi', label:'Topi', emoji:'🧢', prompt:'Mana gambar Topi untuk kepala?' },
+    { id:'sepatu', label:'Sepatu', emoji:'👟', prompt:'Mana gambar Sepatu?' },
+    { id:'kaoskaki', label:'Kaos Kaki', emoji:'🧦', prompt:'Mana gambar Kaos Kaki?' },
+    { id:'jaket', label:'Jaket', emoji:'🧥', prompt:'Mana gambar Jaket hangat?' },
+    { id:'kacamata', label:'Kacamata', emoji:'🕶️', prompt:'Mana gambar Kacamata?' },
+    { id:'tas', label:'Tas', emoji:'🎒', prompt:'Mana gambar Tas ransel?' }
+  ],
+  rumah: [
+    { id:'kursi', label:'Kursi', emoji:'🪑', prompt:'Mana gambar Kursi untuk duduk?' },
+    { id:'kasur', label:'Kasur', emoji:'🛏️', prompt:'Mana gambar Kasur untuk tidur?' },
+    { id:'jam', label:'Jam', emoji:'⏰', prompt:'Mana gambar Jam dinding?' },
+    { id:'lampu', label:'Lampu', emoji:'💡', prompt:'Mana gambar Lampu yang terang?' },
+    { id:'buku', label:'Buku', emoji:'📖', prompt:'Mana gambar Buku cerita?' },
+    { id:'kunci', label:'Kunci', emoji:'🔑', prompt:'Mana gambar Kunci pintu?' },
+    { id:'sabun', label:'Sabun', emoji:'🧼', prompt:'Mana gambar Sabun mandi?' },
+    { id:'gelas', label:'Gelas', emoji:'🥛', prompt:'Mana gambar Gelas susu?' }
+  ],
+  makanan: [
+    { id:'roti', label:'Roti', emoji:'🍞', prompt:'Mana gambar Roti?' },
+    { id:'susu', label:'Susu', emoji:'🥛', prompt:'Mana minuman Susu sehat?' },
+    { id:'telur', label:'Telur', emoji:'🥚', prompt:'Mana gambar Telur?' },
+    { id:'keju', label:'Keju', emoji:'🧀', prompt:'Mana gambar Keju kuning?' },
+    { id:'kue', label:'Kue', emoji:'🍰', prompt:'Mana gambar Kue manis?' },
+    { id:'nasi', label:'Nasi', emoji:'🍚', prompt:'Mana semangkuk Nasi?' },
+    { id:'sup', label:'Sup', emoji:'🍲', prompt:'Mana gambar Sup hangat?' },
+    { id:'eskrim', label:'Es Krim', emoji:'🍦', prompt:'Mana gambar Es Krim dingin?' }
+  ],
+  serangga: [
+    { id:'kupu', label:'Kupu-kupu', emoji:'🦋', prompt:'Mana Kupu-kupu yang indah?' },
+    { id:'lebah', label:'Lebah', emoji:'🐝', prompt:'Mana gambar Lebah madu?' },
+    { id:'semut', label:'Semut', emoji:'🐜', prompt:'Mana gambar Semut kecil?' },
+    { id:'kepik', label:'Kepik', emoji:'🐞', prompt:'Mana kumbang Kepik merah?' },
+    { id:'siput', label:'Siput', emoji:'🐌', prompt:'Mana gambar Siput bercangkang?' },
+    { id:'labalaba', label:'Laba-laba', emoji:'🕷️', prompt:'Mana gambar Laba-laba?' },
+    { id:'ulat', label:'Ulat', emoji:'🐛', prompt:'Mana gambar Ulat hijau?' },
+    { id:'belalang', label:'Belalang', emoji:'🦗', prompt:'Mana gambar Belalang?' }
+  ],
+  musik: [
+    { id:'gitar', label:'Gitar', emoji:'🎸', prompt:'Mana alat musik Gitar?' },
+    { id:'drum', label:'Drum', emoji:'🥁', prompt:'Mana alat musik Drum? Dug dug!' },
+    { id:'piano', label:'Piano', emoji:'🎹', prompt:'Mana alat musik Piano?' },
+    { id:'biola', label:'Biola', emoji:'🎻', prompt:'Mana alat musik Biola?' },
+    { id:'terompet', label:'Terompet', emoji:'🎺', prompt:'Mana Terompet? Pret pret!' },
+    { id:'lonceng', label:'Lonceng', emoji:'🔔', prompt:'Mana gambar Lonceng? Teng teng!' }
+  ],
+  laut: [
+    { id:'ikan', label:'Ikan', emoji:'🐠', prompt:'Mana gambar Ikan di laut?' },
+    { id:'paus', label:'Paus', emoji:'🐳', prompt:'Mana ikan Paus yang besar?' },
+    { id:'gurita', label:'Gurita', emoji:'🐙', prompt:'Mana gambar Gurita?' },
+    { id:'kepiting', label:'Kepiting', emoji:'🦀', prompt:'Mana gambar Kepiting merah?' },
+    { id:'penyu', label:'Penyu', emoji:'🐢', prompt:'Mana gambar Penyu laut?' },
+    { id:'lumba', label:'Lumba-lumba', emoji:'🐬', prompt:'Mana ikan Lumba-lumba?' },
+    { id:'ubur', label:'Ubur-ubur', emoji:'🪼', prompt:'Mana gambar Ubur-ubur?' },
+    { id:'udang', label:'Udang', emoji:'🦐', prompt:'Mana gambar Udang?' }
+  ],
+  kebiasaan: [
+    { id:'gosokgigi', label:'Gosok Gigi', emoji:'🪥', prompt:'Mana alat untuk Gosok Gigi?' },
+    { id:'mandi', label:'Mandi', emoji:'🛁', prompt:'Mana gambar bak untuk Mandi?' },
+    { id:'cucitangan', label:'Cuci Tangan', emoji:'🧼', prompt:'Mana sabun untuk Cuci Tangan?' },
+    { id:'tidur', label:'Tidur Cukup', emoji:'😴', prompt:'Mana gambar anak yang Tidur nyenyak?' },
+    { id:'sampah', label:'Buang Sampah', emoji:'🗑️', prompt:'Mana tempat untuk Buang Sampah?' },
+    { id:'baca', label:'Membaca Buku', emoji:'📚', prompt:'Mana tumpukan Buku untuk belajar?' }
+  ]
+};
+
+// --- MODE 2: FUN THINKERS (16 PAPAN LOGIKA 2x2) ---
+const FT_META = [
+  { key:'warna', icon:'🍎', title:'Cocokkan Warna', sub:'Benda & warnanya', border:'border-b-red-400', domain:'logika' },
+  { key:'hewan', icon:'🐾', title:'Makanan Hewan', sub:'Siapa makan apa?', border:'border-b-emerald-500', domain:'dunia' },
+  { key:'bentuk', icon:'🔺', title:'Bentuk Benda', sub:'Cocokkan bentuknya', border:'border-b-indigo-500', domain:'logika' },
+  { key:'hitung', icon:'🎈', title:'Hitung 1–4', sub:'Jumlah & angkanya', border:'border-b-amber-500', domain:'logika' },
+  { key:'tempat', icon:'✈️', title:'Tempat Kendaraan', sub:'Jalan, laut, langit', border:'border-b-sky-500', domain:'dunia' },
+  { key:'pasangan', icon:'☔', title:'Sehari-hari', sub:'Pasangan benda', border:'border-b-pink-500', domain:'mandiri' },
+  { key:'bayangan', icon:'👤', title:'Tebak Bayangan', sub:'Cocokkan siluetnya', border:'border-b-slate-600', domain:'logika' },
+  { key:'lawan', icon:'🔥', title:'Lawan Kata', sub:'Panas-dingin, dll', border:'border-b-orange-500', domain:'bahasa' },
+  { key:'habitat', icon:'🌊', title:'Habitat Hewan', sub:'Rumah para hewan', border:'border-b-teal-500', domain:'dunia' },
+  { key:'profesi', icon:'👨‍⚕️', title:'Profesi & Alat', sub:'Siapa pakai apa?', border:'border-b-purple-500', domain:'dunia' },
+  { key:'fungsi_tubuh', icon:'👀', title:'Fungsi Tubuh', sub:'Panca indra kita', border:'border-b-rose-500', domain:'mandiri' },
+  { key:'cuaca_pakaian', icon:'🧥', title:'Cuaca & Pakaian', sub:'Baju sesuai cuaca', border:'border-b-cyan-500', domain:'mandiri' },
+  { key:'asal_benda', icon:'🐣', title:'Asal Makanan', sub:'Dari mana asalnya?', border:'border-b-lime-500', domain:'dunia' },
+  { key:'huruf_awal', icon:'🔤', title:'Huruf Awal', sub:'Cocokkan hurufnya', border:'border-b-blue-500', domain:'bahasa' },
+  { key:'kegiatan', icon:'🏠', title:'Aktivitas & Alat', sub:'Kemandirian harian', border:'border-b-amber-600', domain:'mandiri' },
+  { key:'sifat_benda', icon:'🍦', title:'Rasa & Suhu', sub:'Manis, asam, dingin', border:'border-b-fuchsia-500', domain:'logika' }
+];
+
+const TILE_PATTERNS = {
+  1: `<svg class="w-full h-full block" viewBox="0 0 100 100"><rect width="100" height="100" fill="#EF4444"/><polygon points="0,0 100,0 0,100" fill="#FACC15"/></svg>`,
+  2: `<svg class="w-full h-full block" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3B82F6"/><circle cx="50" cy="50" r="32" fill="#FFFFFF"/></svg>`,
+  3: `<svg class="w-full h-full block" viewBox="0 0 100 100"><rect width="100" height="100" fill="#22C55E"/><polygon points="50,15 88,85 12,85" fill="#FDE047"/></svg>`,
+  4: `<svg class="w-full h-full block" viewBox="0 0 100 100"><rect width="100" height="100" fill="#A855F7"/><rect x="22" y="22" width="56" height="56" rx="10" fill="#38BDF8"/></svg>`
+};
+
+const FT_POOL = {
+  warna: [
+    { qVisual:'🍎', qText:'Apel', aVisual:'🔴', aText:'Merah', voice:'Apel warnanya apa? Cari warna merah!' },
+    { qVisual:'🍌', qText:'Pisang', aVisual:'🟡', aText:'Kuning', voice:'Pisang warnanya apa? Cari warna kuning!' },
+    { qVisual:'🐸', qText:'Katak', aVisual:'🟢', aText:'Hijau', voice:'Katak warnanya apa? Cari warna hijau!' },
+    { qVisual:'🐳', qText:'Paus', aVisual:'🔵', aText:'Biru', voice:'Ikan paus warnanya apa? Cari warna biru!' },
+    { qVisual:'🍊', qText:'Jeruk', aVisual:'🟠', aText:'Oranye', voice:'Jeruk warnanya apa? Cari warna oranye!' },
+    { qVisual:'🍇', qText:'Anggur', aVisual:'🟣', aText:'Ungu', voice:'Anggur warnanya apa? Cari warna ungu!' }
+  ],
+  hewan: [
+    { qVisual:'🐱', qText:'Kucing', aVisual:'🐟', aText:'Ikan', voice:'Kucing suka makan apa? Cari gambar ikan!' },
+    { qVisual:'🐰', qText:'Kelinci', aVisual:'🥕', aText:'Wortel', voice:'Kelinci suka makan apa? Cari gambar wortel!' },
+    { qVisual:'🐵', qText:'Monyet', aVisual:'🍌', aText:'Pisang', voice:'Monyet suka makan apa? Cari gambar pisang!' },
+    { qVisual:'🐮', qText:'Sapi', aVisual:'🌿', aText:'Rumput', voice:'Sapi suka makan apa? Cari gambar rumput!' },
+    { qVisual:'🐶', qText:'Anjing', aVisual:'🦴', aText:'Tulang', voice:'Anjing suka apa? Cari gambar tulang!' },
+    { qVisual:'🐼', qText:'Panda', aVisual:'🎋', aText:'Bambu', voice:'Panda suka makan apa? Cari gambar bambu!' }
+  ],
+  bentuk: [
+    { qVisual:'⚽', qText:'Bola', aVisual:'⭕', aText:'Lingkaran', voice:'Bola bentuknya seperti apa? Cari lingkaran!' },
+    { qVisual:'🎁', qText:'Kado', aVisual:'🟦', aText:'Kotak', voice:'Kotak kado bentuknya apa? Cari bentuk kotak!' },
+    { qVisual:'🍕', qText:'Pizza', aVisual:'🔺', aText:'Segitiga', voice:'Potongan pizza bentuknya apa? Cari segitiga!' },
+    { qVisual:'🌟', qText:'Bintang', aVisual:'⭐', aText:'Bintang', voice:'Cari bentuk bintang yang sama!' },
+    { qVisual:'🍩', qText:'Donat', aVisual:'🔴', aText:'Bulat', voice:'Donat bentuknya apa? Cari bentuk bulat!' },
+    { qVisual:'💌', qText:'Surat', aVisual:'💖', aText:'Hati', voice:'Ada gambar apa di surat? Cari bentuk hati!' }
+  ],
+  hitung: [
+    { qVisual:'🎈', qText:'Satu', aVisual:'1', aText:'Angka 1', voice:'Ada satu balon! Cari angka satu!' },
+    { qVisual:'🎈🎈', qText:'Dua', aVisual:'2', aText:'Angka 2', voice:'Ada dua balon! Cari angka dua!' },
+    { qVisual:'⭐⭐⭐', qText:'Tiga', aVisual:'3', aText:'Angka 3', voice:'Ada tiga bintang! Cari angka tiga!' },
+    { qVisual:'🍎🍎🍎🍎', qText:'Empat', aVisual:'4', aText:'Angka 4', voice:'Ada empat apel! Cari angka empat!' }
+  ],
+  tempat: [
+    { qVisual:'✈️', qText:'Pesawat', aVisual:'☁️', aText:'Langit', voice:'Pesawat terbang di mana? Cari gambar langit!' },
+    { qVisual:'🚢', qText:'Kapal', aVisual:'🌊', aText:'Laut', voice:'Kapal berlayar di mana? Cari gambar laut!' },
+    { qVisual:'🚗', qText:'Mobil', aVisual:'🛣️', aText:'Jalan', voice:'Mobil berjalan di mana? Cari jalan raya!' },
+    { qVisual:'🚂', qText:'Kereta', aVisual:'🛤️', aText:'Rel', voice:'Kereta berjalan di mana? Cari rel kereta!' },
+    { qVisual:'🚀', qText:'Roket', aVisual:'🌙', aText:'Bulan', voice:'Roket terbang ke mana? Cari gambar bulan!' }
+  ],
+  pasangan: [
+    { qVisual:'🌧️', qText:'Hujan', aVisual:'☔', aText:'Payung', voice:'Kalau hujan kita pakai apa? Cari payung!' },
+    { qVisual:'🦶', qText:'Kaki', aVisual:'👟', aText:'Sepatu', voice:'Di kaki kita pakai apa? Cari sepatu!' },
+    { qVisual:'🦷', qText:'Gigi', aVisual:'🪥', aText:'Sikat Gigi', voice:'Gosok gigi pakai apa? Cari sikat gigi!' },
+    { qVisual:'😴', qText:'Tidur', aVisual:'🛏️', aText:'Kasur', voice:'Kalau mau tidur di mana? Cari kasur!' },
+    { qVisual:'🍲', qText:'Sup', aVisual:'🥄', aText:'Sendok', voice:'Makan sup pakai apa? Cari sendok!' },
+    { qVisual:'☀️', qText:'Panas', aVisual:'🕶️', aText:'Kacamata', voice:'Kalau matahari terik kita pakai apa? Cari kacamata!' }
+  ],
+  bayangan: [
+    { qVisual:'🐘', qText:'Gajah', aVisual:'🐘', aText:'Bayangan', isShadow:true, voice:'Cari bayangan Gajah!' },
+    { qVisual:'🦋', qText:'Kupu-kupu', aVisual:'🦋', aText:'Bayangan', isShadow:true, voice:'Cari bayangan Kupu-kupu!' },
+    { qVisual:'🦕', qText:'Dinosaurus', aVisual:'🦕', aText:'Bayangan', isShadow:true, voice:'Cari bayangan Dinosaurus!' },
+    { qVisual:'🚗', qText:'Mobil', aVisual:'🚗', aText:'Bayangan', isShadow:true, voice:'Cari bayangan Mobil!' },
+    { qVisual:'🍍', qText:'Nanas', aVisual:'🍍', aText:'Bayangan', isShadow:true, voice:'Cari bayangan Nanas!' },
+    { qVisual:'🐢', qText:'Kura-kura', aVisual:'🐢', aText:'Bayangan', isShadow:true, voice:'Cari bayangan Kura-kura!' }
+  ],
+  lawan: [
+    { qVisual:'☀️', qText:'Siang', aVisual:'🌙', aText:'Malam', voice:'Lawan kata Siang adalah Malam! Cari bulan malam!' },
+    { qVisual:'🔥', qText:'Api Panas', aVisual:'🧊', aText:'Es Dingin', voice:'Api itu panas, lawannya Es yang dingin!' },
+    { qVisual:'🐘', qText:'Besar', aVisual:'🐭', aText:'Kecil', voice:'Gajah itu besar, lawannya Tikus yang kecil!' },
+    { qVisual:'😊', qText:'Senang', aVisual:'😢', aText:'Sedih', voice:'Lawan kata Senang adalah Sedih!' },
+    { qVisual:'🌧️', qText:'Hujan', aVisual:'🌈', aText:'Cerah', voice:'Setelah Hujan, langit menjadi Cerah berpelangi!' }
+  ],
+  habitat: [
+    { qVisual:'🐟', qText:'Ikan', aVisual:'🌊', aText:'Laut', voice:'Ikan tinggal di mana? Cari laut!' },
+    { qVisual:'🐦', qText:'Burung', aVisual:'🌳', aText:'Pohon', voice:'Burung bersarang di mana? Cari pohon!' },
+    { qVisual:'🐝', qText:'Lebah', aVisual:'🌸', aText:'Bunga', voice:'Lebah suka hinggap di mana? Cari bunga!' },
+    { qVisual:'🐧', qText:'Penguin', aVisual:'❄️', aText:'Salju', voice:'Penguin tinggal di tempat dingin! Cari salju!' },
+    { qVisual:'🐪', qText:'Unta', aVisual:'🏜️', aText:'Gurun', voice:'Unta tinggal di mana? Cari gurun pasir!' },
+    { qVisual:'🐸', qText:'Katak', aVisual:'🪷', aText:'Kolam', voice:'Katak suka bermain di mana? Cari kolam teratai!' }
+  ],
+  profesi: [
+    { qVisual:'👨‍⚕️', qText:'Dokter', aVisual:'💊', aText:'Obat', voice:'Dokter memberi apa agar cepat sembuh? Cari obat!' },
+    { qVisual:'👩‍🍳', qText:'Koki', aVisual:'🍳', aText:'Masak', voice:'Koki bekerja memasak makanan! Cari wajan masak!' },
+    { qVisual:'👨‍🚒', qText:'Pemadam', aVisual:'🔥', aText:'Api', voice:'Pemadam kebakaran memadamkan apa? Cari api!' },
+    { qVisual:'👩‍🏫', qText:'Guru', aVisual:'📚', aText:'Buku', voice:'Ibu guru mengajar membaca apa? Cari buku!' },
+    { qVisual:'👨‍🌾', qText:'Petani', aVisual:'🚜', aText:'Traktor', voice:'Pak tani membajak sawah pakai apa? Cari traktor!' },
+    { qVisual:'👮', qText:'Polisi', aVisual:'🚓', aText:'Mobil Polisi', voice:'Pak polisi naik apa? Cari mobil polisi!' }
+  ],
+  fungsi_tubuh: [
+    { qVisual:'👀', qText:'Mata', aVisual:'📖', aText:'Membaca', voice:'Mata dipakai untuk melihat dan membaca! Cari buku!' },
+    { qVisual:'👂', qText:'Telinga', aVisual:'🎵', aText:'Musik', voice:'Telinga untuk mendengar apa? Cari gambar musik!' },
+    { qVisual:'👃', qText:'Hidung', aVisual:'🌸', aText:'Bunga', voice:'Hidung untuk mencium harum apa? Cari bunga!' },
+    { qVisual:'🦶', qText:'Kaki', aVisual:'⚽', aText:'Bola', voice:'Kaki untuk menendang apa? Cari bola!' },
+    { qVisual:'👄', qText:'Mulut', aVisual:'🍎', aText:'Makan', voice:'Mulut untuk makan buah! Cari apel!' },
+    { qVisual:'✋', qText:'Tangan', aVisual:'🖍️', aText:'Menggambar', voice:'Tangan untuk memegang apa? Cari krayon!' }
+  ],
+  cuaca_pakaian: [
+    { qVisual:'🌧️', qText:'Hujan', aVisual:'☔', aText:'Payung', voice:'Saat hujan kita pakai apa? Cari payung!' },
+    { qVisual:'❄️', qText:'Dingin', aVisual:'🧥', aText:'Jaket', voice:'Saat cuaca dingin kita pakai apa? Cari jaket!' },
+    { qVisual:'☀️', qText:'Panas', aVisual:'🧢', aText:'Topi', voice:'Saat matahari terik kita pakai apa di kepala? Cari topi!' },
+    { qVisual:'🌙', qText:'Malam', aVisual:'🛏️', aText:'Tidur', voice:'Saat malam hari waktunya ke mana? Cari kasur!' },
+    { qVisual:'🏖️', qText:'Pantai', aVisual:'🕶️', aText:'Kacamata', voice:'Ke pantai yang silau pakai apa? Cari kacamata!' }
+  ],
+  asal_benda: [
+    { qVisual:'🐔', qText:'Ayam', aVisual:'🥚', aText:'Telur', voice:'Ayam menghasilkan apa? Cari telur!' },
+    { qVisual:'🐮', qText:'Sapi', aVisual:'🥛', aText:'Susu', voice:'Sapi menghasilkan minuman apa? Cari susu!' },
+    { qVisual:'🐝', qText:'Lebah', aVisual:'🍯', aText:'Madu', voice:'Lebah membuat apa yang manis? Cari madu!' },
+    { qVisual:'🌳', qText:'Pohon', aVisual:'🍎', aText:'Buah', voice:'Di pohon tumbuh apa? Cari buah apel!' },
+    { qVisual:'☁️', qText:'Awan', aVisual:'🌧️', aText:'Hujan', voice:'Dari awan mendung turun apa? Cari hujan!' }
+  ],
+  huruf_awal: [
+    { qVisual:'A', qText:'Huruf A', aVisual:'🍎', aText:'Apel', voice:'A untuk apa? Cari Apel!' },
+    { qVisual:'B', qText:'Huruf B', aVisual:'⚽', aText:'Bola', voice:'B untuk apa? Cari Bola!' },
+    { qVisual:'I', qText:'Huruf I', aVisual:'🐟', aText:'Ikan', voice:'I untuk apa? Cari Ikan!' },
+    { qVisual:'K', qText:'Huruf K', aVisual:'🐱', aText:'Kucing', voice:'K untuk apa? Cari Kucing!' },
+    { qVisual:'M', qText:'Huruf M', aVisual:'🚗', aText:'Mobil', voice:'M untuk apa? Cari Mobil!' },
+    { qVisual:'S', qText:'Huruf S', aVisual:'🐮', aText:'Sapi', voice:'S untuk apa? Cari Sapi!' }
+  ],
+  kegiatan: [
+    { qVisual:'🪥', qText:'Sikat Gigi', aVisual:'🦷', aText:'Gigi', voice:'Sikat gigi untuk membersihkan apa? Cari gigi!' },
+    { qVisual:'🧼', qText:'Sabun', aVisual:'✋', aText:'Cuci Tangan', voice:'Sabun dipakai untuk mencuci apa? Cari tangan!' },
+    { qVisual:'🥄', qText:'Sendok', aVisual:'🍚', aText:'Makan Nasi', voice:'Sendok dipakai untuk makan apa? Cari nasi!' },
+    { qVisual:'🧹', qText:'Sapu', aVisual:'🏠', aText:'Rumah Bersih', voice:'Sapu dipakai untuk membersihkan apa? Cari rumah!' },
+    { qVisual:'📚', qText:'Buku', aVisual:'🎒', aText:'Tas Sekolah', voice:'Buku disimpan di dalam apa? Cari tas!' }
+  ],
+  sifat_benda: [
+    { qVisual:'🍦', qText:'Es Krim', aVisual:'❄️', aText:'Dingin', voice:'Es krim rasanya apa? Cari tanda dingin!' },
+    { qVisual:'🔥', qText:'Api', aVisual:'☀️', aText:'Panas', voice:'Api rasanya apa? Cari matahari panas!' },
+    { qVisual:'🍬', qText:'Permen', aVisual:'😋', aText:'Manis', voice:'Permen rasanya manis sekali! Cari wajah senang!' },
+    { qVisual:'🍋', qText:'Lemon', aVisual:'😖', aText:'Asam', voice:'Buah lemon rasanya asam! Cari wajah asam!' },
+    { qVisual:'🪨', qText:'Batu', aVisual:'🔨', aText:'Keras', voice:'Batu itu keras! Cari palu!' }
+  ]
+};
+
+// --- MODE 3: MINI-GAME (8 PERMAINAN KOGNITIF & SENSORIAL) ---
+const MINI_META = [
+  { key:'memory', icon:'🃏', title:'Cari Pasangan (Memory)', sub:'Balik kartu 2×2 atau 3×2 untuk mencari 2 gambar sama', bg:'bg-teal-50 border-teal-200', domain:'logika' },
+  { key:'size', icon:'🐘', title:'Besar atau Kecil?', sub:'Bandingkan 2 benda yang ukurannya sangat berbeda', bg:'bg-purple-50 border-purple-200', domain:'logika' },
+  { key:'shadow', icon:'👤', title:'Tebak Bayangan Cepat', sub:'Pilih 1 dari 3 gambar berwarna yang cocok dengan siluetnya', bg:'bg-slate-100 border-slate-300', domain:'logika' },
+  { key:'odd', icon:'🔍', title:'Cari yang Berbeda', sub:'Montessori: temukan 1 benda yang tidak sekelompok', bg:'bg-rose-50 border-rose-200', domain:'logika' },
+  { key:'pattern', icon:'🔴', title:'Lanjutkan Pola ABAB', sub:'EYFS Math: lengkapi urutan pola gambar sederhana', bg:'bg-indigo-50 border-indigo-200', domain:'logika' },
+  { key:'sorting', icon:'🧺', title:'Pilah Keranjang', sub:'Montessori: kelompokkan benda ke keranjang yang tepat', bg:'bg-emerald-50 border-emerald-200', domain:'dunia' },
+  { key:'counting', icon:'🖐️', title:'Hitung & Ketuk 1–5', sub:'Ketuk benda satu per satu lalu pilih jumlah angkanya', bg:'bg-orange-50 border-orange-200', domain:'logika' },
+  { key:'soundboard', icon:'🎹', title:'Papan Suara Bebas', sub:'Ketuk kartu bergambar untuk dengar nama & tiruan suaranya', bg:'bg-amber-50 border-amber-200', domain:'bahasa' }
+];
+
+const SOUNDBOARD_DATA = {
+  hewan: [
+    { emoji:'🐱', name:'Kucing', sound:'Kucing! Meong, meong!' },
+    { emoji:'🐶', name:'Anjing', sound:'Anjing! Guk, guk, guk!' },
+    { emoji:'🐮', name:'Sapi', sound:'Sapi! Mooooo!' },
+    { emoji:'🦆', name:'Bebek', sound:'Bebek! Kwek, kwek, kwek!' },
+    { emoji:'🦁', name:'Singa', sound:'Singa! Roaaar!' },
+    { emoji:'🐔', name:'Ayam', sound:'Ayam! Kukuruyuk!' },
+    { emoji:'🐸', name:'Katak', sound:'Katak! Krok, krok!' },
+    { emoji:'🐑', name:'Domba', sound:'Domba! Mbeeek!' },
+    { emoji:'🐘', name:'Gajah', sound:'Gajah! Preeeet!' }
+  ],
+  kendaraan: [
+    { emoji:'🚗', name:'Mobil', sound:'Mobil! Tin, tin, brum brum!' },
+    { emoji:'🚂', name:'Kereta', sound:'Kereta api! Tut, tut, jes jes!' },
+    { emoji:'✈️', name:'Pesawat', sound:'Pesawat terbang! Wuuuush!' },
+    { emoji:'🚢', name:'Kapal', sound:'Kapal laut! Tooooot!' },
+    { emoji:'🚲', name:'Sepeda', sound:'Sepeda! Kring, kring!' },
+    { emoji:'🚓', name:'Polisi', sound:'Mobil polisi! Ninu, ninu!' },
+    { emoji:'🚒', name:'Pemadam', sound:'Mobil pemadam! Wiu, wiu!' },
+    { emoji:'🚌', name:'Bus', sound:'Bus besar! Telolet, tin tin!' },
+    { emoji:'🚁', name:'Helikopter', sound:'Helikopter! Tuk tuk tuk tuk!' }
+  ],
+  buah: [
+    { emoji:'🍎', name:'Apel', sound:'Apel merah, manis dan renyah! Krauk krauk!' },
+    { emoji:'🍌', name:'Pisang', sound:'Pisang kuning, lembut sekali! Nyam nyam!' },
+    { emoji:'🍉', name:'Semangka', sound:'Semangka segar, banyak airnya!' },
+    { emoji:'🍓', name:'Stroberi', sound:'Stroberi merah, manis asam segar!' },
+    { emoji:'🍇', name:'Anggur', sound:'Anggur ungu, bulat kecil dan manis!' },
+    { emoji:'🍊', name:'Jeruk', sound:'Jeruk oranye, kaya vitamin C!' },
+    { emoji:'🥭', name:'Mangga', sound:'Mangga harum dan manis sekali!' },
+    { emoji:'🍍', name:'Nanas', sound:'Nanas kuning yang segar!' },
+    { emoji:'🍐', name:'Pir', sound:'Buah pir hijau, renyah dan manis!' }
+  ],
+  alam: [
+    { emoji:'🌧️', name:'Hujan', sound:'Hujan turun! Tik, tik, tik!' },
+    { emoji:'⚡', name:'Petir', sound:'Petir! Duarrr!' },
+    { emoji:'💨', name:'Angin', sound:'Angin bertiup! Wuuuusss!' },
+    { emoji:'🌊', name:'Ombak', sound:'Ombak laut! Byuuur!' },
+    { emoji:'☀️', name:'Matahari', sound:'Matahari bersinar cerah!' },
+    { emoji:'🌈', name:'Pelangi', sound:'Pelangi indah warna-warni!' },
+    { emoji:'🌙', name:'Bulan', sound:'Bulan bersinar di malam hari!' },
+    { emoji:'⭐', name:'Bintang', sound:'Bintang berkelip di langit!' },
+    { emoji:'🌸', name:'Bunga', sound:'Bunga mekar harum sekali!' }
+  ],
+  musik: [
+    { emoji:'🎸', name:'Gitar', sound:'Gitar dipetik! Jreng, jreng, jreng!' },
+    { emoji:'🥁', name:'Drum', sound:'Drum dipukul! Dug, dug, tak!' },
+    { emoji:'🎹', name:'Piano', sound:'Piano ditekan! Ting, nong, ting, nong!' },
+    { emoji:'🎺', name:'Terompet', sound:'Terompet ditiup! Pret, pret, preeet!' },
+    { emoji:'🔔', name:'Lonceng', sound:'Lonceng berbunyi! Teng, teng, teng!' },
+    { emoji:'🎻', name:'Biola', sound:'Biola digesek! Ngiiing, merdu sekali!' },
+    { emoji:'🪇', name:'Marakas', sound:'Marakas digoyang! Cik, cik, cik!' },
+    { emoji:'🎤', name:'Mikrofon', sound:'Ayo bernyanyi bersama! La, la, la!' },
+    { emoji:'🎵', name:'Nada', sound:'Do, Re, Mi, Fa, Sol, La, Si, Do!' }
+  ],
+  laut: [
+    { emoji:'🐠', name:'Ikan', sound:'Ikan berenang di air! Blub, blub, blub!' },
+    { emoji:'🐳', name:'Paus', sound:'Ikan paus besar menyemburkan air! Wuuush!' },
+    { emoji:'🐬', name:'Lumba-lumba', sound:'Lumba-lumba pintar melompat di laut!' },
+    { emoji:'🐙', name:'Gurita', sound:'Gurita punya delapan tentakel yang panjang!' },
+    { emoji:'🦀', name:'Kepiting', sound:'Kepiting berjalan menyamping! Klip, klap!' },
+    { emoji:'🐢', name:'Penyu', sound:'Penyu berenang pelan dengan cangkang kuat!' },
+    { emoji:'🦈', name:'Hiu', sound:'Ikan hiu berenang cepat di samudra!' },
+    { emoji:'🪼', name:'Ubur-ubur', sound:'Ubur-ubur melayang lembut di dalam air!' },
+    { emoji:'⭐', name:'Bintang Laut', sound:'Bintang laut menempel di pasir pantai!' }
+  ]
+};
+
+/* ==========================================================================
+   2. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+   ========================================================================== */
+let data = loadData();
+let activeProfileId = null;
+let soundEnabled = true;
+let pickedAvatar = AVATARS[0];
+let isManageMode = false;
+let editingProfileId = null;
+let gateExpected = 0;
+let activeSoundboardTheme = 'hewan';
+
+// State Mode 1 (Quiz)
+let quizModule = '', quizTarget = null, quizLock = false;
+// State Mode 2 (Fun Thinkers)
+let ftModule = '', ftItems = [], ftSlots = [], ftPlacements = {}, ftSelected = null, ftFlipped = false, ftScored = false, ftVoice = '';
+// State Mode 3 (Mini-Games)
+let memSize = 4, memCards = [], memFlipped = [], memMatched = 0, memLock = false;
+let sizeTargetType = 'besar', sizeCurrentItem = null, sizeLock = false;
+let shadowTarget = null, shadowLock = false;
+let oddTarget = null, oddLock = false, oddVoice = '';
+let patternAnswer = null, patternLock = false, patternVoice = '';
+let sortingCurrent = null, sortingLock = false, sortingVoice = '';
+let countTarget = 3, countTapped = 0, countItem = null, countLock = false;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.profiles)) {
+        if (!parsed.settings) parsed.settings = { visualMode: 'photo' };
+        return parsed;
+      }
+    }
+  } catch (e) { console.error('Gagal memuat data:', e); }
+  return {
+    settings: { visualMode: 'photo' },
+    profiles: [{ id: 'p1', name: 'Adik', avatar: '🐻', stars: 0, stats: {} }]
+  };
+}
+
+function saveData() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+  catch (e) { console.error('Gagal menyimpan data:', e); }
+}
+
+function getProfile() {
+  return data.profiles.find(p => p.id === activeProfileId);
+}
+
+function getStat(p, key) {
+  if (!p.stats) p.stats = {};
+  if (!p.stats[key]) p.stats[key] = { benar: 0, total: 0 };
+  return p.stats[key];
+}
+
+/* ==========================================================================
+   2B. KONTROL SAKELAR MODE VISUAL (FOTO NYATA MONTESSORI vs ILUSTRASI)
+   ========================================================================== */
+function updateVisualModeUI() {
+  const photoOn = isPhotoMode();
+  const headerBtn = document.getElementById('btn-visual-toggle');
+  if (headerBtn) {
+    headerBtn.innerHTML = photoOn
+      ? '<span>📷</span> <span class="hidden sm:inline">Foto</span>'
+      : '<span>🎨</span> <span class="hidden sm:inline">Ikon</span>';
+  }
+  const menuPill = document.getElementById('menu-visual-pill');
+  if (menuPill) {
+    menuPill.textContent = photoOn ? '📷 Mode Foto Nyata' : '🎨 Mode Ilustrasi';
+    menuPill.className = photoOn
+      ? 'cursor-pointer text-xs font-extrabold px-3 py-1.5 rounded-full border transition bg-emerald-50 text-emerald-700 border-emerald-200'
+      : 'cursor-pointer text-xs font-extrabold px-3 py-1.5 rounded-full border transition bg-orange-50 text-orange-700 border-orange-200';
+  }
+  const pPhoto = document.getElementById('parent-mode-photo');
+  const pIllus = document.getElementById('parent-mode-illus');
+  if (pPhoto && pIllus) {
+    pPhoto.className = photoOn
+      ? 'px-3.5 py-2 rounded-xl text-xs font-black transition bg-emerald-500 text-white shadow-sm'
+      : 'px-3.5 py-2 rounded-xl text-xs font-black transition text-slate-600 hover:text-slate-800';
+    pIllus.className = !photoOn
+      ? 'px-3.5 py-2 rounded-xl text-xs font-black transition bg-orange-500 text-white shadow-sm'
+      : 'px-3.5 py-2 rounded-xl text-xs font-black transition text-slate-600 hover:text-slate-800';
+  }
+}
+
+function setVisualMode(mode) {
+  if (!data.settings) data.settings = {};
+  data.settings.visualMode = mode;
+  saveData();
+  playTone('pop');
+  updateVisualModeUI();
+  showToast(mode === 'photo' ? '📷 Mode Foto Nyata (Montessori) aktif!' : '🎨 Mode Ilustrasi (Ringan) aktif!');
+  refreshActiveGameVisuals();
+}
+
+function toggleVisualMode() {
+  setVisualMode(isPhotoMode() ? 'illustration' : 'photo');
+}
+
+function refreshActiveGameVisuals() {
+  if (document.getElementById('screen-quiz').classList.contains('active') && quizModule) nextQuizQuestion();
+  else if (document.getElementById('screen-ft').classList.contains('active') && ftModule) { renderTray(); renderBoard(); }
+  else if (document.getElementById('screen-soundboard').classList.contains('active')) renderSoundboard(activeSoundboardTheme);
+  else if (document.getElementById('screen-odd').classList.contains('active')) nextOddQuestion();
+  else if (document.getElementById('screen-sorting').classList.contains('active')) nextSortingQuestion();
+  else if (document.getElementById('screen-memory').classList.contains('active')) renderMemoryGrid();
+}
+
+/* ==========================================================================
+   3. AUDIO: WEB SPEECH API & EFEK SUARA RINGAN (WEB AUDIO API)
+   ========================================================================== */
+let audioCtx = null;
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+      osc.start(now); osc.stop(now + 0.4);
+    } else if (type === 'wrong') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(180, now + 0.2);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+      osc.start(now); osc.stop(now + 0.22);
+    } else if (type === 'pop') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    }
+  } catch (e) {}
+}
+
+function speak(text) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'id-ID';
+    u.rate = 0.9;
+    u.pitch = 1.12;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('btn-sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+  if (!soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  showToast(soundEnabled ? 'Suara diaktifkan 🔊' : 'Suara dimatikan 🔇');
+}
+
+/* ==========================================================================
+   4. NAVIGASI, MODAL & TOAST
+   ========================================================================== */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id !== 'screen-profiles') isManageMode = false;
+  if (id === 'screen-profiles') renderProfiles();
+  if (id === 'screen-menu') updateMenuHeader();
+}
+
+function goHomeSafe() {
+  if (activeProfileId && getProfile()) {
+    showScreen('screen-menu');
+  } else {
+    showScreen('screen-profiles');
+  }
+}
+
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (m) {
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+}
+
+function closeModals() {
+  document.querySelectorAll('#modal-add, #modal-gate, #modal-confirm').forEach(m => {
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  });
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.remove('opacity-0');
+  t.classList.add('opacity-100');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.classList.remove('opacity-100');
+    t.classList.add('opacity-0');
+  }, 2400);
+}
+
+function showConfirmModal(title, msg, onConfirm, icon = '⚠️') {
+  document.getElementById('confirm-icon').textContent = icon;
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent = msg;
+  const okBtn = document.getElementById('confirm-ok-btn');
+  okBtn.onclick = () => { closeModals(); onConfirm(); };
+  openModal('modal-confirm');
+}
+
+/* ==========================================================================
+   5. PROFIL & MENU UTAMA
+   ========================================================================== */
+function toggleManageMode() {
+  playTone('pop');
+  isManageMode = !isManageMode;
+  renderProfiles();
+}
+
+function openAddProfileModal() {
+  editingProfileId = null;
+  pickedAvatar = AVATARS[0];
+  document.getElementById('modal-profile-title').textContent = 'Tambah Profil Anak';
+  document.getElementById('modal-profile-submit').textContent = 'Simpan Profil';
+  document.getElementById('input-name').value = '';
+  renderAvatarPicker();
+  openModal('modal-add');
+}
+
+function openEditProfileModal(id) {
+  const p = data.profiles.find(x => x.id === id);
+  if (!p) return;
+  playTone('pop');
+  editingProfileId = p.id;
+  pickedAvatar = p.avatar;
+  document.getElementById('modal-profile-title').textContent = 'Edit Profil Anak';
+  document.getElementById('modal-profile-submit').textContent = 'Simpan Perubahan';
+  document.getElementById('input-name').value = p.name;
+  renderAvatarPicker();
+  openModal('modal-add');
+}
+
+function renderProfiles() {
+  const container = document.getElementById('profile-list');
+  const manageBtn = document.getElementById('btn-manage-profiles');
+  const manageBanner = document.getElementById('manage-banner');
+  const subtitle = document.getElementById('profile-subtitle');
+
+  if (data.profiles.length === 0) {
+    isManageMode = false;
+    manageBtn.classList.add('hidden');
+    manageBanner.classList.add('hidden');
+    subtitle.textContent = 'Belum ada profil anak. Yuk buat profil pertama!';
+    container.className = 'max-w-md mx-auto';
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl p-8 text-center shadow-sm border-2 border-dashed border-orange-300">
+        <div class="text-6xl mb-3">👶</div>
+        <h3 class="text-xl font-black text-slate-800 mb-1">Belum Ada Profil Anak</h3>
+        <p class="text-sm font-semibold text-slate-500 mb-5">Buat profil dulu supaya bintang dan progres belajar si kecil tersimpan rapi.</p>
+        <button onclick="openAddProfileModal()" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-black px-7 py-3 rounded-full shadow-[0_5px_0_#C2410C]">
+          ➕ Buat Profil Baru
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  manageBtn.classList.remove('hidden');
+  container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4';
+
+  if (isManageMode) {
+    manageBtn.className = 'bg-amber-500 hover:bg-amber-600 text-white border-2 border-amber-500 font-extrabold px-4 py-2 rounded-full text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center gap-1.5';
+    manageBtn.innerHTML = '<span>✅</span> <span>Selesai Kelola</span>';
+    manageBanner.classList.remove('hidden');
+    subtitle.textContent = 'Ubah nama/avatar atau hapus profil yang tidak digunakan.';
+  } else {
+    manageBtn.className = 'bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-extrabold px-4 py-2 rounded-full text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center gap-1.5';
+    manageBtn.innerHTML = '<span>⚙️</span> <span>Kelola Profil</span>';
+    manageBanner.classList.add('hidden');
+    subtitle.textContent = 'Ketuk gambar profilmu untuk mulai belajar!';
+  }
+
+  container.innerHTML = '';
+
+  data.profiles.forEach(p => {
+    const card = document.createElement('div');
+    card.className = `relative bg-white rounded-3xl p-5 shadow-sm border-2 flex flex-col items-center transition ${
+      isManageMode
+        ? 'border-amber-300 border-b-[6px] border-b-amber-400'
+        : 'btn-3d cursor-pointer border-orange-100 border-b-[6px] border-b-orange-300 hover:bg-orange-50/40'
+    }`;
+
+    card.innerHTML = `
+      <span class="text-5xl sm:text-6xl mb-2">${p.avatar}</span>
+      <span class="text-lg font-black text-slate-800 text-center leading-tight">${p.name}</span>
+      <span class="text-sm font-extrabold text-amber-500 mt-1">⭐ ${p.stars}</span>
+      ${isManageMode ? `
+        <div class="flex gap-2 w-full mt-3.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="openEditProfileModal('${p.id}')" class="flex-1 bg-sky-100 hover:bg-sky-200 text-sky-700 font-extrabold text-xs py-2 rounded-xl transition active:scale-95">✏️ Edit</button>
+          <button type="button" onclick="confirmDeleteProfile('${p.id}')" class="flex-1 bg-red-100 hover:bg-red-200 text-red-700 font-extrabold text-xs py-2 rounded-xl transition active:scale-95">🗑️ Hapus</button>
+        </div>
+      ` : ''}
+    `;
+
+    if (!isManageMode) {
+      card.onclick = () => {
+        playTone('pop');
+        activeProfileId = p.id;
+        speak(`Halo ${p.name}! Ayo kita bermain dan belajar!`);
+        showScreen('screen-menu');
+      };
+    }
+    container.appendChild(card);
+  });
+
+  const addBtn = document.createElement('button');
+  addBtn.className = 'rounded-3xl p-5 border-2 border-dashed border-slate-300 hover:border-orange-400 text-slate-500 hover:text-orange-500 flex flex-col items-center justify-center transition min-h-[155px]';
+  addBtn.innerHTML = `<span class="text-4xl mb-2">➕</span><span class="font-extrabold text-base">Tambah Anak</span>`;
+  addBtn.onclick = openAddProfileModal;
+  container.appendChild(addBtn);
+}
+
+function renderAvatarPicker() {
+  const picker = document.getElementById('avatar-picker');
+  picker.innerHTML = AVATARS.map(av => `
+    <button type="button" onclick="selectAvatar('${av}')" class="text-3xl p-2 rounded-2xl border-2 transition ${pickedAvatar === av ? 'border-orange-500 bg-orange-50 scale-105' : 'border-transparent hover:bg-slate-100'}">${av}</button>
+  `).join('');
+}
+
+function selectAvatar(av) {
+  pickedAvatar = av;
+  playTone('pop');
+  renderAvatarPicker();
+}
+
+function saveProfile() {
+  const name = document.getElementById('input-name').value.trim();
+  if (!name) {
+    showToast('Masukkan nama panggilan anak dulu ya!');
+    return;
+  }
+
+  if (editingProfileId) {
+    const p = data.profiles.find(x => x.id === editingProfileId);
+    if (p) {
+      p.name = name;
+      p.avatar = pickedAvatar;
+      saveData();
+      showToast(`Profil ${name} berhasil diperbarui!`);
+    }
+    editingProfileId = null;
+  } else {
+    data.profiles.push({ id: 'p' + Date.now(), name, avatar: pickedAvatar, stars: 0, stats: {} });
+    saveData();
+    showToast(`Profil ${name} berhasil ditambahkan!`);
+  }
+
+  closeModals();
+  if (document.getElementById('screen-parent').classList.contains('active')) {
+    renderAnalytics();
+  } else {
+    renderProfiles();
+  }
+  updateMenuHeader();
+}
+
+function updateMenuHeader() {
+  const p = getProfile();
+  if (!p) return;
+  document.getElementById('menu-avatar').textContent = p.avatar;
+  document.getElementById('menu-name').textContent = p.name;
+  document.getElementById('menu-stars').textContent = p.stars;
+  updateVisualModeUI();
+}
+
+function switchMenuTab(tab) {
+  playTone('pop');
+  const tabs = ['quiz', 'ft', 'mini'];
+  tabs.forEach(t => {
+    const btn = document.getElementById('tab-' + t);
+    const panel = document.getElementById('menu-' + t);
+    if (t === tab) {
+      btn.className = 'py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all bg-white text-orange-600 shadow-sm';
+      panel.classList.remove('hidden');
+    } else {
+      btn.className = 'py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-xs sm:text-sm md:text-base transition-all text-slate-600 hover:text-slate-800';
+      panel.classList.add('hidden');
+    }
+  });
+}
+
+function renderMenus() {
+  // Mode 1: Tebak Cepat (18)
+  document.getElementById('menu-quiz').innerHTML = QUIZ_META.map(m => `
+    <button onclick="startQuiz('${m.key}')" class="relative btn-3d bg-white rounded-3xl p-4 shadow-sm border-2 border-white border-b-[6px] ${m.border} text-center flex flex-col items-center hover:-translate-y-0.5 transition">
+      ${m.supportsPhoto ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-black bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200" title="Mendukung Mode Foto Nyata">📷</span>` : ''}
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sticker-medallion flex items-center justify-center mb-2.5">
+        <span class="text-4xl sm:text-5xl emoji-sticker">${m.icon}</span>
+      </div>
+      <span class="font-black text-slate-800 text-sm sm:text-base leading-tight">${m.title}</span>
+      <span class="text-[11px] sm:text-xs font-semibold text-slate-400 mt-1">${m.sub}</span>
+    </button>
+  `).join('');
+
+  // Mode 2: Fun Thinkers (16)
+  document.getElementById('menu-ft').innerHTML = FT_META.map(m => `
+    <button onclick="startBoard('${m.key}')" class="btn-3d bg-white rounded-3xl p-4 shadow-sm border-2 border-white border-b-[6px] ${m.border} text-center flex flex-col items-center hover:-translate-y-0.5 transition">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sticker-medallion flex items-center justify-center mb-2.5">
+        <span class="text-4xl sm:text-5xl emoji-sticker">${m.icon}</span>
+      </div>
+      <span class="font-black text-slate-800 text-sm sm:text-base leading-tight">${m.title}</span>
+      <span class="text-[11px] sm:text-xs font-semibold text-slate-400 mt-1">${m.sub}</span>
+    </button>
+  `).join('');
+
+  // Mode 3: Mini-Game (8)
+  document.getElementById('menu-mini').innerHTML = MINI_META.map(m => `
+    <button onclick="startMiniGame('${m.key}')" class="btn-3d ${m.bg} rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-b-[6px] text-left flex items-center gap-4 hover:-translate-y-0.5 transition">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center shrink-0">
+        <span class="text-4xl sm:text-5xl emoji-sticker">${m.icon}</span>
+      </div>
+      <div>
+        <div class="font-black text-slate-800 text-base sm:text-lg leading-tight">${m.title}</div>
+        <div class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">${m.sub}</div>
+      </div>
+    </button>
+  `).join('');
+}
+
+/* ==========================================================================
+   6. MODE 1: TEBAK CEPAT (18 KATEGORI)
+   ========================================================================== */
+function startQuiz(modKey) {
+  quizModule = modKey;
+  const meta = QUIZ_META.find(m => m.key === modKey);
+  document.getElementById('quiz-badge').textContent = `${meta.icon} ${meta.title}`;
+  showScreen('screen-quiz');
+  nextQuizQuestion();
+}
+
+function speakQuizPrompt() {
+  if (quizTarget) speak(quizTarget.prompt);
+}
+
+function nextQuizQuestion() {
+  quizLock = false;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-stars').textContent = getProfile().stars;
+
+  const pool = [...QUIZ_DATA[quizModule]].sort(() => Math.random() - 0.5);
+  const options = pool.slice(0, 3);
+  quizTarget = options[Math.floor(Math.random() * options.length)];
+
+  document.getElementById('quiz-prompt').textContent = quizTarget.prompt;
+  speak(quizTarget.prompt);
+
+  const container = document.getElementById('quiz-choices');
+  container.innerHTML = '';
+
+  options.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-orange-100 rounded-3xl p-4 sm:p-5 min-h-[175px] sm:min-h-[205px] flex flex-col items-center justify-center shadow-[0_7px_0_#FED7AA] transition';
+
+    if (quizModule === 'warna') {
+      btn.innerHTML = renderColorSplashSVG(item.color, item.id === 'putih');
+    } else if (quizModule === 'bentuk') {
+      btn.innerHTML = renderKawaiiShapeSVG(item.svg);
+    } else if (quizModule === 'angka' || quizModule === 'huruf_vokal') {
+      btn.innerHTML = `
+        <div class="w-20 h-20 rounded-2xl sticker-medallion flex items-center justify-center text-5xl font-black text-orange-500 shadow-inner">${item.num}</div>
+        <div class="text-lg sm:text-xl font-bold text-slate-600 mt-2.5 leading-tight">${item.dots}</div>`;
+    } else {
+      btn.innerHTML = renderSmartVisual(item.emoji, 'w-32 h-32 sm:w-36 sm:h-36 rounded-3xl', 'text-7xl', item.label);
+    }
+
+    btn.onclick = () => checkQuizAnswer(item, btn);
+    container.appendChild(btn);
+  });
+
+  hydratePhotos(container);
+}
+
+function checkQuizAnswer(item, btn) {
+  if (quizLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'quiz_' + quizModule);
+  st.total += 1;
+
+  if (item.id === quizTarget.id) {
+    quizLock = true;
+    st.benar += 1;
+    p.stars += 1;
+    saveData();
+
+    playTone('correct');
+    launchConfetti();
+    btn.classList.remove('border-orange-100', 'shadow-[0_7px_0_#FED7AA]');
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'shadow-[0_7px_0_#10B981]', 'animate-pop');
+    document.getElementById('quiz-stars').textContent = p.stars;
+
+    const pujian = ['Hebat!', 'Pintar sekali!', 'Hore, benar!', 'Keren!'][Math.floor(Math.random() * 4)];
+    document.getElementById('quiz-feedback').textContent = `🎉 ${pujian} Itu ${item.label}!`;
+    speak(`${pujian} Itu ${item.label}!`);
+    setTimeout(nextQuizQuestion, 1650);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Coba lagi yuk!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+/* ==========================================================================
+   7. MODE 2: FUN THINKERS (16 PAPAN LOGIKA 2x2)
+   ========================================================================== */
+function startBoard(modKey) {
+  ftModule = modKey;
+  ftPlacements = {};
+  ftSelected = null;
+  ftFlipped = false;
+  ftScored = false;
+
+  const meta = FT_META.find(m => m.key === modKey);
+  document.getElementById('ft-badge').textContent = `${meta.icon} ${meta.title}`;
+
+  const picked = [...FT_POOL[modKey]].sort(() => Math.random() - 0.5).slice(0, 4);
+  ftItems = picked.map((item, idx) => ({ ...item, num: idx + 1 }));
+  ftSlots = [...ftItems].sort(() => Math.random() - 0.5);
+
+  showScreen('screen-ft');
+  document.getElementById('ft-stars').textContent = getProfile().stars;
+  document.getElementById('ft-feedback').textContent = '';
+  document.getElementById('btn-ft-next').classList.add('hidden');
+  document.getElementById('btn-flip').textContent = '🔄 Balik Bingkai!';
+  document.getElementById('btn-flip').disabled = true;
+
+  setFtInstruction('1️⃣ Ketuk salah satu keping soal (1–4) di bawah!');
+  renderTray();
+  renderBoard();
+  renderKeyPattern();
+}
+
+function setFtInstruction(text, voiceText) {
+  document.getElementById('ft-instruction').textContent = text;
+  ftVoice = voiceText || text.replace(/[1️⃣2️⃣✨🔄]/g, '');
+}
+
+function speakFtInstruction() { speak(ftVoice); }
+
+function renderTray() {
+  const tray = document.getElementById('tiles-tray');
+  tray.innerHTML = '';
+  const placedNums = Object.values(ftPlacements);
+
+  ftItems.forEach(item => {
+    const isSel = ftSelected === item.num;
+    const isPlaced = placedNums.includes(item.num);
+    const btn = document.createElement('button');
+    btn.className = `relative bg-white rounded-2xl p-2 sm:p-2.5 text-center border-4 flex flex-col items-center transition-all ${
+      isSel ? 'border-orange-500 bg-orange-50 -translate-y-1 shadow-[0_6px_0_#F97316]' :
+      isPlaced ? 'opacity-35 pointer-events-none scale-95 border-slate-200' :
+      'border-slate-200 shadow-[0_4px_0_#CBD5E1]'
+    }`;
+
+    const usePhoto = isPhotoMode() && Boolean(PHOTO_WIKI_MAP[item.qVisual]) && ftModule !== 'bayangan';
+    const visualHtml = usePhoto
+      ? renderSmartVisual(item.qVisual, 'w-12 h-12 sm:w-14 sm:h-14 rounded-xl my-0.5', 'text-3xl', item.qText)
+      : `<span class="${item.qVisual.length > 3 ? 'text-lg sm:text-xl' : 'text-3xl sm:text-4xl'} block my-1 leading-tight">${item.qVisual}</span>`;
+
+    btn.innerHTML = `
+      <span class="absolute -top-2.5 -left-2 bg-slate-800 text-white w-6 h-6 rounded-full text-xs font-black flex items-center justify-center shadow z-10">${item.num}</span>
+      ${visualHtml}
+      <span class="text-[11px] font-extrabold text-slate-600 block truncate w-full mt-0.5">${item.qText}</span>
+    `;
+    btn.onclick = () => {
+      if (ftFlipped) return;
+      playTone('pop');
+      ftSelected = item.num;
+      setFtInstruction(`Keping ${item.num}: ${item.voice}`, item.voice);
+      speak(item.voice);
+      renderTray();
+    };
+    tray.appendChild(btn);
+  });
+
+  hydratePhotos(tray);
+}
+
+function renderBoard() {
+  const grid = document.getElementById('frame-grid');
+  grid.innerHTML = '';
+
+  ftSlots.forEach((slotItem, idx) => {
+    const placedNum = ftPlacements[idx];
+    const isWrong = ftFlipped && placedNum !== slotItem.num;
+
+    const slot = document.createElement('div');
+    slot.className = `aspect-square relative cursor-pointer preserve-3d ${ftFlipped ? 'rotate-y-180' : ''}`;
+
+    const usePhoto = !slotItem.isShadow && isPhotoMode() && Boolean(PHOTO_WIKI_MAP[slotItem.aVisual]);
+    const ansVisualHtml = usePhoto
+      ? renderSmartVisual(slotItem.aVisual, 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl', 'text-4xl', slotItem.aText)
+      : `<span class="text-4xl sm:text-5xl font-black text-slate-800 leading-none ${slotItem.isShadow ? 'shadow-silhouette' : ''}">${slotItem.aVisual}</span>`;
+
+    slot.innerHTML = `
+      <div class="absolute inset-0 backface-hidden rounded-2xl flex flex-col items-center justify-center p-2 ${
+        placedNum ? 'bg-teal-50 border-4 border-teal-500' : 'bg-white border-3 border-dashed border-slate-400'
+      }">
+        ${placedNum ? `<div class="absolute top-1.5 right-1.5 bg-orange-500 text-white w-8 h-8 rounded-full font-black text-base flex items-center justify-center shadow z-10">${placedNum}</div>` : ''}
+        ${ansVisualHtml}
+        <span class="text-xs font-extrabold text-slate-500 mt-1.5">${slotItem.aText}</span>
+      </div>
+      <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden border-4 ${isWrong ? 'border-red-500 ring-4 ring-red-400' : 'border-white'}">
+        ${placedNum ? TILE_PATTERNS[placedNum] : ''}
+      </div>
+    `;
+    slot.onclick = () => handleSlotClick(idx);
+    grid.appendChild(slot);
+  });
+
+  hydratePhotos(grid);
+
+  const allPlaced = Object.keys(ftPlacements).length === 4;
+  document.getElementById('btn-flip').disabled = !allPlaced;
+  if (allPlaced && !ftFlipped) {
+    setFtInstruction('✨ Semua keping terpasang! Ketuk "Balik Bingkai!" untuk cek pola!', 'Semua keping sudah terpasang! Ayo ketuk tombol Balik Bingkai!');
+    speak('Semua keping sudah terpasang! Ayo ketuk tombol Balik Bingkai!');
+  }
+}
+
+function handleSlotClick(idx) {
+  if (ftFlipped) return;
+  if (ftPlacements[idx] && !ftSelected) {
+    playTone('pop');
+    delete ftPlacements[idx];
+    renderTray();
+    renderBoard();
+    return;
+  }
+  if (ftSelected) {
+    playTone('pop');
+    ftPlacements[idx] = ftSelected;
+    ftSelected = null;
+    renderTray();
+    renderBoard();
+  } else {
+    speak('Ketuk keping soal di atas dulu ya!');
+  }
+}
+
+function renderKeyPattern() {
+  const kg = document.getElementById('key-grid');
+  kg.innerHTML = ftSlots.map(s => `<div class="rounded-md overflow-hidden">${TILE_PATTERNS[s.num]}</div>`).join('');
+}
+
+function toggleFlip() {
+  ftFlipped = !ftFlipped;
+  playTone('pop');
+  const btn = document.getElementById('btn-flip');
+  const fb = document.getElementById('ft-feedback');
+
+  if (ftFlipped) {
+    btn.textContent = '↩️ Balik Lagi (Perbaiki)';
+    let correct = 0;
+    ftSlots.forEach((s, idx) => { if (ftPlacements[idx] === s.num) correct++; });
+
+    if (!ftScored) {
+      const p = getProfile();
+      const st = getStat(p, 'ft_' + ftModule);
+      st.total += 4;
+      st.benar += correct;
+      if (correct === 4) p.stars += 2;
+      saveData();
+      ftScored = true;
+      document.getElementById('ft-stars').textContent = p.stars;
+    }
+
+    if (correct === 4) {
+      playTone('correct');
+      launchConfetti();
+      fb.className = 'text-center text-lg sm:text-xl font-black mt-4 text-emerald-600 animate-pop';
+      fb.textContent = '🎉 Hore! Polanya cocok semua! (+2 Bintang)';
+      speak('Hore! Polanya cocok semua! Pintar sekali!');
+      document.getElementById('btn-ft-next').classList.remove('hidden');
+    } else {
+      playTone('wrong');
+      fb.className = 'text-center text-base sm:text-lg font-black mt-4 text-orange-600';
+      fb.textContent = `Ada ${4 - correct} pola belum cocok (bingkai merah). Yuk balik lagi dan perbaiki!`;
+      speak('Ada pola yang belum cocok. Yuk balik lagi dan perbaiki!');
+    }
+  } else {
+    btn.textContent = '🔄 Balik Bingkai!';
+    fb.className = 'text-center text-sm font-bold mt-4 text-slate-500';
+    fb.textContent = 'Ketuk keping yang ingin dipindah untuk melepasnya.';
+  }
+  renderBoard();
+}
+
+/* ==========================================================================
+   8. MODE 3: MINI-GAME VARIASI (8 PERMAINAN)
+   ========================================================================== */
+function startMiniGame(key) {
+  playTone('pop');
+  if (key === 'memory') startMemory(4);
+  else if (key === 'size') startSizeGame();
+  else if (key === 'shadow') startShadowGame();
+  else if (key === 'odd') startOddGame();
+  else if (key === 'pattern') startPatternGame();
+  else if (key === 'sorting') startSortingGame();
+  else if (key === 'counting') startCountingGame();
+  else if (key === 'soundboard') { showScreen('screen-soundboard'); renderSoundboard('hewan'); }
+}
+
+// --- 3A. CARI PASANGAN (MEMORY CARD 2x2 & 3x2) ---
+function startMemory(size) {
+  memSize = size;
+  memFlipped = [];
+  memMatched = 0;
+  memLock = false;
+
+  document.getElementById('mem-lvl-2x2').className = size === 4 ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-white text-teal-700 shadow-sm' : 'px-3 py-1 rounded-full text-xs font-extrabold text-slate-600';
+  document.getElementById('mem-lvl-3x2').className = size === 6 ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-white text-teal-700 shadow-sm' : 'px-3 py-1 rounded-full text-xs font-extrabold text-slate-600';
+
+  const themes = [
+    { name: 'Hewan Lucu', items: ['🐱', '🐶', '🐰', '🐼', '🦁', '🐸'] },
+    { name: 'Buah Segar', items: ['🍎', '🍌', '🍉', '🍓', '🍇', '🍊'] },
+    { name: 'Kendaraan', items: ['🚗', '✈️', '🚢', '🚂', '🚲', '🚌'] }
+  ];
+  const theme = themes[Math.floor(Math.random() * themes.length)];
+  document.getElementById('mem-theme-label').textContent = `Tema: ${theme.name}`;
+  document.getElementById('mem-stars').textContent = getProfile().stars;
+  document.getElementById('mem-feedback').textContent = '';
+  document.getElementById('btn-mem-next').classList.add('hidden');
+
+  const pairCount = size / 2;
+  const chosen = [...theme.items].sort(() => Math.random() - 0.5).slice(0, pairCount);
+  memCards = [...chosen, ...chosen].sort(() => Math.random() - 0.5).map((emoji, i) => ({ id: i, emoji, flipped: false, matched: false }));
+
+  showScreen('screen-memory');
+  speak('Ayo cari dua gambar yang sama!');
+  renderMemoryGrid();
+}
+
+function renderMemoryGrid() {
+  const grid = document.getElementById('memory-grid');
+  grid.className = `grid ${memSize === 4 ? 'grid-cols-2 max-w-xs' : 'grid-cols-3 max-w-md'} gap-3.5 mx-auto perspective-800`;
+  grid.innerHTML = '';
+
+  memCards.forEach((c, idx) => {
+    const card = document.createElement('div');
+    card.className = `aspect-square relative cursor-pointer preserve-3d ${c.flipped || c.matched ? 'rotate-y-180' : ''}`;
+    const faceHtml = renderSmartVisual(c.emoji, 'w-full h-full rounded-2xl', 'text-5xl sm:text-6xl', 'Kartu');
+    card.innerHTML = `
+      <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-teal-400 to-teal-500 rounded-3xl border-4 border-white shadow-md flex items-center justify-center text-4xl text-white font-black">❓</div>
+      <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl border-4 p-1.5 flex items-center justify-center shadow-md ${c.matched ? 'bg-emerald-50 border-emerald-400' : 'bg-white border-teal-300'}">${faceHtml}</div>
+    `;
+    card.onclick = () => flipMemoryCard(idx);
+    grid.appendChild(card);
+  });
+
+  hydratePhotos(grid);
+}
+
+function flipMemoryCard(idx) {
+  const card = memCards[idx];
+  if (memLock || card.flipped || card.matched) return;
+
+  playTone('pop');
+  card.flipped = true;
+  memFlipped.push(idx);
+  renderMemoryGrid();
+
+  if (memFlipped.length === 2) {
+    memLock = true;
+    const [i1, i2] = memFlipped;
+    const p = getProfile();
+    const st = getStat(p, 'mini_memory');
+    st.total += 1;
+
+    if (memCards[i1].emoji === memCards[i2].emoji) {
+      st.benar += 1;
+      memCards[i1].matched = true;
+      memCards[i2].matched = true;
+      memMatched += 2;
+      memFlipped = [];
+      memLock = false;
+      playTone('correct');
+      saveData();
+      renderMemoryGrid();
+
+      if (memMatched === memSize) {
+        p.stars += 2;
+        saveData();
+        launchConfetti();
+        document.getElementById('mem-stars').textContent = p.stars;
+        document.getElementById('mem-feedback').textContent = '🎉 Hebat! Semua pasangan ketemu! (+2 Bintang)';
+        document.getElementById('btn-mem-next').classList.remove('hidden');
+        speak('Hebat sekali! Semua pasangan gambar sudah ketemu!');
+      }
+    } else {
+      saveData();
+      setTimeout(() => {
+        memCards[i1].flipped = false;
+        memCards[i2].flipped = false;
+        memFlipped = [];
+        memLock = false;
+        renderMemoryGrid();
+      }, 850);
+    }
+  }
+}
+
+// --- 3B. BESAR ATAU KECIL? ---
+function startSizeGame() {
+  showScreen('screen-size');
+  nextSizeQuestion();
+}
+
+function speakSizePrompt() {
+  if (!sizeCurrentItem) return;
+  const txt = sizeTargetType === 'besar' ? `Mana ${sizeCurrentItem.name} yang lebih BESAR?` : `Mana ${sizeCurrentItem.name} yang lebih KECIL?`;
+  speak(txt);
+}
+
+function nextSizeQuestion() {
+  sizeLock = false;
+  document.getElementById('size-feedback').textContent = '';
+  document.getElementById('size-stars').textContent = getProfile().stars;
+
+  const pool = [
+    { emoji:'🐘', name:'Gajah' }, { emoji:'🍎', name:'Apel' }, { emoji:'⚽', name:'Bola' },
+    { emoji:'🚗', name:'Mobil' }, { emoji:'🐻', name:'Beruang' }, { emoji:'🌸', name:'Bunga' },
+    { emoji:'🎈', name:'Balon' }, { emoji:'🐢', name:'Kura-kura' }
+  ];
+  sizeCurrentItem = pool[Math.floor(Math.random() * pool.length)];
+  sizeTargetType = Math.random() < 0.5 ? 'besar' : 'kecil';
+
+  const promptTxt = sizeTargetType === 'besar'
+    ? `Mana ${sizeCurrentItem.name} yang lebih BESAR?`
+    : `Mana ${sizeCurrentItem.name} yang lebih KECIL?`;
+  document.getElementById('size-prompt').textContent = promptTxt;
+  speak(promptTxt);
+
+  const sides = ['besar', 'kecil'].sort(() => Math.random() - 0.5);
+  const container = document.getElementById('size-choices');
+  container.innerHTML = '';
+
+  sides.forEach(type => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-slate-200 rounded-3xl min-h-[200px] sm:min-h-[230px] flex items-center justify-center shadow-[0_7px_0_#CBD5E1]';
+    const sizeClass = type === 'besar' ? 'text-[7.5rem] sm:text-[9rem]' : 'text-4xl sm:text-5xl';
+    btn.innerHTML = `<span class="${sizeClass} leading-none">${sizeCurrentItem.emoji}</span>`;
+    btn.onclick = () => checkSizeAnswer(type, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkSizeAnswer(type, btn) {
+  if (sizeLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'mini_size');
+  st.total += 1;
+
+  if (type === sizeTargetType) {
+    sizeLock = true;
+    st.benar += 1;
+    p.stars += 1;
+    saveData();
+    playTone('correct');
+    launchConfetti();
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'animate-pop');
+    document.getElementById('size-stars').textContent = p.stars;
+    document.getElementById('size-feedback').textContent = `🎉 Benar! Ini yang lebih ${sizeTargetType.toUpperCase()}!`;
+    speak(`Pintar! Ini yang lebih ${sizeTargetType}!`);
+    setTimeout(nextSizeQuestion, 1600);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Coba lihat ukurannya lagi yuk!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+// --- 3C. TEBAK BAYANGAN CEPAT ---
+function startShadowGame() {
+  showScreen('screen-shadow');
+  nextShadowQuestion();
+}
+
+function speakShadowPrompt() { speak('Bayangan siapakah ini? Ayo pilih gambarnya!'); }
+
+function nextShadowQuestion() {
+  shadowLock = false;
+  document.getElementById('shadow-feedback').textContent = '';
+  document.getElementById('shadow-stars').textContent = getProfile().stars;
+
+  const pool = [
+    { emoji:'🐘', name:'Gajah' }, { emoji:'🦋', name:'Kupu-kupu' }, { emoji:'🦕', name:'Dinosaurus' },
+    { emoji:'🚗', name:'Mobil' }, { emoji:'✈️', name:'Pesawat' }, { emoji:'🍍', name:'Nanas' },
+    { emoji:'🐢', name:'Kura-kura' }, { emoji:'🐳', name:'Paus' }, { emoji:'🦒', name:'Jerapah' }
+  ];
+  const opts = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+  shadowTarget = opts[Math.floor(Math.random() * opts.length)];
+
+  document.getElementById('shadow-target').textContent = shadowTarget.emoji;
+  speak('Bayangan siapakah ini?');
+
+  const container = document.getElementById('shadow-choices');
+  container.innerHTML = '';
+  opts.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-slate-200 rounded-3xl py-6 px-3 flex flex-col items-center justify-center shadow-[0_7px_0_#CBD5E1]';
+    btn.innerHTML = `<span class="text-6xl sm:text-7xl leading-none">${item.emoji}</span>`;
+    btn.onclick = () => checkShadowAnswer(item, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkShadowAnswer(item, btn) {
+  if (shadowLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'mini_shadow');
+  st.total += 1;
+
+  if (item.name === shadowTarget.name) {
+    shadowLock = true;
+    st.benar += 1;
+    p.stars += 1;
+    saveData();
+    playTone('correct');
+    launchConfetti();
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'animate-pop');
+    document.getElementById('shadow-stars').textContent = p.stars;
+    document.getElementById('shadow-feedback').textContent = `🎉 Betul! Itu bayangan ${item.name}!`;
+    speak(`Hebat! Itu bayangan ${item.name}!`);
+    setTimeout(nextShadowQuestion, 1600);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Bukan yang itu, coba lagi yuk!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+// --- 3D. PAPAN SUARA BEBAS (EKSPLORASI) ---
+function renderSoundboard(theme) {
+  activeSoundboardTheme = theme;
+  ['hewan', 'kendaraan', 'buah', 'alam', 'musik', 'laut'].forEach(t => {
+    const b = document.getElementById('sb-tab-' + t);
+    if (!b) return;
+    b.className = t === theme
+      ? 'px-4 py-2 rounded-full font-extrabold text-sm bg-orange-500 text-white shadow-sm'
+      : 'px-4 py-2 rounded-full font-extrabold text-sm bg-white text-slate-600 border border-slate-200';
+  });
+
+  const grid = document.getElementById('soundboard-grid');
+  grid.innerHTML = '';
+  SOUNDBOARD_DATA[theme].forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-2 border-orange-100 border-b-[6px] border-b-orange-300 rounded-3xl p-3 sm:p-4 flex flex-col items-center justify-center hover:bg-orange-50/40';
+    btn.innerHTML = `
+      ${renderSmartVisual(item.emoji, 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl mb-1.5', 'text-5xl sm:text-6xl', item.name)}
+      <span class="text-xs sm:text-sm font-black text-slate-700">${item.name}</span>`;
+    btn.onclick = () => {
+      playTone('pop');
+      btn.classList.add('animate-pop');
+      setTimeout(() => btn.classList.remove('animate-pop'), 350);
+      document.getElementById('sb-caption').textContent = `🔊 ${item.sound}`;
+      speak(item.sound);
+    };
+    grid.appendChild(btn);
+  });
+
+  hydratePhotos(grid);
+}
+
+// --- 3E. CARI YANG BERBEDA (ODD ONE OUT - MONTESSORI) ---
+function startOddGame() {
+  showScreen('screen-odd');
+  nextOddQuestion();
+}
+
+function speakOddPrompt() { speak(oddVoice); }
+
+function nextOddQuestion() {
+  oddLock = false;
+  document.getElementById('odd-feedback').textContent = '';
+  document.getElementById('odd-stars').textContent = getProfile().stars;
+
+  const groups = [
+    { name: 'Buah', items: [{ e:'🍎', n:'Apel' }, { e:'🍌', n:'Pisang' }, { e:'🍉', n:'Semangka' }, { e:'🍓', n:'Stroberi' }] },
+    { name: 'Hewan', items: [{ e:'🐱', n:'Kucing' }, { e:'🐶', n:'Anjing' }, { e:'🐮', n:'Sapi' }, { e:'🐰', n:'Kelinci' }] },
+    { name: 'Kendaraan', items: [{ e:'🚗', n:'Mobil' }, { e:'🚌', n:'Bus' }, { e:'✈️', n:'Pesawat' }, { e:'🚢', n:'Kapal' }] },
+    { name: 'Pakaian', items: [{ e:'👕', n:'Baju' }, { e:'👟', n:'Sepatu' }, { e:'🧢', n:'Topi' }, { e:'🧥', n:'Jaket' }] }
+  ];
+  const shuffledGroups = [...groups].sort(() => Math.random() - 0.5);
+  const mainGroup = shuffledGroups[0];
+  const oddGroup = shuffledGroups[1];
+
+  const sameTwo = [...mainGroup.items].sort(() => Math.random() - 0.5).slice(0, 2).map(x => ({ ...x, isOdd: false }));
+  const oddOne = { ...oddGroup.items[Math.floor(Math.random() * oddGroup.items.length)], isOdd: true, groupName: oddGroup.name };
+  oddTarget = oddOne;
+
+  const options = [...sameTwo, oddOne].sort(() => Math.random() - 0.5);
+  oddVoice = 'Mana gambar yang berbeda sendiri? Dua gambar lainnya sama kelompok!';
+  document.getElementById('odd-prompt').textContent = 'Mana gambar yang BERBEDA sendiri?';
+  speak(oddVoice);
+
+  const container = document.getElementById('odd-choices');
+  container.innerHTML = '';
+  options.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-slate-200 rounded-3xl py-4 px-3 flex flex-col items-center justify-center shadow-[0_7px_0_#CBD5E1]';
+    btn.innerHTML = `
+      ${renderSmartVisual(item.e, 'w-20 h-20 sm:w-28 sm:h-28 rounded-2xl', 'text-6xl', item.n)}
+      <span class="text-xs sm:text-sm font-extrabold text-slate-600 mt-2">${item.n}</span>`;
+    btn.onclick = () => checkOddAnswer(item, btn);
+    container.appendChild(btn);
+  });
+
+  hydratePhotos(container);
+}
+
+function checkOddAnswer(item, btn) {
+  if (oddLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'mini_odd');
+  st.total += 1;
+
+  if (item.isOdd) {
+    oddLock = true;
+    st.benar += 1;
+    p.stars += 1;
+    saveData();
+    playTone('correct');
+    launchConfetti();
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'animate-pop');
+    document.getElementById('odd-stars').textContent = p.stars;
+    document.getElementById('odd-feedback').textContent = `🎉 Pintar! ${item.n} berbeda sendiri!`;
+    speak(`Pintar sekali! ${item.n} yang berbeda sendiri!`);
+    setTimeout(nextOddQuestion, 1700);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Yang itu ada temannya. Cari yang berbeda sendiri yuk!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+// --- 3F. LANJUTKAN POLA ABAB (EYFS EARLY MATH) ---
+function startPatternGame() {
+  showScreen('screen-pattern');
+  nextPatternQuestion();
+}
+
+function speakPatternPrompt() { speak(patternVoice); }
+
+function nextPatternQuestion() {
+  patternLock = false;
+  document.getElementById('pattern-feedback').textContent = '';
+  document.getElementById('pattern-stars').textContent = getProfile().stars;
+
+  const pairs = [
+    [{ e:'🍎', n:'Apel' }, { e:'🍌', n:'Pisang' }],
+    [{ e:'🔴', n:'Merah' }, { e:'🔵', n:'Biru' }],
+    [{ e:'🐱', n:'Kucing' }, { e:'🐶', n:'Anjing' }],
+    [{ e:'⭐', n:'Bintang' }, { e:'🌙', n:'Bulan' }],
+    [{ e:'🚗', n:'Mobil' }, { e:'✈️', n:'Pesawat' }],
+    [{ e:'🌸', n:'Bunga' }, { e:'🍀', n:'Daun' }]
+  ];
+  const pair = pairs[Math.floor(Math.random() * pairs.length)].sort(() => Math.random() - 0.5);
+  const A = pair[0], B = pair[1];
+  patternAnswer = B;
+
+  document.getElementById('pattern-seq').innerHTML = `
+    <span class="bg-slate-50 p-2 rounded-2xl border-2 border-slate-100">${A.e}</span>
+    <span class="bg-slate-50 p-2 rounded-2xl border-2 border-slate-100">${B.e}</span>
+    <span class="bg-slate-50 p-2 rounded-2xl border-2 border-slate-100">${A.e}</span>
+    <span class="bg-indigo-50 text-indigo-500 p-2 px-4 rounded-2xl border-3 border-dashed border-indigo-400 font-black">?</span>
+  `;
+
+  patternVoice = `${A.n}, ${B.n}, ${A.n}, lalu apa selanjutnya?`;
+  speak(patternVoice);
+
+  const opts = [A, B].sort(() => Math.random() - 0.5);
+  const container = document.getElementById('pattern-choices');
+  container.innerHTML = '';
+  opts.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-slate-200 rounded-3xl py-6 px-4 flex flex-col items-center justify-center shadow-[0_7px_0_#CBD5E1]';
+    btn.innerHTML = `<span class="text-6xl sm:text-7xl leading-none">${item.e}</span><span class="text-sm font-extrabold text-slate-600 mt-2">${item.n}</span>`;
+    btn.onclick = () => checkPatternAnswer(item, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkPatternAnswer(item, btn) {
+  if (patternLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'mini_pattern');
+  st.total += 1;
+
+  if (item.n === patternAnswer.n) {
+    patternLock = true;
+    st.benar += 1;
+    p.stars += 1;
+    saveData();
+    playTone('correct');
+    launchConfetti();
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'animate-pop');
+    document.getElementById('pattern-stars').textContent = p.stars;
+    document.getElementById('pattern-feedback').textContent = `🎉 Hebat! Selanjutnya adalah ${item.n}!`;
+    speak(`Hebat sekali! Selanjutnya adalah ${item.n}!`);
+    setTimeout(nextPatternQuestion, 1700);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Coba lihat urutannya lagi yuk!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+// --- 3G. PILAH KERANJANG (SORTING - MONTESSORI) ---
+function startSortingGame() {
+  showScreen('screen-sorting');
+  nextSortingQuestion();
+}
+
+function speakSortingPrompt() { speak(sortingVoice); }
+
+function nextSortingQuestion() {
+  sortingLock = false;
+  document.getElementById('sorting-feedback').textContent = '';
+  document.getElementById('sorting-stars').textContent = getProfile().stars;
+
+  const scenarios = [
+    {
+      baskets: [{ id:'buah', icon:'🍓', title:'Buah-buahan' }, { id:'kendaraan', icon:'🚗', title:'Kendaraan' }],
+      items: [
+        { e:'🍎', n:'Apel', b:'buah' }, { e:'🍌', n:'Pisang', b:'buah' }, { e:'🍉', n:'Semangka', b:'buah' },
+        { e:'🚌', n:'Bus', b:'kendaraan' }, { e:'✈️', n:'Pesawat', b:'kendaraan' }, { e:'🚂', n:'Kereta', b:'kendaraan' }
+      ]
+    },
+    {
+      baskets: [{ id:'laut', icon:'🌊', title:'Di Laut' }, { id:'langit', icon:'☁️', title:'Di Langit' }],
+      items: [
+        { e:'🐠', n:'Ikan', b:'laut' }, { e:'🐳', n:'Paus', b:'laut' }, { e:'🐙', n:'Gurita', b:'laut' },
+        { e:'🐦', n:'Burung', b:'langit' }, { e:'✈️', n:'Pesawat', b:'langit' }, { e:'🦋', n:'Kupu-kupu', b:'langit' }
+      ]
+    },
+    {
+      baskets: [{ id:'hewan', icon:'🐾', title:'Hewan' }, { id:'pakaian', icon:'👕', title:'Pakaian' }],
+      items: [
+        { e:'🐱', n:'Kucing', b:'hewan' }, { e:'🐘', n:'Gajah', b:'hewan' }, { e:'🐰', n:'Kelinci', b:'hewan' },
+        { e:'👟', n:'Sepatu', b:'pakaian' }, { e:'🧢', n:'Topi', b:'pakaian' }, { e:'🧥', n:'Jaket', b:'pakaian' }
+      ]
+    }
+  ];
+
+  const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
+  sortingCurrent = sc.items[Math.floor(Math.random() * sc.items.length)];
+
+  const itemWrap = document.getElementById('sorting-item-wrap');
+  itemWrap.innerHTML = renderSmartVisual(sortingCurrent.e, 'w-32 h-32 rounded-3xl', 'text-7xl', sortingCurrent.n);
+  hydratePhotos(itemWrap);
+
+  document.getElementById('sorting-item-name').textContent = sortingCurrent.n;
+  sortingVoice = `${sortingCurrent.n} masuk ke keranjang mana? ${sc.baskets[0].title}, atau ${sc.baskets[1].title}?`;
+  document.getElementById('sorting-prompt').textContent = `${sortingCurrent.n} masuk ke keranjang mana?`;
+  speak(sortingVoice);
+
+  const container = document.getElementById('sorting-baskets');
+  container.innerHTML = '';
+  sc.baskets.forEach(basket => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-emerald-200 rounded-3xl p-5 flex flex-col items-center justify-center shadow-[0_7px_0_#A7F3D0]';
+    btn.innerHTML = `<span class="text-5xl mb-2">${basket.icon}</span><span class="text-base sm:text-lg font-black text-slate-800">${basket.title}</span>`;
+    btn.onclick = () => checkSortingAnswer(basket, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkSortingAnswer(basket, btn) {
+  if (sortingLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'mini_sorting');
+  st.total += 1;
+
+  if (basket.id === sortingCurrent.b) {
+    sortingLock = true;
+    st.benar += 1;
+    p.stars += 1;
+    saveData();
+    playTone('correct');
+    launchConfetti();
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'animate-pop');
+    document.getElementById('sorting-stars').textContent = p.stars;
+    document.getElementById('sorting-feedback').textContent = `🎉 Betul! ${sortingCurrent.n} masuk keranjang ${basket.title}!`;
+    speak(`Betul sekali! ${sortingCurrent.n} masuk keranjang ${basket.title}!`);
+    setTimeout(nextSortingQuestion, 1700);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Coba keranjang yang satunya lagi yuk!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+// --- 3H. HITUNG & KETUK 1-5 (MONTESSORI 1-TO-1 CORRESPONDENCE) ---
+function startCountingGame() {
+  showScreen('screen-counting');
+  nextCountingQuestion();
+}
+
+function nextCountingQuestion() {
+  countLock = false;
+  countTapped = 0;
+  document.getElementById('counting-feedback').textContent = '';
+  document.getElementById('counting-stars').textContent = getProfile().stars;
+  document.getElementById('counting-choices-wrap').classList.add('hidden');
+
+  const items = [
+    { e:'🎈', n:'Balon' }, { e:'🍎', n:'Apel' }, { e:'⭐', n:'Bintang' },
+    { e:'🦆', n:'Bebek' }, { e:'🚗', n:'Mobil' }, { e:'🌸', n:'Bunga' }
+  ];
+  countItem = items[Math.floor(Math.random() * items.length)];
+  countTarget = Math.floor(Math.random() * 5) + 1;
+
+  document.getElementById('counting-instruction').textContent = `Ketuk setiap ${countItem.n} untuk menghitung!`;
+  document.getElementById('counting-progress').textContent = `Terhitung: 0 dari ${countTarget}`;
+  speak(`Ayo ketuk setiap ${countItem.n} satu per satu untuk menghitung!`);
+
+  const objContainer = document.getElementById('counting-objects');
+  objContainer.innerHTML = '';
+  const numWords = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima'];
+
+  for (let i = 0; i < countTarget; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'relative bg-amber-50 border-3 border-amber-200 rounded-2xl w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center text-5xl sm:text-6xl shadow-sm transition active:scale-90';
+    btn.dataset.counted = '0';
+    btn.innerHTML = `<span>${countItem.e}</span>`;
+    btn.onclick = () => {
+      if (btn.dataset.counted === '1') return;
+      btn.dataset.counted = '1';
+      countTapped += 1;
+      playTone('pop');
+      btn.className = 'relative bg-emerald-50 border-4 border-emerald-400 rounded-2xl w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center text-5xl sm:text-6xl shadow-sm animate-pop';
+      btn.innerHTML = `<span>${countItem.e}</span><span class="absolute -top-2.5 -right-2.5 bg-emerald-500 text-white w-7 h-7 rounded-full text-sm font-black flex items-center justify-center shadow">${countTapped}</span>`;
+      document.getElementById('counting-progress').textContent = `Terhitung: ${countTapped} dari ${countTarget}`;
+      speak(numWords[countTapped]);
+
+      if (countTapped === countTarget) {
+        setTimeout(showCountingNumberChoices, 650);
+      }
+    };
+    objContainer.appendChild(btn);
+  }
+}
+
+function showCountingNumberChoices() {
+  const wrap = document.getElementById('counting-choices-wrap');
+  wrap.classList.remove('hidden');
+  speak(`Hebat! Ada berapa ${countItem.n} semuanya? Pilih angkanya!`);
+
+  const allNums = [1, 2, 3, 4, 5].filter(n => n !== countTarget).sort(() => Math.random() - 0.5);
+  const opts = [countTarget, allNums[0], allNums[1]].sort(() => Math.random() - 0.5);
+
+  const container = document.getElementById('counting-choices');
+  container.innerHTML = '';
+  opts.forEach(num => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-3d bg-white border-4 border-slate-200 rounded-3xl py-5 text-5xl font-black text-orange-500 shadow-[0_7px_0_#CBD5E1]';
+    btn.textContent = num;
+    btn.onclick = () => checkCountingAnswer(num, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkCountingAnswer(num, btn) {
+  if (countLock) return;
+  const p = getProfile();
+  const st = getStat(p, 'mini_counting');
+  st.total += 1;
+
+  if (num === countTarget) {
+    countLock = true;
+    st.benar += 1;
+    p.stars += 2;
+    saveData();
+    playTone('correct');
+    launchConfetti();
+    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-600', 'animate-pop');
+    document.getElementById('counting-stars').textContent = p.stars;
+    document.getElementById('counting-feedback').textContent = `🎉 Benar! Ada ${countTarget} ${countItem.n}! (+2 Bintang)`;
+    speak(`Pintar sekali! Ada ${countTarget} ${countItem.n}!`);
+    setTimeout(nextCountingQuestion, 1800);
+  } else {
+    saveData();
+    playTone('wrong');
+    btn.classList.add('border-red-400', 'bg-red-50', 'animate-shake');
+    speak('Coba lihat angka terakhir yang kita hitung tadi!');
+    setTimeout(() => btn.classList.remove('border-red-400', 'bg-red-50', 'animate-shake'), 450);
+  }
+}
+
+/* ==========================================================================
+   9. PARENT GATE & DASHBOARD ANALISIS PROGRES ORANG TUA
+   ========================================================================== */
+function openParentGate() {
+  const a = Math.floor(Math.random() * 5) + 2;
+  const b = Math.floor(Math.random() * 5) + 2;
+  gateExpected = a * b;
+  document.getElementById('gate-q').textContent = `Berapa ${a} × ${b} ?`;
+  document.getElementById('gate-ans').value = '';
+  document.getElementById('gate-error').textContent = '';
+  openModal('modal-gate');
+}
+
+function checkGate() {
+  const val = parseInt(document.getElementById('gate-ans').value, 10);
+  if (val === gateExpected) {
+    closeModals();
+    switchParentTab('analytics');
+    updateVisualModeUI();
+    renderAnalytics();
+    renderCurriculumGuide();
+    showScreen('screen-parent');
+  } else {
+    document.getElementById('gate-error').textContent = 'Jawaban belum tepat, coba lagi ya.';
+  }
+}
+
+function switchParentTab(tab) {
+  const isAn = tab === 'analytics';
+  document.getElementById('ptab-analytics').className = isAn
+    ? 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-orange-600 shadow-sm transition'
+    : 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-800 transition';
+  document.getElementById('ptab-curriculum').className = !isAn
+    ? 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-orange-600 shadow-sm transition'
+    : 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-800 transition';
+  document.getElementById('analytics-container').classList.toggle('hidden', !isAn);
+  document.getElementById('curriculum-container').classList.toggle('hidden', isAn);
+}
+
+function renderCurriculumGuide() {
+  const el = document.getElementById('curriculum-container');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="bg-gradient-to-r from-indigo-50 to-sky-50 border-2 border-indigo-100 rounded-3xl p-5">
+      <h3 class="text-base sm:text-lg font-black text-slate-800 mb-1">🌍 Rujukan Kurikulum Internasional Usia 2–3 Tahun</h3>
+      <p class="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed">
+        Seluruh 42 modul dalam aplikasi ini disusun merujuk pada dua standar global utama untuk anak usia 24–36 bulan:
+        <b>EYFS Development Matters (Inggris)</b> dan <b>Montessori Toddler Curriculum</b>, dengan pendekatan visual hibrida (<b>Foto Nyata</b> untuk benda konkret & <b>Ilustrasi SVG</b> untuk konsep abstrak).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-black text-sky-600 uppercase tracking-wider mb-1">🗣️ 1. Bahasa & Pra-Literasi</div>
+        <div class="text-[11px] font-bold text-slate-400 mb-2">EYFS Communication & Language • Montessori Language</div>
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4 font-semibold">
+          <li>Memahami ~200–300 kosakata benda sehari-hari & kata sifat sederhana.</li>
+          <li>Menjawab pertanyaan <i>"apa, siapa, di mana"</i> dengan menunjuk gambar.</li>
+          <li>Mengenal bunyi huruf awal (<i>early sound awareness</i>) & meniru bunyi lingkungan.</li>
+        </ul>
+        <div class="mt-3 text-[11px] font-extrabold text-sky-700 bg-sky-50 px-3 py-1.5 rounded-xl">
+          Modul Terkait: Buah, Sayur, Huruf & Bunyi, Lawan Kata, Huruf Awal, Papan Suara.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-black text-indigo-600 uppercase tracking-wider mb-1">🧮 2. Pra-Matematika & Sensorial</div>
+        <div class="text-[11px] font-bold text-slate-400 mb-2">EYFS Mathematics • Montessori Sensorial</div>
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4 font-semibold">
+          <li>Diskriminasi visual: membedakan warna, bentuk 2D, bayangan, serta ukuran <i>besar vs kecil</i>.</li>
+          <li>Menghitung berurutan 1–5 dengan korespondensi satu-ke-satu (ketuk benda sambil berhitung).</li>
+          <li>Mengenali pola berulang sederhana (ABAB) dan menemukan 1 benda yang berbeda.</li>
+        </ul>
+        <div class="mt-3 text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl">
+          Modul Terkait: Warna, Bentuk, Angka, Hitung & Ketuk, Pola ABAB, Besar/Kecil, Cari Berbeda.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-black text-emerald-600 uppercase tracking-wider mb-1">🌍 3. Mengenal Dunia & Seni</div>
+        <div class="text-[11px] font-bold text-slate-400 mb-2">EYFS Understanding the World • Montessori Cultural</div>
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4 font-semibold">
+          <li>Mengelompokkan benda berdasarkan kategori atau habitat (darat, laut, udara).</li>
+          <li>Mengenal profesi sekitar, asal makanan, cuaca, serangga, dan bunyi alat musik.</li>
+          <li>Melatih logika sebab-akibat melalui papan pencocokan <i>Fun Thinkers</i> 2×2.</li>
+        </ul>
+        <div class="mt-3 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl">
+          Modul Terkait: Hewan, Kendaraan, Alam, Laut, Profesi, Habitat, Pilah Keranjang.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-black text-amber-600 uppercase tracking-wider mb-1">💛 4. Kemandirian & Sosial-Emosi</div>
+        <div class="text-[11px] font-bold text-slate-400 mb-2">Montessori Practical Life • EYFS PSED</div>
+        <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4 font-semibold">
+          <li>Menamai perasaan dasar (<i>senang, sedih, marah, mengantuk</i>) untuk regulasi emosi.</li>
+          <li>Mengenal rutinitas merawat diri: gosok gigi, cuci tangan, berpakaian sesuai cuaca.</li>
+          <li>Mengenal fungsi anggota tubuh dan alat kebersihan/makan sehari-hari.</li>
+        </ul>
+        <div class="mt-3 text-[11px] font-extrabold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl">
+          Modul Terkait: Emosi, Anggota Tubuh, Pakaian, Kebiasaan Baik, Fungsi Tubuh, Aktivitas.
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+      <div class="font-black text-amber-800 mb-1">💡 Tips Pendampingan Orang Tua (Prinsip Montessori & EYFS):</div>
+      <b>1. Gunakan Mode Foto Nyata:</b> Bantu anak mengaitkan foto hewan/buah di layar dengan benda aslinya di dunia nyata.<br>
+      <b>2. Durasi Singkat & Menyenangkan:</b> Cukup 10–15 menit per sesi; hentikan sebelum anak bosan agar belajar selalu terasa seperti bermain.<br>
+      <b>3. Lanjutkan ke Aktivitas Nyata:</b> Setelah bermain <i>Pilah Keranjang</i> atau <i>Hitung 1–5</i>, ajak anak mempraktikkannya dengan buah atau mainan asli di rumah.
+    </div>
+  `;
+}
+
+function renderAnalytics() {
+  const container = document.getElementById('analytics-container');
+  container.innerHTML = '';
+
+  if (data.profiles.length === 0) {
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl p-8 text-center shadow-sm border border-slate-200">
+        <div class="text-5xl mb-3">📋</div>
+        <h3 class="text-lg font-black text-slate-800 mb-1">Belum Ada Profil Anak</h3>
+        <p class="text-sm font-semibold text-slate-500 mb-5">Tambahkan profil anak terlebih dahulu untuk memantau analisis progres belajarnya.</p>
+        <button onclick="openAddProfileModal()" class="bg-orange-500 hover:bg-orange-600 text-white font-black px-6 py-2.5 rounded-full shadow-sm">➕ Tambah Profil Anak</button>
+      </div>
+    `;
+    return;
+  }
+
+  const miniStatsMeta = [
+    { key:'memory', icon:'🃏', title:'Cari Pasangan', domain:'logika' },
+    { key:'size', icon:'🐘', title:'Besar atau Kecil', domain:'logika' },
+    { key:'shadow', icon:'👤', title:'Tebak Bayangan', domain:'logika' },
+    { key:'odd', icon:'🔍', title:'Cari yang Berbeda', domain:'logika' },
+    { key:'pattern', icon:'🔴', title:'Pola ABAB', domain:'logika' },
+    { key:'sorting', icon:'🧺', title:'Pilah Keranjang', domain:'dunia' },
+    { key:'counting', icon:'🖐️', title:'Hitung & Ketuk', domain:'logika' }
+  ];
+
+  data.profiles.forEach(p => {
+    let totalBenar = 0, totalSoal = 0;
+    let best = { name: '', pct: -1 };
+    let worst = { name: '', pct: 101 };
+    let unplayed = [];
+    const domainTotals = { bahasa:{b:0,t:0}, logika:{b:0,t:0}, dunia:{b:0,t:0}, mandiri:{b:0,t:0} };
+
+    const buildSection = (metaList, prefix, barColor) => {
+      let playedHtml = '';
+      metaList.forEach(m => {
+        const s = (p.stats && p.stats[prefix + m.key]) || { benar: 0, total: 0 };
+        if (s.total > 0) {
+          const pct = Math.round((s.benar / s.total) * 100);
+          totalBenar += s.benar;
+          totalSoal += s.total;
+          if (m.domain && domainTotals[m.domain]) {
+            domainTotals[m.domain].b += s.benar;
+            domainTotals[m.domain].t += s.total;
+          }
+          if (pct > best.pct) best = { name: `${m.icon} ${m.title}`, pct };
+          if (pct < worst.pct) worst = { name: `${m.icon} ${m.title}`, pct };
+
+          playedHtml += `
+            <div class="mb-2.5">
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                <span>${m.icon} ${m.title}</span>
+                <span>${pct}% <span class="text-slate-400 font-semibold">(${s.benar}/${s.total})</span></span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        } else {
+          unplayed.push(`${m.icon} ${m.title}`);
+        }
+      });
+      return playedHtml || `<p class="text-xs text-slate-400 italic mb-2">Belum ada modul yang dimainkan di mode ini.</p>`;
+    };
+
+    const quizHtml = buildSection(QUIZ_META, 'quiz_', 'bg-teal-500');
+    const ftHtml = buildSection(FT_META, 'ft_', 'bg-indigo-500');
+    const miniHtml = buildSection(miniStatsMeta, 'mini_', 'bg-purple-500');
+
+    const domainHtml = CURRICULUM_DOMAINS.map(d => {
+      const dt = domainTotals[d.key];
+      const pct = dt.t > 0 ? Math.round((dt.b / dt.t) * 100) : 0;
+      return `
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+          <div class="flex justify-between items-center text-xs font-black text-slate-700 mb-1">
+            <span>${d.icon} ${d.title}</span>
+            <span class="${dt.t > 0 ? 'text-slate-800' : 'text-slate-400'}">${dt.t > 0 ? pct + '%' : 'Belum'}</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-1">
+            <div class="h-full ${d.color} rounded-full" style="width:${pct}%"></div>
+          </div>
+          <div class="text-[10px] font-semibold text-slate-400">${d.ref}</div>
+        </div>`;
+    }).join('');
+
+    const avgAcc = totalSoal > 0 ? Math.round((totalBenar / totalSoal) * 100) : 0;
+
+    let insight = `Belum ada data latihan untuk <b>${p.name}</b>. Ajak anak mencoba modul pertamanya!`;
+    if (totalSoal > 0) {
+      if (worst.pct < 75) {
+        insight = `<strong>Kekuatan:</strong> ${p.name} sangat baik di <b>${best.name} (${best.pct}%)</b>.<br><strong>Area Latihan:</strong> Perlu pendampingan santai di <b>${worst.name} (${worst.pct}%)</b> untuk memperkuat pemahamannya.`;
+      } else {
+        insight = `<strong>Perkembangan Sangat Baik!</strong> Akurasi ${p.name} di atas 75% pada semua modul yang dimainkan (tertinggi: <b>${best.name} ${best.pct}%</b>). Siap mencoba kategori baru yang belum dicoba!`;
+      }
+    }
+
+    const card = document.createElement('div');
+    card.className = 'bg-white rounded-3xl p-5 shadow-sm border border-slate-200';
+    card.innerHTML = `
+      <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl">${p.avatar}</span>
+          <div>
+            <h3 class="text-lg font-black text-slate-800">${p.name}</h3>
+            <div class="text-xs font-bold text-slate-500">⭐ ${p.stars} Bintang • 📝 ${totalSoal} Latihan • 🎯 Akurasi ${avgAcc}%</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openEditProfileModal('${p.id}')" class="bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold px-3 py-1.5 rounded-xl">✏️ Edit</button>
+          <button onclick="confirmResetProfile('${p.id}', '${p.name.replace(/'/g, "\\'")}')" class="bg-amber-100 hover:bg-amber-200 text-amber-700 text-xs font-extrabold px-3 py-1.5 rounded-xl">🔄 Reset</button>
+          <button onclick="confirmDeleteProfile('${p.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 text-xs font-extrabold px-3 py-1.5 rounded-xl">🗑️ Hapus</button>
+        </div>
+      </div>
+
+      <div class="bg-blue-50/50 rounded-2xl p-3.5 mt-4 border border-blue-100">
+        <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider mb-2.5">🌍 Ringkasan 4 Domain Kurikulum (EYFS & Montessori)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${domainHtml}</div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+        <div>
+          <h4 class="text-xs font-black text-teal-600 uppercase tracking-wider mb-2.5">🎯 Tebak Cepat</h4>
+          ${quizHtml}
+        </div>
+        <div>
+          <h4 class="text-xs font-black text-indigo-600 uppercase tracking-wider mb-2.5">🧩 Fun Thinkers</h4>
+          ${ftHtml}
+        </div>
+        <div>
+          <h4 class="text-xs font-black text-purple-600 uppercase tracking-wider mb-2.5">🎲 Mini-Game</h4>
+          ${miniHtml}
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border-l-4 border-blue-500 p-3.5 rounded-xl text-xs sm:text-sm text-slate-700 leading-relaxed mt-4">
+        ${insight}
+      </div>
+
+      ${unplayed.length > 0 ? `
+        <div class="mt-3 text-xs text-slate-500">
+          <span class="font-extrabold text-slate-600">Belum dicoba (${unplayed.length}):</span> ${unplayed.slice(0, 8).join(', ')}${unplayed.length > 8 ? `, +${unplayed.length - 8} lainnya` : ''}
+        </div>
+      ` : ''}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function confirmResetProfile(id, name) {
+  showConfirmModal('Reset Progres?', `Semua bintang dan statistik belajar ${name} akan dikembalikan ke 0.`, () => {
+    const p = data.profiles.find(x => x.id === id);
+    if (p) { p.stars = 0; p.stats = {}; saveData(); renderAnalytics(); showToast(`Data ${name} berhasil direset.`); }
+  }, '🔄');
+}
+
+function confirmDeleteProfile(id) {
+  const p = data.profiles.find(x => x.id === id);
+  if (!p) return;
+  showConfirmModal(
+    `Hapus Profil ${p.name}?`,
+    `Profil ${p.avatar} ${p.name} beserta seluruh bintang (⭐ ${p.stars}) dan riwayat progres belajarnya akan dihapus permanen.`,
+    () => {
+      data.profiles = data.profiles.filter(x => x.id !== id);
+      if (activeProfileId === id) activeProfileId = null;
+      saveData();
+      if (document.getElementById('screen-parent').classList.contains('active')) {
+        renderAnalytics();
+      } else {
+        renderProfiles();
+      }
+      showToast(`Profil ${p.name} telah dihapus.`);
+    },
+    p.avatar
+  );
+}
+
+/* ==========================================================================
+   10. INISIALISASI APLIKASI
+   ========================================================================== */
+updateVisualModeUI();
+renderMenus();
+renderProfiles();
+</script>
+</body>
+</html>
