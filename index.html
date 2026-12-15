@@ -1120,6 +1120,7 @@
     }
   };
 
+  const GEMINI_KEY_BACKUP = 'belajar_ceria_gemini_api_key_v1';
   let data = loadData();
   let photoUrlCache = loadPhotoCache();
   let currentMenuTab = 'quiz';
@@ -1129,15 +1130,13 @@
   let sessionTimerInterval = null;
   let sessionSecondsLeft = 0;
 
-  const GEMINI_KEY_BACKUP = 'belajar_ceria_gemini_api_key_v1';
-
   function persistGeminiKeyBackup(key) {
     const clean = String(key || '').trim();
     try {
       if (clean) localStorage.setItem(GEMINI_KEY_BACKUP, clean);
       else localStorage.removeItem(GEMINI_KEY_BACKUP);
     } catch (e) {}
-    if (voiceDb && voiceDb.objectStoreNames.contains('recordings')) {
+    if (typeof voiceDb !== 'undefined' && voiceDb && voiceDb.objectStoreNames.contains('recordings')) {
       try {
         const tx = voiceDb.transaction('recordings', 'readwrite');
         if (clean) tx.objectStore('recordings').put(clean, '__gemini_api_key__');
