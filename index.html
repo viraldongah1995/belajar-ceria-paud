@@ -776,7 +776,12 @@
             </div>
             <div>
               <label class="text-xs font-black text-slate-700 block mb-1">Google AI Studio API Key:</label>
-              <input id="cloud-tts-key" type="password" placeholder="AIzaSy..." oninput="onGeminiKeyInput(this.value)" class="w-full bg-slate-50 border-2 border-indigo-200 focus:border-indigo-500 outline-none rounded-xl px-3 py-2 text-xs font-mono">
+              <div class="flex items-center gap-1.5">
+                <input id="cloud-tts-key" type="password" autocomplete="off" placeholder="AIzaSy..." oninput="onGeminiKeyInput(this.value)" onchange="onGeminiKeyInput(this.value)" onblur="onGeminiKeyInput(this.value)" class="flex-1 min-w-0 bg-slate-50 border-2 border-indigo-200 focus:border-indigo-500 outline-none rounded-xl px-3 py-2 text-xs font-mono">
+                <button type="button" onclick="toggleGeminiKeyVisibility()" title="Tampilkan / Sembunyikan" class="btn-3d bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 px-2.5 py-2 rounded-xl text-xs font-black">👁️</button>
+                <button type="button" onclick="saveGeminiKeyExplicit()" class="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-2 rounded-xl text-xs font-black">💾 Simpan</button>
+              </div>
+              <div id="gemini-key-status" class="text-[10px] font-extrabold text-slate-500 mt-1">Belum ada API Key tersimpan.</div>
             </div>
             <div>
               <label class="text-xs font-black text-slate-700 block mb-1">Model Gemini TTS:</label>
@@ -1124,22 +1129,67 @@
   let sessionTimerInterval = null;
   let sessionSecondsLeft = 0;
 
+  const GEMINI_KEY_BACKUP = 'belajar_ceria_gemini_api_key_v1';
+
+  function persistGeminiKeyBackup(key) {
+    const clean = String(key || '').trim();
+    try {
+      if (clean) localStorage.setItem(GEMINI_KEY_BACKUP, clean);
+      else localStorage.removeItem(GEMINI_KEY_BACKUP);
+    } catch (e) {}
+    if (voiceDb && voiceDb.objectStoreNames.contains('recordings')) {
+      try {
+        const tx = voiceDb.transaction('recordings', 'readwrite');
+        if (clean) tx.objectStore('recordings').put(clean, '__gemini_api_key__');
+        else tx.objectStore('recordings').delete('__gemini_api_key__');
+      } catch (e) {}
+    }
+  }
+
+  function recoverGeminiKeyFromBackups() {
+    const candidates = [GEMINI_KEY_BACKUP, STORAGE_KEY, 'belajar_ceria_paud_v6', 'belajar_ceria_paud_v5', 'belajar_ceria_paud_v4', 'belajar_ceria_paud_v3', 'belajar_ceria_paud_v2', 'belajar_ceria_paud_v1'];
+    for (const k of candidates) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        if (k === GEMINI_KEY_BACKUP && raw.trim()) return raw.trim();
+        const p = JSON.parse(raw);
+        if (p && p.settings && p.settings.cloudTtsKey && String(p.settings.cloudTtsKey).trim()) {
+          return String(p.settings.cloudTtsKey).trim();
+        }
+      } catch (e) {}
+    }
+    return '';
+  }
+
   function loadData() {
+    let base = JSON.parse(JSON.stringify(DEFAULT_DATA));
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
-          parsed.settings = { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) };
-          return parsed;
+        if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) base.profiles = parsed.profiles;
+          if (parsed.activeProfileId) base.activeProfileId = parsed.activeProfileId;
+          if (parsed.settings) base.settings = { ...DEFAULT_DATA.settings, ...parsed.settings };
         }
       }
     } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    if (!base.settings.cloudTtsKey) {
+      const recovered = recoverGeminiKeyFromBackups();
+      if (recovered) {
+        base.settings.cloudTtsKey = recovered;
+        if (base.settings.cloudTtsProvider === 'none') base.settings.cloudTtsProvider = 'gemini';
+      }
+    }
+    return base;
   }
 
   function saveData() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    if (data && data.settings && data.settings.cloudTtsKey) {
+      persistGeminiKeyBackup(data.settings.cloudTtsKey);
+    }
   }
 
   function loadPhotoCache() {
@@ -2099,7 +2149,19 @@
         const c1 = st1.openCursor();
         c1.onsuccess = (e) => {
           const cur = e.target.result;
-          if (cur) { customVoiceBlobs[cur.key] = cur.value; cur.continue(); }
+          if (cur) {
+            if (cur.key === '__gemini_api_key__' && typeof cur.value === 'string' && cur.value.trim()) {
+              if (!data.settings.cloudTtsKey) {
+                data.settings.cloudTtsKey = cur.value.trim();
+                if (data.settings.cloudTtsProvider === 'none') data.settings.cloudTtsProvider = 'gemini';
+                saveData();
+                syncSettingsUI();
+              }
+            } else {
+              customVoiceBlobs[cur.key] = cur.value;
+            }
+            cur.continue();
+          }
           else done();
         };
         c1.onerror = done;
@@ -3013,15 +3075,47 @@
   }
 
   // ---- GOOGLE AI STUDIO CONTROLS & PAKET SUARA ----
+  function updateGeminiKeyStatusUI() {
+    const el = document.getElementById('gemini-key-status');
+    if (!el) return;
+    const k = (data.settings.cloudTtsKey || '').trim();
+    if (k) {
+      const masked = k.length > 10 ? `${k.slice(0, 6)}...${k.slice(-4)}` : '••••••';
+      el.textContent = `✅ API Key tersimpan aman di perangkat (${masked})`;
+      el.className = 'text-[10px] font-extrabold text-emerald-700 mt-1';
+    } else {
+      el.textContent = 'Belum ada API Key tersimpan.';
+      el.className = 'text-[10px] font-extrabold text-slate-500 mt-1';
+    }
+  }
+
   function onGeminiKeyInput(val) {
-    data.settings.cloudTtsKey = val.trim();
+    data.settings.cloudTtsKey = String(val || '').trim();
     if (data.settings.cloudTtsKey && data.settings.cloudTtsProvider === 'none') {
       data.settings.cloudTtsProvider = 'gemini';
       const sel = document.getElementById('cloud-tts-provider');
       if (sel) sel.value = 'gemini';
     }
+    persistGeminiKeyBackup(data.settings.cloudTtsKey);
     saveData();
+    updateGeminiKeyStatusUI();
     updateVoiceQualityBadge();
+  }
+
+  function saveGeminiKeyExplicit() {
+    const inp = document.getElementById('cloud-tts-key');
+    onGeminiKeyInput(inp ? inp.value : '');
+    if (data.settings.cloudTtsKey) {
+      showToast('✅ API Key berhasil disimpan permanen di perangkat ini!');
+    } else {
+      showToast('🗑️ API Key dikosongkan.');
+    }
+  }
+
+  function toggleGeminiKeyVisibility() {
+    const inp = document.getElementById('cloud-tts-key');
+    if (!inp) return;
+    inp.type = inp.type === 'password' ? 'text' : 'password';
   }
 
   function onCloudTtsSettingChange() {
@@ -3666,6 +3760,7 @@
     setVal('ai-daily-cap', String(s.aiDailyCap || 60));
     updateQuotaUI();
     updateCloudVoiceUI();
+    updateGeminiKeyStatusUI();
     updateVoiceQualityBadge();
   }
 
