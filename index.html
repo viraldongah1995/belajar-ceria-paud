@@ -472,7 +472,7 @@
         <div id="ft-flip-result" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center space-y-3">
           <div class="font-display text-xl font-bold text-emerald-800" id="ft-flip-msg">🎉 Semua Pola Warna Cocok!</div>
           <div id="ft-pattern-grid" class="grid grid-cols-2 gap-2 max-w-[180px] mx-auto"></div>
-          <button type="button" onclick="finishFunThinkersBoard()" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-2.5 rounded-2xl font-black text-sm shadow-md">⭐ Ambil Bintang &amp; Lanjut!</button>
+          <button id="btn-ft-finish" type="button" onclick="finishFunThinkersBoard()" class="hidden btn-3d bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-2.5 rounded-2xl font-black text-sm shadow-md">⭐ Ambil Bintang &amp; Lanjut!</button>
         </div>
       </div>
     </section>
@@ -496,7 +496,10 @@
           <h2 class="font-display text-xl font-bold text-slate-800">🃏 Kartu Memori</h2>
           <div id="memory-status" class="text-xs font-extrabold text-purple-700">Cari gambar yang sama yuk!</div>
         </div>
-        <button type="button" onclick="startMemoryGame()" class="btn-3d bg-purple-500 text-white px-3.5 py-2 rounded-2xl text-xs font-black">🔄 Acak</button>
+        <div class="flex items-center gap-1.5">
+          <button id="mem-btn-4" type="button" onclick="startMemoryGame(4)" class="btn-3d bg-purple-500 text-white px-2.5 py-1.5 rounded-xl text-xs font-black">2×2</button>
+          <button id="mem-btn-6" type="button" onclick="startMemoryGame(6)" class="btn-3d bg-white border border-purple-200 text-purple-700 px-2.5 py-1.5 rounded-xl text-xs font-black">3×2</button>
+        </div>
       </div>
       <div id="memory-grid" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
     </section>
@@ -3866,6 +3869,8 @@
 
   function openQuizOrLearn(catKey) {
     playSfxTap();
+    const p = getActiveProfile();
+    if (p) { p.lastTopic = catKey; saveData(); }
     if (currentQuizSubmode === 'learn') startLearnCategory(catKey);
     else startQuizCategory(catKey);
   }
@@ -4079,12 +4084,14 @@
     playSfxTap();
     if (ftPlaced[slotIdx] && !ftSelectedTile) {
       delete ftPlaced[slotIdx];
+      document.getElementById('ft-flip-result').classList.add('hidden');
       renderFunThinkersBoard();
       return;
     }
     if (ftSelectedTile) {
       ftPlaced[slotIdx] = ftSelectedTile;
       ftSelectedTile = null;
+      document.getElementById('ft-flip-result').classList.add('hidden');
       renderFunThinkersBoard();
       if (Object.keys(ftPlaced).length === 4) toggleFlip();
     } else {
@@ -4109,16 +4116,19 @@
     recordDomainStat(ftBoard.domain || 'kognitif', correct === 4);
     const resBox = document.getElementById('ft-flip-result');
     const msg = document.getElementById('ft-flip-msg');
+    const finBtn = document.getElementById('btn-ft-finish');
     resBox.classList.remove('hidden');
 
     if (correct === 4) {
       playSfxCorrect();
       launchConfetti();
       msg.textContent = '🎉 Semua Pola Warna Cocok!';
+      if (finBtn) finBtn.classList.remove('hidden');
       speak('Hore! Semua pola cocok!', 'Hooray! All patterns match!', 'praise', 'praise');
     } else {
       playSfxSoftWrong();
       msg.textContent = `Ada ${4 - correct} yang belum cocok (kotak merah). Ketuk kotak untuk memperbaiki!`;
+      if (finBtn) finBtn.classList.add('hidden');
       speak('Yuk perbaiki kotak yang masih salah!', 'Let us fix the red ones!', 'praise', 'tryagain');
     }
   }
@@ -4166,13 +4176,28 @@
     if (it) speak(it.id, it.en, 'vocab');
   }
 
-  // ---- 3B. KARTU MEMORI ----
-  let memCards = [], memFlipped = [], memLock = false, memMatched = 0;
-  function startMemoryGame() {
+  // ---- 3B. KARTU MEMORI (2x2 & 3x2) ----
+  let memCards = [], memFlipped = [], memLock = false, memMatched = 0, memSize = 6;
+  function startMemoryGame(size = memSize) {
+    memSize = size === 4 ? 4 : 6;
     memFlipped = []; memLock = false; memMatched = 0;
-    const pool = [...QUIZ_CATEGORIES[2].items].sort(() => Math.random() - 0.5).slice(0, 3);
+    const b4 = document.getElementById('mem-btn-4');
+    const b6 = document.getElementById('mem-btn-6');
+    if (b4 && b6) {
+      b4.className = memSize === 4 ? 'btn-3d bg-purple-500 text-white px-2.5 py-1.5 rounded-xl text-xs font-black' : 'btn-3d bg-white border border-purple-200 text-purple-700 px-2.5 py-1.5 rounded-xl text-xs font-black';
+      b6.className = memSize === 6 ? 'btn-3d bg-purple-500 text-white px-2.5 py-1.5 rounded-xl text-xs font-black' : 'btn-3d bg-white border border-purple-200 text-purple-700 px-2.5 py-1.5 rounded-xl text-xs font-black';
+    }
+    const grid = document.getElementById('memory-grid');
+    if (grid) grid.className = memSize === 4 ? 'grid grid-cols-2 gap-3 sm:gap-4 max-w-sm mx-auto' : 'grid grid-cols-3 gap-3 sm:gap-4';
+    const themes = [
+      { name: 'Hewan Lucu', items: QUIZ_CATEGORIES[2].items },
+      { name: 'Buah Segar', items: QUIZ_CATEGORIES[0].items },
+      { name: 'Kendaraan', items: QUIZ_CATEGORIES[5].items }
+    ];
+    const theme = themes[Math.floor(Math.random() * themes.length)];
+    const pool = [...theme.items].sort(() => Math.random() - 0.5).slice(0, memSize / 2);
     memCards = [...pool, ...pool].sort(() => Math.random() - 0.5).map((item, i) => ({ id: i, item, flipped: false, matched: false }));
-    document.getElementById('memory-status').textContent = 'Cari 2 gambar yang sama yuk!';
+    document.getElementById('memory-status').textContent = `Tema: ${theme.name} • Cari 2 gambar sama!`;
     renderMemoryGrid();
     speak('Ayo cari dua gambar yang sama!', 'Find two matching pictures!');
   }
@@ -4308,7 +4333,16 @@
       const pairs = [
         [{ e: '🍎', id: 'Apel', en: 'Apple' }, { e: '🍌', id: 'Pisang', en: 'Banana' }],
         [{ e: '⭐', id: 'Bintang', en: 'Star' }, { e: '🌙', id: 'Bulan', en: 'Moon' }],
-        [{ e: '🚗', id: 'Mobil', en: 'Car' }, { e: '✈️', id: 'Pesawat', en: 'Airplane' }]
+        [{ e: '🚗', id: 'Mobil', en: 'Car' }, { e: '✈️', id: 'Pesawat', en: 'Airplane' }],
+        [{ e: '🐱', id: 'Kucing', en: 'Cat' }, { e: '🐶', id: 'Anjing', en: 'Dog' }],
+        [{ e: '🔴', id: 'Merah', en: 'Red' }, { e: '🔵', id: 'Biru', en: 'Blue' }],
+        [{ e: '☀️', id: 'Matahari', en: 'Sun' }, { e: '🌧️', id: 'Hujan', en: 'Rain' }],
+        [{ e: '🍓', id: 'Stroberi', en: 'Strawberry' }, { e: '🍇', id: 'Anggur', en: 'Grapes' }],
+        [{ e: '🚌', id: 'Bus', en: 'Bus' }, { e: '🚲', id: 'Sepeda', en: 'Bicycle' }],
+        [{ e: '🌸', id: 'Bunga', en: 'Flower' }, { e: '🌳', id: 'Pohon', en: 'Tree' }],
+        [{ e: '⚽', id: 'Bola', en: 'Ball' }, { e: '🎈', id: 'Balon', en: 'Balloon' }],
+        [{ e: '🐸', id: 'Katak', en: 'Frog' }, { e: '🦆', id: 'Bebek', en: 'Duck' }],
+        [{ e: '🍞', id: 'Roti', en: 'Bread' }, { e: '🥛', id: 'Susu', en: 'Milk' }]
       ];
       const pair = pairs[Math.floor(Math.random() * pairs.length)].sort(() => Math.random() - 0.5);
       const [A, B] = pair;
@@ -4329,18 +4363,50 @@
             </button>`).join('')}</div>
         </div>`;
     } else if (miniMode === 'sort') {
-      const b1 = { k: 'buah', icon: '🍓', id: 'Buah-buahan', en: 'Fruits' };
-      const b2 = { k: 'kendaraan', icon: '🚗', id: 'Kendaraan', en: 'Vehicles' };
-      const pool = [
-        { e: '🍎', id: 'Apel', en: 'Apple', b: 'buah' }, { e: '🍌', id: 'Pisang', en: 'Banana', b: 'buah' },
-        { e: '🚌', id: 'Bus', en: 'Bus', b: 'kendaraan' }, { e: '✈️', id: 'Pesawat', en: 'Airplane', b: 'kendaraan' }
+      const sortThemes = [
+        {
+          baskets: [{ k: 'buah', icon: '🍓', id: 'Buah-buahan', en: 'Fruits' }, { k: 'kendaraan', icon: '🚗', id: 'Kendaraan', en: 'Vehicles' }],
+          items: [
+            { e: '🍎', id: 'Apel', en: 'Apple', b: 'buah' }, { e: '🍌', id: 'Pisang', en: 'Banana', b: 'buah' },
+            { e: '🚌', id: 'Bus', en: 'Bus', b: 'kendaraan' }, { e: '✈️', id: 'Pesawat', en: 'Airplane', b: 'kendaraan' }
+          ]
+        },
+        {
+          baskets: [{ k: 'laut', icon: '🌊', id: 'Di Laut', en: 'In the Sea' }, { k: 'langit', icon: '☁️', id: 'Di Langit', en: 'In the Sky' }],
+          items: [
+            { e: '🐳', id: 'Paus', en: 'Whale', b: 'laut' }, { e: '🐙', id: 'Gurita', en: 'Octopus', b: 'laut' },
+            { e: '🦅', id: 'Elang', en: 'Eagle', b: 'langit' }, { e: '✈️', id: 'Pesawat', en: 'Airplane', b: 'langit' }
+          ]
+        },
+        {
+          baskets: [{ k: 'hewan', icon: '🐾', id: 'Hewan', en: 'Animals' }, { k: 'pakaian', icon: '👕', id: 'Pakaian', en: 'Clothes' }],
+          items: [
+            { e: '🐱', id: 'Kucing', en: 'Cat', b: 'hewan' }, { e: '🐘', id: 'Gajah', en: 'Elephant', b: 'hewan' },
+            { e: '👟', id: 'Sepatu', en: 'Shoes', b: 'pakaian' }, { e: '🧢', id: 'Topi', en: 'Cap', b: 'pakaian' }
+          ]
+        },
+        {
+          baskets: [{ k: 'sayur', icon: '🥕', id: 'Sayuran', en: 'Vegetables' }, { k: 'mainan', icon: '⚽', id: 'Mainan', en: 'Toys' }],
+          items: [
+            { e: '🥦', id: 'Brokoli', en: 'Broccoli', b: 'sayur' }, { e: '🌽', id: 'Jagung', en: 'Corn', b: 'sayur' },
+            { e: '🧸', id: 'Boneka', en: 'Teddy Bear', b: 'mainan' }, { e: '🎈', id: 'Balon', en: 'Balloon', b: 'mainan' }
+          ]
+        },
+        {
+          baskets: [{ k: 'makanan', icon: '🍞', id: 'Makanan', en: 'Food' }, { k: 'dapur', icon: '🍽️', id: 'Alat Makan', en: 'Utensils' }],
+          items: [
+            { e: '🧀', id: 'Keju', en: 'Cheese', b: 'makanan' }, { e: '🥚', id: 'Telur', en: 'Egg', b: 'makanan' },
+            { e: '🥄', id: 'Sendok', en: 'Spoon', b: 'dapur' }, { e: '🥤', id: 'Gelas', en: 'Cup', b: 'dapur' }
+          ]
+        }
       ];
-      const item = pool[Math.floor(Math.random() * pool.length)];
+      const theme = sortThemes[Math.floor(Math.random() * sortThemes.length)];
+      const item = theme.items[Math.floor(Math.random() * theme.items.length)];
       setMiniPrompt(`${item.id} masuk ke keranjang mana?`, `Which basket does ${item.en} belong to?`);
       stage.innerHTML = `
         <div class="space-y-5 text-center">
           <div>${renderVisualHtml(item, 'w-28 h-28')}</div>
-          <div class="grid grid-cols-2 gap-4">${[b1, b2].map(b => `
+          <div class="grid grid-cols-2 gap-4">${theme.baskets.map(b => `
             <button type="button" onclick="checkSimpleMini(${b.k === item.b}, this, 'kognitif')" class="btn-3d bg-emerald-50 border-3 border-emerald-300 rounded-3xl p-4 flex flex-col items-center gap-1">
               <span class="text-5xl">${b.icon}</span>
               <span class="font-display font-bold text-base text-slate-800">${getLangMode() === 'en' ? b.en : b.id}</span>
@@ -4595,10 +4661,11 @@
           const it = page.items[i];
           tapped.add(i);
           b.classList.add('border-emerald-500', 'bg-emerald-50', 'anim-pop');
+          statusEl.textContent = `💬 ${lang === 'en' ? it.en : it.id}`;
           speak(it.id, it.en, 'story');
           if (tapped.size === page.items.length) {
             storyTaskDone = true;
-            statusEl.textContent = '✅ Semua benda sudah diketuk! Ketuk Selanjutnya.';
+            statusEl.textContent = `💬 ${lang === 'en' ? it.en : it.id} — ✅ Semua benda sudah diketuk!`;
             updateStoryNavButtons();
           }
         };
@@ -4685,21 +4752,56 @@
      11. INISIALISASI APLIKASI & BRIDGE CLOUD FIREBASE OPSIONAL
      ========================================================================= */
   async function initCloudBridge() {
-    const cfg = window.getCustomCloudConfig ? window.getCustomCloudConfig() : null;
-    if (!cfg) {
-      window.onCloudVoiceStatusChange({ status: 'local_only' });
-      return;
-    }
     window.__cloudVoiceBridge = {
       _ready: false,
+      _db: null,
+      _fs: null,
       isReady() { return this._ready; },
-      async connectWithConfig() {
-        window.onCloudVoiceStatusChange({ status: 'local_only', message: 'Gunakan Ekspor/Impor JSON atau Firebase SDK' });
+      async connectWithConfig(cfg) {
+        if (!cfg || !cfg.apiKey || !cfg.projectId) {
+          window.onCloudVoiceStatusChange({ status: 'local_only' });
+          return;
+        }
+        window.onCloudVoiceStatusChange({ status: 'connecting' });
+        try {
+          const appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+          const authMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+          const fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+          const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(cfg);
+          const auth = authMod.getAuth(app);
+          const cred = await authMod.signInAnonymously(auth);
+          this._db = fsMod.getFirestore(app);
+          this._fs = fsMod;
+          this._ready = true;
+          window.onCloudVoiceStatusChange({ status: 'connected', userId: cred.user.uid });
+          await this.pullAllClips();
+        } catch (e) {
+          this._ready = false;
+          window.onCloudVoiceStatusChange({ status: 'error', message: e.message || 'koneksi gagal' });
+        }
       },
-      async uploadClip() { return false; },
-      async pullAllClips() { return 0; }
+      async uploadClip(docId, payload) {
+        if (!this._ready || !this._db || !this._fs) return false;
+        try {
+          const ref = this._fs.doc(this._db, 'belajar_ceria_voices', docId);
+          await this._fs.setDoc(ref, payload, { merge: true });
+          return true;
+        } catch (e) { return false; }
+      },
+      async pullAllClips() {
+        if (!this._ready || !this._db || !this._fs) return 0;
+        try {
+          const snap = await this._fs.getDocs(this._fs.collection(this._db, 'belajar_ceria_voices'));
+          const clips = [];
+          snap.forEach(d => clips.push(d.data()));
+          window.onCloudVoiceClipsSynced(clips, clips.length);
+          return clips.length;
+        } catch (e) { return 0; }
+      }
     };
-    window.onCloudVoiceStatusChange({ status: 'local_only' });
+    const cfg = window.getCustomCloudConfig ? window.getCustomCloudConfig() : null;
+    if (cfg) await window.__cloudVoiceBridge.connectWithConfig(cfg);
+    else window.onCloudVoiceStatusChange({ status: 'local_only' });
   }
 
   (function bootstrapApp() {
