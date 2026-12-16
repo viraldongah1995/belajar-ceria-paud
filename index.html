@@ -217,7 +217,7 @@
   </div>
 
   <!-- Toast Notifikasi Ramah -->
-  <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] max-w-[92vw] bg-slate-900/92 text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-xl text-center backdrop-blur-sm"></div>
+  <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] max-w-[92vw] bg-slate-900/95 border border-white/15 text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-xl text-center backdrop-blur-sm"></div>
 
   <!-- =========================================================================
        HEADER UTAMA (RESPONSIF HP, IPAD POTRET & LANSKAP)
@@ -246,7 +246,7 @@
           </svg>
         </button>
         <div class="min-w-0 leading-tight">
-          <div class="font-display font-bold text-white text-base sm:text-xl truncate drop-shadow-xs">Belajar Ceria PAUD</div>
+          <div class="font-display font-bold text-white text-base sm:text-xl truncate drop-shadow-sm">Belajar Ceria PAUD</div>
           <div id="header-subtitle" class="text-[11px] sm:text-xs font-extrabold text-amber-100 truncate">63 Modul • Foto Nyata Montessori • Suara Guru Alami</div>
         </div>
       </div>
@@ -268,8 +268,8 @@
           🔊
         </button>
 
-        <!-- Layar Penuh -->
-        <button id="btn-fullscreen" type="button" onclick="toggleFullscreen()" title="Layar Penuh" class="btn-3d bg-white/20 hover:bg-white/30 text-white border border-white/40 w-9 h-9 rounded-xl text-base flex items-center justify-center font-black">
+        <!-- Layar Penuh (Desktop / Tablet) -->
+        <button id="btn-fullscreen" type="button" onclick="toggleFullscreen()" title="Layar Penuh" class="hidden sm:flex btn-3d bg-white/20 hover:bg-white/30 text-white border border-white/40 w-9 h-9 rounded-xl text-base items-center justify-center font-black">
           ⛶
         </button>
 
@@ -298,7 +298,7 @@
     <!-- 1. LAYAR PILIH PROFIL ANAK -->
     <section id="screen-profiles" class="screen active">
       <div class="text-center max-w-2xl mx-auto space-y-3 mb-6">
-        <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-300 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-xs">
+        <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-300 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm">
           <span>👩‍🏫</span>
           <span id="profile-greeting-pill">Halo Nak! Siapa yang mau belajar hari ini?</span>
         </div>
@@ -323,7 +323,7 @@
       <!-- Kartu Sambutan Profil Aktif -->
       <div class="bg-white/95 border-2 border-orange-200 rounded-3xl p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div id="menu-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-orange-300 flex items-center justify-center text-3xl sm:text-4xl shadow-xs">🐻</div>
+          <div id="menu-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-orange-300 flex items-center justify-center text-3xl sm:text-4xl shadow-sm">🐻</div>
           <div>
             <div class="text-xs font-black text-orange-600 uppercase tracking-wide" id="menu-welcome-sub">Selamat Bermain &amp; Belajar!</div>
             <h2 id="menu-child-name" class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Adik</h2>
@@ -377,7 +377,7 @@
         <div class="text-xs sm:text-sm font-extrabold text-amber-900">
           👩‍🏫 Pilih cara bermain kategori di bawah (Metode Montessori):
         </div>
-        <div class="inline-flex bg-white p-1 rounded-xl border border-amber-300 shadow-xs">
+        <div class="inline-flex bg-white p-1 rounded-xl border border-amber-300 shadow-sm">
           <button type="button" id="btn-submode-learn" onclick="setQuizSubmode('learn')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition">📖 Mode Kenalan</button>
           <button type="button" id="btn-submode-quiz" onclick="setQuizSubmode('quiz')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition">🎯 Tebak Cepat</button>
         </div>
@@ -390,7 +390,7 @@
     <!-- 3. LAYAR MODE KENALAN (MONTESSORI FLASHCARD) -->
     <section id="screen-learn" class="screen space-y-4 max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="text-center">
           <div id="learn-title" class="font-display text-lg sm:text-xl font-bold text-slate-800">Mode Kenalan</div>
           <div id="learn-progress" class="text-xs font-black text-orange-600">1 / 10</div>
@@ -417,7 +417,7 @@
     <!-- 4. LAYAR TEBAK CEPAT (QUIZ DENGAN GENTLE SCAFFOLDING) -->
     <section id="screen-quiz" class="screen space-y-4 max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="flex-1 max-w-xs mx-2">
           <div class="flex justify-between text-xs font-black text-slate-600 mb-1">
             <span id="quiz-cat-title" class="truncate">Buah</span>
@@ -431,7 +431,7 @@
       </div>
 
       <!-- Kotak Pertanyaan Bu Guru -->
-      <div onclick="repeatQuizPrompt()" class="btn-3d bg-white border-3 border-orange-200 rounded-3xl p-4 sm:p-5 shadow-md flex items-center gap-3.5 cursor-pointer">
+      <div onclick="repeatQuizPrompt()" class="btn-3d bg-white border-[3px] border-orange-200 rounded-3xl p-4 sm:p-5 shadow-md flex items-center gap-3.5 cursor-pointer">
         <div class="w-14 h-14 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-3xl shrink-0">👩‍🏫</div>
         <div class="min-w-0 flex-1">
           <div id="quiz-question-text" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-snug">Mana gambar Apel?</div>
@@ -447,7 +447,7 @@
     <!-- 5. LAYAR FUN THINKERS (PAPAN COCOK 2x2 MONTESSORI SELF-CORRECTION) -->
     <section id="screen-ft" class="screen space-y-4 max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="text-center">
           <div id="ft-title" class="font-display text-lg sm:text-xl font-bold text-slate-800">Fun Thinkers</div>
           <div id="ft-subtitle" class="text-xs font-extrabold text-teal-700">Pilih kepingan lalu ketuk pasangannya!</div>
@@ -480,7 +480,7 @@
     <!-- 6. LAYAR PAPAN SUARA BEBAS (8 TAB) -->
     <section id="screen-soundboard" class="screen space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">🔊 Papan Suara Bebas</h2>
         <div class="w-16"></div>
       </div>
@@ -491,7 +491,7 @@
     <!-- 7. LAYAR KARTU MEMORI -->
     <section id="screen-memory" class="screen space-y-4 max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="text-center">
           <h2 class="font-display text-xl font-bold text-slate-800">🃏 Kartu Memori</h2>
           <div id="memory-status" class="text-xs font-extrabold text-purple-700">Cari gambar yang sama yuk!</div>
@@ -507,7 +507,7 @@
     <!-- 8. LAYAR MINI-GAME INTERAKTIF (BESAR/KECIL, BAYANGAN, BERBEDA, POLA, PILAH, HITUNG) -->
     <section id="screen-mini" class="screen space-y-4 max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="text-center">
           <h2 id="mini-title" class="font-display text-xl font-bold text-slate-800">Mini-Game</h2>
           <div id="mini-progress" class="text-xs font-black text-orange-600">1 / 5</div>
@@ -515,7 +515,7 @@
         <button type="button" onclick="repeatMiniPrompt()" class="btn-3d bg-amber-400 text-slate-900 px-3.5 py-2 rounded-2xl text-sm font-black">🔊 Ulang</button>
       </div>
 
-      <div onclick="repeatMiniPrompt()" class="btn-3d bg-white border-3 border-amber-200 rounded-3xl p-4 shadow-sm flex items-center gap-3 cursor-pointer">
+      <div onclick="repeatMiniPrompt()" class="btn-3d bg-white border-[3px] border-amber-200 rounded-3xl p-4 shadow-sm flex items-center gap-3 cursor-pointer">
         <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl shrink-0">👩‍🏫</div>
         <div class="flex-1 min-w-0">
           <div id="mini-prompt" class="font-display text-lg sm:text-2xl font-bold text-slate-800">Ayo bermain!</div>
@@ -524,13 +524,13 @@
         <span class="text-xl">🔊</span>
       </div>
 
-      <div id="mini-stage" class="bg-white border-3 border-orange-100 rounded-3xl p-4 sm:p-6 shadow-md"></div>
+      <div id="mini-stage" class="bg-white border-[3px] border-orange-100 rounded-3xl p-4 sm:p-6 shadow-md"></div>
     </section>
 
     <!-- 9. LAYAR JEJAK GARIS (PRE-WRITING TRACING • RETINA IPAD & APPLE PENCIL) -->
     <section id="screen-tracing" class="screen space-y-4 max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="text-center">
           <h2 id="tracing-title" class="font-display text-xl font-bold text-slate-800">✏️ Jejak Garis</h2>
           <div id="tracing-progress" class="text-xs font-black text-emerald-700">Jalur 1 / 8</div>
@@ -538,7 +538,7 @@
         <button type="button" onclick="resetCurrentTrace()" class="btn-3d bg-amber-100 text-amber-800 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black">🔄 Ulangi</button>
       </div>
 
-      <div class="bg-white border-3 border-emerald-200 rounded-3xl p-3 sm:p-4 shadow-md space-y-3">
+      <div class="bg-white border-[3px] border-emerald-200 rounded-3xl p-3 sm:p-4 shadow-md space-y-3">
         <div class="flex items-center justify-between gap-2 px-1">
           <div id="tracing-instruction" class="font-display text-base sm:text-lg font-bold text-slate-800">Geser jari dari kiri ke kanan!</div>
           <div id="tracing-pct" class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-black">0%</div>
@@ -556,7 +556,7 @@
     <!-- 10. LAYAR CERITA INTERAKTIF (ADAPTASI RUANG MURID KEMENDIKDASMEN) -->
     <section id="screen-story" class="screen space-y-4 max-w-3xl mx-auto">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Menu</button>
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
         <div class="flex-1 max-w-xs mx-2">
           <div class="flex justify-between text-xs font-black text-slate-600 mb-1">
             <span id="story-header-title" class="truncate">Cerita Interaktif</span>
@@ -604,7 +604,7 @@
 
       <!-- Navigasi Halaman Cerita -->
       <div class="flex items-center justify-between gap-3">
-        <button type="button" id="btn-story-prev" onclick="navStoryPage(-1)" class="btn-3d flex-1 bg-white border-2 border-slate-200 text-slate-700 py-3.5 rounded-2xl text-sm sm:text-base font-black shadow-xs">◀ Sebelumnya</button>
+        <button type="button" id="btn-story-prev" onclick="navStoryPage(-1)" class="btn-3d flex-1 bg-white border-2 border-slate-200 text-slate-700 py-3.5 rounded-2xl text-sm sm:text-base font-black shadow-sm">◀ Sebelumnya</button>
         <button type="button" id="btn-story-next" onclick="navStoryPage(1)" class="btn-3d flex-1 bg-gradient-to-r from-rose-500 to-orange-500 text-white py-3.5 rounded-2xl text-sm sm:text-base font-black shadow-md">Selanjutnya ▶</button>
       </div>
     </section>
@@ -613,10 +613,10 @@
     <section id="screen-parent" class="screen space-y-5 max-w-4xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <button type="button" onclick="closeParentArea()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-xs">⬅️ Kembali</button>
+          <button type="button" onclick="closeParentArea()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Kembali</button>
           <h2 class="font-display text-2xl font-bold text-slate-800">🔒 Area Orang Tua</h2>
         </div>
-        <div class="inline-flex bg-white p-1 rounded-2xl border-2 border-slate-200 shadow-xs">
+        <div class="inline-flex bg-white p-1 rounded-2xl border-2 border-slate-200 shadow-sm">
           <button type="button" id="ptab-dashboard" onclick="switchParentTab('dashboard')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black">📊 Analisis</button>
           <button type="button" id="ptab-settings" onclick="switchParentTab('settings')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black">⚙️ Pengaturan &amp; Suara</button>
           <button type="button" id="ptab-profiles" onclick="switchParentTab('profiles')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black">👶 Profil</button>
@@ -645,7 +645,7 @@
         </div>
 
         <!-- Grafik 4 Domain Kurikulum -->
-        <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 space-y-3 shadow-xs">
+        <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 space-y-3 shadow-sm">
           <h3 class="font-display text-lg font-bold text-slate-800">📈 Perkembangan 4 Domain Kurikulum PAUD (EYFS &amp; Montessori)</h3>
           <div id="domain-bars" class="space-y-3"></div>
         </div>
@@ -861,7 +861,7 @@
                   ☁️ Cloud: 0 suara tersimpan • 🔄 Sinkronisasi otomatis aktif
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <button id="btn-cloud-upload-all" type="button" onclick="uploadAllLocalClipsToCloud()" class="btn-3d bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-xl text-[11px] font-black shadow-xs">
+                  <button id="btn-cloud-upload-all" type="button" onclick="uploadAllLocalClipsToCloud()" class="btn-3d bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-xl text-[11px] font-black shadow-sm">
                     ☁️ Unggah Klip Lokal ke Cloud
                   </button>
                   <button id="btn-cloud-pull-all" type="button" onclick="pullAllClipsFromCloud()" class="btn-3d bg-white hover:bg-sky-50 border border-sky-300 text-sky-800 px-3 py-1.5 rounded-xl text-[11px] font-black">
@@ -968,7 +968,7 @@
        ========================================================================= -->
 
   <!-- Modal Gerbang Orang Tua (Matematika Sederhana Anti Anak) -->
-  <div id="modal-parent-gate" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-parent-gate" onclick="if(event.target===this)closeModal('modal-parent-gate')" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-orange-200 text-center space-y-4">
       <div class="text-4xl">🔒</div>
       <h3 class="font-display text-2xl font-bold text-slate-800">Khusus Orang Tua</h3>
@@ -980,12 +980,12 @@
   </div>
 
   <!-- Modal Tambah Profil Anak -->
-  <div id="modal-add-profile" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-add-profile" onclick="if(event.target===this)closeModal('modal-add-profile')" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-amber-200 space-y-4">
       <h3 class="font-display text-2xl font-bold text-slate-800 text-center">👶 Profil Anak Baru</h3>
       <div>
         <label class="text-xs font-black text-slate-600 block mb-1">Nama Panggilan:</label>
-        <input id="new-profile-name" type="text" maxlength="18" placeholder="Misal: Kia, Rafi, Adik..." class="w-full bg-slate-50 border-2 border-amber-200 focus:border-orange-500 outline-none rounded-2xl px-4 py-2.5 text-base font-extrabold">
+        <input id="new-profile-name" type="text" maxlength="18" onkeydown="if(event.key==='Enter')saveNewProfile()" placeholder="Misal: Kia, Rafi, Adik..." class="w-full bg-slate-50 border-2 border-amber-200 focus:border-orange-500 outline-none rounded-2xl px-4 py-2.5 text-base font-extrabold">
       </div>
       <div>
         <label class="text-xs font-black text-slate-600 block mb-1.5">Pilih Karakter Lucu:</label>
@@ -999,7 +999,7 @@
   </div>
 
   <!-- Modal Perayaan Selesai Modul -->
-  <div id="modal-celebrate" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-celebrate" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-amber-300 text-center space-y-4">
       <div class="text-6xl animate-bounce">🌟</div>
       <h3 id="celebrate-title" class="font-display text-3xl font-bold text-orange-600">Hebat Sekali!</h3>
@@ -1012,7 +1012,7 @@
   </div>
 
   <!-- Modal Beruang Mengantuk (Timer Sesi Ramah Anak WHO/AAP) -->
-  <div id="modal-sleepy" class="hidden fixed inset-0 z-[80] bg-indigo-950/92 backdrop-blur-md flex items-center justify-center p-5">
+  <div id="modal-sleepy" class="hidden fixed inset-0 z-[80] bg-indigo-950/95 backdrop-blur-md flex items-center justify-center p-5">
     <div class="bg-white/95 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-4 shadow-2xl border-4 border-indigo-200">
       <div class="text-2xl">✨ 🌙 ⭐</div>
       <svg viewBox="0 0 120 110" class="w-36 h-32 mx-auto">
@@ -1046,7 +1046,7 @@
   </div>
 
   <!-- Modal Panduan iPad (Add to Home Screen & Guided Access) -->
-  <div id="modal-ipad-guide" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-ipad-guide" onclick="if(event.target===this)closeModal('modal-ipad-guide')" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-sky-200 space-y-4">
       <h3 class="font-display text-2xl font-bold text-slate-800">📱 Panduan Layar Penuh iPad</h3>
       <ol class="text-sm font-bold text-slate-700 space-y-2.5 list-decimal pl-5 leading-relaxed">
@@ -1060,7 +1060,7 @@
   </div>
 
   <!-- Modal Konfirmasi Kustom (Pengganti confirm()) -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-[85] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-confirm" onclick="if(event.target===this)closeModal('modal-confirm')" class="hidden fixed inset-0 z-[85] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-rose-200 text-center space-y-4">
       <div class="text-4xl">🤔</div>
       <h3 id="confirm-title" class="font-display text-xl font-bold text-slate-800">Konfirmasi</h3>
@@ -1374,7 +1374,7 @@
     const c = colors[(num - 1) % colors.length];
     let dots = '';
     for (let i = 0; i < 10; i++) {
-      dots += `<div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 flex items-center justify-center ${i < num ? 'border-transparent shadow-xs' : 'border-slate-200 bg-slate-50'}" style="${i < num ? `background:${c}` : ''}"></div>`;
+      dots += `<div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 flex items-center justify-center ${i < num ? 'border-transparent shadow-sm' : 'border-slate-200 bg-slate-50'}" style="${i < num ? `background:${c}` : ''}"></div>`;
     }
     return `
       <div class="w-full h-full flex flex-col items-center justify-center gap-2 p-2 bg-gradient-to-br from-amber-50 to-white rounded-2xl">
@@ -1440,7 +1440,7 @@
     const cachedUrl = photoUrlCache[wikiTitle];
     if (cachedUrl) {
       return `
-        <div class="photo-card-wrap ${sizeClass} mx-auto border-2 border-amber-100 shadow-xs">
+        <div class="photo-card-wrap ${sizeClass} mx-auto border-2 border-amber-100 shadow-sm">
           <img src="${cachedUrl}" alt="${item.id}" class="real-photo-img loaded" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
           <span class="hidden text-6xl sm:text-7xl">${item.e}</span>
         </div>`;
@@ -1470,7 +1470,7 @@
       });
     }, 10);
     return `
-      <div id="${uid}" class="photo-card-wrap photo-shimmer ${sizeClass} mx-auto border-2 border-amber-100 shadow-xs">
+      <div id="${uid}" class="photo-card-wrap photo-shimmer ${sizeClass} mx-auto border-2 border-amber-100 shadow-sm">
         <span class="text-5xl opacity-60">${item.e}</span>
       </div>`;
   }
@@ -3428,7 +3428,7 @@
       const pill = document.getElementById('pill-lang-' + k);
       if (pill) {
         pill.className = m === k
-          ? 'px-2.5 py-1.5 rounded-xl text-xs font-black transition bg-orange-500 text-white shadow-xs'
+          ? 'px-2.5 py-1.5 rounded-xl text-xs font-black transition bg-orange-500 text-white shadow-sm'
           : 'px-2.5 py-1.5 rounded-xl text-xs font-black transition text-slate-600 hover:text-slate-900';
       }
     });
@@ -3762,7 +3762,7 @@
     ['dashboard', 'settings', 'profiles'].forEach(t => {
       const btn = document.getElementById('ptab-' + t);
       const panel = document.getElementById('parent-tab-' + t);
-      if (btn) btn.className = t === tab ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-orange-500 text-white shadow-xs' : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-600';
+      if (btn) btn.className = t === tab ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-orange-500 text-white shadow-sm' : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-600';
       if (panel) panel.classList.toggle('hidden', t !== tab);
     });
     if (tab === 'dashboard') renderParentDashboard();
@@ -3936,8 +3936,8 @@
     currentQuizSubmode = mode;
     const bLearn = document.getElementById('btn-submode-learn');
     const bQuiz = document.getElementById('btn-submode-quiz');
-    if (bLearn) bLearn.className = mode === 'learn' ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition bg-orange-500 text-white shadow-xs' : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition text-slate-600';
-    if (bQuiz) bQuiz.className = mode === 'quiz' ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition bg-emerald-500 text-white shadow-xs' : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition text-slate-600';
+    if (bLearn) bLearn.className = mode === 'learn' ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition bg-orange-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition text-slate-600';
+    if (bQuiz) bQuiz.className = mode === 'quiz' ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition bg-emerald-500 text-white shadow-sm' : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-black transition text-slate-600';
   }
 
   function renderMenuCards() {
@@ -4177,7 +4177,7 @@
       const placedNum = ftPlaced[idx];
       const placedTile = placedNum ? ftTiles.find(t => t.num === placedNum) : null;
       return `
-        <button type="button" onclick="placeFtTile(${idx})" class="btn-3d relative bg-teal-50/60 border-3 ${placedTile ? 'border-teal-500 bg-teal-50' : 'border-dashed border-teal-300'} rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 min-h-[130px]">
+        <button type="button" onclick="placeFtTile(${idx})" class="btn-3d relative bg-teal-50/60 border-[3px] ${placedTile ? 'border-teal-500 bg-teal-50' : 'border-dashed border-teal-300'} rounded-2xl p-3 flex flex-col items-center justify-center gap-1.5 min-h-[130px]">
           ${placedTile ? `<span class="absolute top-2 right-2 w-7 h-7 rounded-full text-white font-black text-sm flex items-center justify-center shadow" style="background:${placedTile.color}">${placedTile.num}</span>` : ''}
           ${renderVisualHtml(slot.a, 'w-16 h-16 sm:w-20 sm:h-20')}
           <div class="font-display font-bold text-sm text-slate-700">${lang === 'en' ? slot.a.en : slot.a.id}</div>
@@ -4189,7 +4189,7 @@
       const isUsed = usedNums.includes(tile.num);
       const isSel = ftSelectedTile === tile.num;
       return `
-        <button type="button" onclick="selectFtTile(${tile.num})" class="btn-3d relative bg-white border-3 rounded-2xl p-2.5 flex flex-col items-center gap-1 ${isSel ? 'border-orange-500 bg-orange-50 -translate-y-1 shadow-md' : isUsed ? 'opacity-35 pointer-events-none border-slate-200' : 'border-amber-200 shadow-xs'}">
+        <button type="button" onclick="selectFtTile(${tile.num})" class="btn-3d relative bg-white border-[3px] rounded-2xl p-2.5 flex flex-col items-center gap-1 ${isSel ? 'border-orange-500 bg-orange-50 -translate-y-1 shadow-md' : isUsed ? 'opacity-35 pointer-events-none border-slate-200' : 'border-amber-200 shadow-sm'}">
           <span class="absolute -top-2 -left-2 w-6 h-6 rounded-full text-white font-black text-xs flex items-center justify-center shadow" style="background:${tile.color}">${tile.num}</span>
           ${renderVisualHtml(tile.q, 'w-14 h-14')}
           <div class="font-bold text-xs text-slate-700 truncate w-full">${lang === 'en' ? tile.q.en : tile.q.id}</div>
@@ -4288,7 +4288,7 @@
     }).join('');
     const cat = QUIZ_CATEGORIES.find(c => c.key === activeKey);
     gridEl.innerHTML = cat.items.map((it, idx) => `
-      <button type="button" onclick="playSoundboardItem('${activeKey}', ${idx})" class="btn-3d bg-white border-2 border-amber-200 rounded-3xl p-3 flex flex-col items-center gap-2 shadow-xs">
+      <button type="button" onclick="playSoundboardItem('${activeKey}', ${idx})" class="btn-3d bg-white border-2 border-amber-200 rounded-3xl p-3 flex flex-col items-center gap-2 shadow-sm">
         ${renderVisualHtml(it, 'w-24 h-24')}
         <div class="font-display font-bold text-sm text-slate-800">${lang === 'en' ? it.en : it.id}</div>
       </button>`).join('');
@@ -4434,7 +4434,7 @@
             <span id="mini-shadow-el" class="text-8xl shadow-silhouette">${target.e}</span>
           </div>
           <div class="grid grid-cols-3 gap-3">${opts.map(o => `
-            <button type="button" onclick="checkShadowMini(${o.id === target.id}, this)" class="btn-3d bg-white border-3 border-slate-200 rounded-2xl p-4 flex flex-col items-center gap-1">
+            <button type="button" onclick="checkShadowMini(${o.id === target.id}, this)" class="btn-3d bg-white border-[3px] border-slate-200 rounded-2xl p-4 flex flex-col items-center gap-1">
               <span class="text-5xl">${o.e}</span>
               <span class="text-xs font-black text-slate-700">${getLangMode() === 'en' ? o.en : o.id}</span>
             </button>`).join('')}</div>
@@ -4450,7 +4450,7 @@
       const opts = [...same, oddOne].sort(() => Math.random() - 0.5);
       setMiniPrompt('Mana gambar yang BERBEDA sendiri?', 'Which picture is DIFFERENT?');
       stage.innerHTML = `<div class="grid grid-cols-3 gap-3">${opts.map(o => `
-        <button type="button" onclick="checkSimpleMini(${o.odd}, this, 'kognitif')" class="btn-3d bg-white border-3 border-rose-200 rounded-3xl p-4 flex flex-col items-center gap-2">
+        <button type="button" onclick="checkSimpleMini(${o.odd}, this, 'kognitif')" class="btn-3d bg-white border-[3px] border-rose-200 rounded-3xl p-4 flex flex-col items-center gap-2">
           ${renderVisualHtml(o, 'w-20 h-20 sm:w-24 sm:h-24')}
           <span class="text-xs font-black text-slate-700">${getLangMode() === 'en' ? o.en : o.id}</span>
         </button>`).join('')}</div>`;
@@ -4482,7 +4482,7 @@
             <span class="bg-indigo-100 text-indigo-600 px-4 py-2 rounded-2xl border-2 border-dashed border-indigo-400 font-black">?</span>
           </div>
           <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">${opts.map(o => `
-            <button type="button" onclick="checkSimpleMini(${o.id === B.id}, this, 'matematika')" class="btn-3d bg-white border-3 border-indigo-200 rounded-3xl p-4 flex flex-col items-center gap-1">
+            <button type="button" onclick="checkSimpleMini(${o.id === B.id}, this, 'matematika')" class="btn-3d bg-white border-[3px] border-indigo-200 rounded-3xl p-4 flex flex-col items-center gap-1">
               <span class="text-6xl">${o.e}</span>
               <span class="text-sm font-black text-slate-700">${getLangMode() === 'en' ? o.en : o.id}</span>
             </button>`).join('')}</div>
@@ -4532,7 +4532,7 @@
         <div class="space-y-5 text-center">
           <div>${renderVisualHtml(item, 'w-28 h-28')}</div>
           <div class="grid grid-cols-2 gap-4">${theme.baskets.map(b => `
-            <button type="button" onclick="checkSimpleMini(${b.k === item.b}, this, 'kognitif')" class="btn-3d bg-emerald-50 border-3 border-emerald-300 rounded-3xl p-4 flex flex-col items-center gap-1">
+            <button type="button" onclick="checkSimpleMini(${b.k === item.b}, this, 'kognitif')" class="btn-3d bg-emerald-50 border-[3px] border-emerald-300 rounded-3xl p-4 flex flex-col items-center gap-1">
               <span class="text-5xl">${b.icon}</span>
               <span class="font-display font-bold text-base text-slate-800">${getLangMode() === 'en' ? b.en : b.id}</span>
             </button>`).join('')}</div>
@@ -4545,7 +4545,7 @@
       setMiniPrompt(`Ketuk setiap ${it.id} untuk menghitung!`, `Tap each ${it.en} to count!`);
       let objs = '';
       for (let i = 0; i < miniCountTarget; i++) {
-        objs += `<button type="button" onclick="tapCountObj(this)" class="btn-3d bg-amber-50 border-3 border-amber-200 rounded-2xl w-20 h-20 text-5xl flex items-center justify-center relative">${it.e}</button>`;
+        objs += `<button type="button" onclick="tapCountObj(this)" class="btn-3d bg-amber-50 border-[3px] border-amber-200 rounded-2xl w-20 h-20 text-5xl flex items-center justify-center relative">${it.e}</button>`;
       }
       const nums = [1, 2, 3, 4, 5].filter(n => n !== miniCountTarget).sort(() => Math.random() - 0.5).slice(0, 2);
       const numOpts = [miniCountTarget, ...nums].sort(() => Math.random() - 0.5);
@@ -4554,7 +4554,7 @@
           <div class="flex flex-wrap justify-center gap-3">${objs}</div>
           <div id="mini-count-status" class="text-sm font-black text-amber-700">Terhitung: 0 / ${miniCountTarget}</div>
           <div id="mini-count-nums" class="hidden grid grid-cols-3 gap-3 max-w-sm mx-auto">
-            ${numOpts.map(n => `<button type="button" onclick="checkSimpleMini(${n === miniCountTarget}, this, 'matematika')" class="btn-3d bg-white border-3 border-cyan-300 rounded-2xl py-4 font-display text-4xl font-bold text-cyan-700">${n}</button>`).join('')}
+            ${numOpts.map(n => `<button type="button" onclick="checkSimpleMini(${n === miniCountTarget}, this, 'matematika')" class="btn-3d bg-white border-[3px] border-cyan-300 rounded-2xl py-4 font-display text-4xl font-bold text-cyan-700">${n}</button>`).join('')}
           </div>
         </div>`;
     }
@@ -4754,7 +4754,7 @@
       content.innerHTML = `<div class="flex items-center gap-6 text-7xl sm:text-8xl animate-bounce"><span>${page.mainEmoji}</span><span>${page.secEmoji}</span></div>`;
     } else if (page.type === 'collect') {
       let collected = 0;
-      const btns = Array.from({ length: page.count }, () => `<button type="button" class="story-collect-btn btn-3d bg-white border-3 border-amber-300 rounded-3xl w-20 h-20 text-5xl flex items-center justify-center shadow-md">${page.targetEmoji}</button>`).join('');
+      const btns = Array.from({ length: page.count }, () => `<button type="button" class="story-collect-btn btn-3d bg-white border-[3px] border-amber-300 rounded-3xl w-20 h-20 text-5xl flex items-center justify-center shadow-md">${page.targetEmoji}</button>`).join('');
       content.innerHTML = `
         <div class="flex flex-wrap justify-center gap-4">${btns}</div>
         <div class="text-5xl mt-2">${page.basketEmoji} <span id="story-collect-cnt" class="text-lg font-black text-emerald-700">0 / ${page.count}</span></div>`;
@@ -4777,7 +4777,7 @@
     } else if (page.type === 'tap_all') {
       const tapped = new Set();
       content.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.items.map((it, i) => `
-        <button type="button" data-idx="${i}" class="story-tap-btn btn-3d bg-white border-3 border-amber-200 rounded-2xl p-3 flex flex-col items-center gap-1 shadow-sm">
+        <button type="button" data-idx="${i}" class="story-tap-btn btn-3d bg-white border-[3px] border-amber-200 rounded-2xl p-3 flex flex-col items-center gap-1 shadow-sm">
           ${renderVisualHtml(it, 'w-16 h-16 sm:w-20 sm:h-20')}
         </button>`).join('')}</div>`;
       content.querySelectorAll('.story-tap-btn').forEach(b => {
@@ -4797,7 +4797,7 @@
       });
     } else if (page.type === 'choice') {
       content.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.options.map((o, i) => `
-        <button type="button" data-idx="${i}" class="story-ch-btn btn-3d bg-white border-3 border-rose-200 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm">
+        <button type="button" data-idx="${i}" class="story-ch-btn btn-3d bg-white border-[3px] border-rose-200 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm">
           ${renderVisualHtml(o, 'w-16 h-16 sm:w-20 sm:h-20')}
           <span class="text-xs font-black text-slate-700">${lang === 'en' ? o.en : o.id}</span>
         </button>`).join('')}</div>`;
