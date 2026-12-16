@@ -204,6 +204,24 @@
     #child-lock-bar {
       transition: width 0.06s linear;
     }
+
+    /* Animasi Buku Cerita Interaktif */
+    @keyframes storyFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .story-float { animation: storyFloat 3s ease-in-out infinite; }
+    @keyframes storyWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.12); }
+      75% { transform: rotate(10deg) scale(1.12); }
+    }
+    .story-wiggle { animation: storyWiggle 0.45s ease-in-out; }
+    @keyframes storyPulseNext {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); transform: scale(1.03); }
+    }
+    .story-pulse-next { animation: storyPulseNext 1.4s ease-in-out infinite; }
   </style>
 </head>
 <body class="selection:bg-orange-200">
@@ -571,9 +589,12 @@
 
       <!-- Panggung Buku Cerita Interaktif -->
       <div class="bg-white border-4 border-rose-200 rounded-3xl overflow-hidden shadow-lg">
-        <!-- Badge Fase Belajar -> Bermain -> Berlatih -->
-        <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 px-4 py-2 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
-          <span id="story-phase-badge" class="bg-rose-500 text-white px-3 py-0.5 rounded-full text-xs font-black">📖 Belajar</span>
+        <!-- Badge Fase Belajar -> Bermain -> Berlatih + Titik Halaman -->
+        <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 px-4 py-2.5 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="story-phase-badge" class="bg-rose-500 text-white px-3 py-0.5 rounded-full text-xs font-black shadow-sm">📖 Belajar</span>
+            <div id="story-dots" class="flex items-center gap-1.5"></div>
+          </div>
           <div class="flex items-center gap-1.5">
             <button type="button" id="btn-story-rec" onclick="toggleRecordStoryPageAudio()" class="btn-3d bg-white border border-rose-300 text-rose-700 px-2.5 py-1 rounded-xl text-[11px] font-black">🎙️ Rekam Suara Asli</button>
             <label class="btn-3d cursor-pointer bg-white border border-indigo-300 text-indigo-700 px-2.5 py-1 rounded-xl text-[11px] font-black">
@@ -583,9 +604,10 @@
           </div>
         </div>
 
-        <!-- Area Ilustrasi Panggung -->
-        <div id="story-stage-wrap" class="relative min-h-[250px] sm:min-h-[300px] p-4 sm:p-6 flex flex-col items-center justify-center overflow-hidden">
+        <!-- Area Ilustrasi Panggung (Latar SVG Pemandangan Penuh) -->
+        <div id="story-stage-wrap" class="relative min-h-[280px] sm:min-h-[340px] p-4 sm:p-6 flex flex-col items-center justify-center overflow-hidden">
           <div id="story-stage-bg" class="absolute inset-0 pointer-events-none"></div>
+          <div id="story-stage-scene" class="absolute inset-0 pointer-events-none"></div>
           <div id="story-stage-content" class="relative z-10 w-full flex flex-col items-center justify-center gap-4"></div>
         </div>
 
@@ -3979,14 +4001,15 @@
         </button>`).join('');
     } else if (currentMenuTab === 'story') {
       grid.innerHTML = INTERACTIVE_STORIES.map(st => `
-        <button type="button" onclick="startStory('${st.id}')" class="btn-3d bg-gradient-to-br ${st.color} border-2 rounded-3xl p-4 text-left shadow-sm flex flex-col justify-between gap-2">
+        <button type="button" onclick="startStory('${st.id}')" class="btn-3d bg-gradient-to-br ${st.color} border-2 rounded-3xl p-4 text-left shadow-md flex flex-col justify-between gap-3">
           <div class="flex items-start justify-between">
-            <span class="text-4xl sm:text-5xl">${st.icon}</span>
-            <span class="bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">5 Hal</span>
+            <div class="w-16 h-16 rounded-2xl bg-white/85 border-2 border-white flex items-center justify-center text-4xl shadow-sm">${st.icon}</div>
+            <span class="bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm">📖 5 Hal</span>
           </div>
           <div>
             <div class="font-display font-bold text-base sm:text-lg text-slate-800 leading-tight">${lang === 'en' ? st.titleEn : st.title}</div>
             <div class="text-xs font-bold text-slate-600 mt-0.5">${st.desc}</div>
+            <div class="mt-2 inline-flex items-center gap-1 bg-white/80 text-rose-700 text-[10px] font-black px-2.5 py-1 rounded-full">▶ Baca &amp; Main</div>
           </div>
         </button>`).join('');
     }
@@ -4718,6 +4741,17 @@
     renderStoryPage();
   }
 
+  const STORY_SCENES_SVG = {
+    orchard: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-90"><circle cx="700" cy="65" r="38" fill="#fde047"/><ellipse cx="140" cy="65" rx="55" ry="24" fill="#ffffff" opacity="0.85"/><ellipse cx="185" cy="60" rx="40" ry="20" fill="#ffffff" opacity="0.85"/><ellipse cx="440" cy="50" rx="50" ry="20" fill="#ffffff" opacity="0.75"/><path d="M0 280 Q220 220 460 265 T800 250 L800 360 L0 360 Z" fill="#86efac"/><path d="M0 305 Q300 260 600 300 T800 285 L800 360 L0 360 Z" fill="#4ade80"/><rect x="75" y="150" width="26" height="145" rx="8" fill="#92400e"/><circle cx="88" cy="135" r="55" fill="#22c55e"/><circle cx="52" cy="150" r="38" fill="#16a34a"/><circle cx="122" cy="150" r="38" fill="#16a34a"/></svg>`,
+    farm: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-90"><circle cx="110" cy="65" r="36" fill="#fde047"/><ellipse cx="320" cy="55" rx="55" ry="22" fill="#ffffff" opacity="0.85"/><ellipse cx="620" cy="70" rx="60" ry="22" fill="#ffffff" opacity="0.85"/><path d="M0 275 Q260 230 520 270 T800 260 L800 360 L0 360 Z" fill="#bef264"/><path d="M0 305 Q200 280 500 305 T800 295 L800 360 L0 360 Z" fill="#4ade80"/><rect x="590" y="175" width="140" height="105" rx="6" fill="#ef4444"/><polygon points="575,180 660,115 745,180" fill="#b91c1c"/><rect x="640" y="220" width="40" height="60" rx="4" fill="#fef3c7"/><line x1="640" y1="220" x2="680" y2="280" stroke="#d97706" stroke-width="3"/><line x1="680" y1="220" x2="640" y2="280" stroke="#d97706" stroke-width="3"/></svg>`,
+    living: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-85"><rect x="0" y="275" width="800" height="85" fill="#fed7aa"/><rect x="0" y="268" width="800" height="10" fill="#fb923c"/><rect x="90" y="55" width="115" height="95" rx="8" fill="#bae6fd" stroke="#b45309" stroke-width="8"/><line x1="147" y1="55" x2="147" y2="150" stroke="#b45309" stroke-width="5"/><line x1="90" y1="102" x2="205" y2="102" stroke="#b45309" stroke-width="5"/><rect x="580" y="65" width="95" height="70" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="6"/><circle cx="627" cy="100" r="18" fill="#fb7185" opacity="0.6"/><ellipse cx="400" cy="318" rx="220" ry="26" fill="#fdba74" opacity="0.7"/></svg>`,
+    bedroom: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-85"><rect x="0" y="280" width="800" height="80" fill="#e0e7ff"/><rect x="580" y="48" width="120" height="105" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="6"/><circle cx="635" cy="95" r="22" fill="#fde047"/><circle cx="645" cy="90" r="19" fill="#1e1b4b"/><circle cx="605" cy="72" r="3" fill="#ffffff"/><circle cx="675" cy="74" r="3" fill="#ffffff"/><circle cx="670" cy="122" r="2.5" fill="#ffffff"/><ellipse cx="400" cy="320" rx="210" ry="24" fill="#c7d2fe" opacity="0.7"/></svg>`,
+    kitchen: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-85"><rect x="0" y="255" width="800" height="105" fill="#fde68a"/><rect x="0" y="248" width="800" height="12" fill="#f59e0b"/><rect x="580" y="55" width="110" height="90" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="6"/><rect x="85" y="75" width="160" height="14" rx="5" fill="#d97706"/><circle cx="125" cy="60" r="15" fill="#ef4444"/><circle cx="170" cy="60" r="15" fill="#22c55e"/><circle cx="215" cy="60" r="15" fill="#3b82f6"/></svg>`,
+    bath: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-85"><rect x="0" y="265" width="800" height="95" fill="#bae6fd"/><circle cx="120" cy="90" r="26" fill="#ffffff" opacity="0.6"/><circle cx="165" cy="125" r="16" fill="#ffffff" opacity="0.55"/><circle cx="650" cy="80" r="30" fill="#ffffff" opacity="0.6"/><circle cx="695" cy="130" r="18" fill="#ffffff" opacity="0.55"/><circle cx="420" cy="58" r="20" fill="#ffffff" opacity="0.5"/></svg>`,
+    garden: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-90"><circle cx="690" cy="65" r="36" fill="#fde047"/><path d="M0 275 Q260 230 520 270 T800 260 L800 360 L0 360 Z" fill="#86efac"/><path d="M0 305 Q200 280 500 305 T800 295 L800 360 L0 360 Z" fill="#22c55e"/><rect x="40" y="220" width="14" height="70" rx="3" fill="#ffffff"/><rect x="90" y="220" width="14" height="70" rx="3" fill="#ffffff"/><rect x="140" y="220" width="14" height="70" rx="3" fill="#ffffff"/><rect x="30" y="238" width="140" height="10" rx="3" fill="#ffffff"/></svg>`,
+    rainbow: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-90"><path d="M100 310 A300 260 0 0 1 700 310" fill="none" stroke="#fca5a5" stroke-width="24"/><path d="M124 310 A276 236 0 0 1 676 310" fill="none" stroke="#fdba74" stroke-width="24"/><path d="M148 310 A252 212 0 0 1 652 310" fill="none" stroke="#fde047" stroke-width="24"/><path d="M172 310 A228 188 0 0 1 628 310" fill="none" stroke="#86efac" stroke-width="24"/><path d="M196 310 A204 164 0 0 1 604 310" fill="none" stroke="#93c5fd" stroke-width="24"/><ellipse cx="120" cy="305" rx="65" ry="28" fill="#ffffff"/><ellipse cx="680" cy="305" rx="65" ry="28" fill="#ffffff"/></svg>`
+  };
+
   function renderStoryPage() {
     if (!activeStory) return;
     const page = activeStory.pages[storyPageIdx];
@@ -4729,47 +4763,78 @@
     document.getElementById('story-progress-bar').style.width = Math.round(((storyPageIdx + 1) / activeStory.pages.length) * 100) + '%';
     document.getElementById('story-phase-badge').textContent = page.phase;
 
+    const dotsEl = document.getElementById('story-dots');
+    if (dotsEl) {
+      dotsEl.innerHTML = activeStory.pages.map((_, idx) => `<span class="w-2.5 h-2.5 rounded-full transition-all ${idx === storyPageIdx ? 'bg-rose-500 scale-125' : idx < storyPageIdx ? 'bg-emerald-400' : 'bg-slate-300'}"></span>`).join('');
+    }
+
     document.getElementById('story-narration-main').textContent = lang === 'en' ? page.en : page.id;
     const sub = document.getElementById('story-narration-sub');
     if (lang === 'bilingual') { sub.textContent = page.en; sub.classList.remove('hidden'); }
     else sub.classList.add('hidden');
 
     const bgMap = {
-      orchard: 'bg-gradient-to-b from-sky-100 via-emerald-50 to-lime-100',
-      living: 'bg-gradient-to-b from-amber-50 to-orange-100',
-      bedroom: 'bg-gradient-to-b from-indigo-50 to-sky-100',
-      kitchen: 'bg-gradient-to-b from-cyan-50 to-amber-50',
-      farm: 'bg-gradient-to-b from-sky-100 to-lime-100',
-      bath: 'bg-gradient-to-b from-sky-100 to-cyan-100',
-      garden: 'bg-gradient-to-b from-emerald-50 to-green-100',
-      rainbow: 'bg-gradient-to-b from-rose-100 via-amber-50 to-sky-100'
+      orchard: 'bg-gradient-to-b from-sky-200 via-sky-100 to-lime-100',
+      living: 'bg-gradient-to-b from-amber-100 to-orange-100',
+      bedroom: 'bg-gradient-to-b from-indigo-100 to-sky-100',
+      kitchen: 'bg-gradient-to-b from-cyan-100 to-amber-100',
+      farm: 'bg-gradient-to-b from-sky-200 to-lime-100',
+      bath: 'bg-gradient-to-b from-sky-100 to-cyan-200',
+      garden: 'bg-gradient-to-b from-sky-100 to-emerald-100',
+      rainbow: 'bg-gradient-to-b from-sky-100 via-rose-50 to-amber-50'
     };
     document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[page.bg] || 'bg-amber-50'}`;
+    const sceneEl = document.getElementById('story-stage-scene');
+    if (sceneEl) sceneEl.innerHTML = STORY_SCENES_SVG[page.bg] || '';
 
     const content = document.getElementById('story-stage-content');
     const statusEl = document.getElementById('story-task-status');
     statusEl.textContent = '';
 
     if (page.type === 'intro' || page.type === 'end') {
-      content.innerHTML = `<div class="flex items-center gap-6 text-7xl sm:text-8xl animate-bounce"><span>${page.mainEmoji}</span><span>${page.secEmoji}</span></div>`;
+      content.innerHTML = `
+        <button type="button" onclick="this.classList.add('story-wiggle'); setTimeout(()=>this.classList.remove('story-wiggle'), 500); playSfxTap(); speakCurrentStoryPage();" class="btn-3d bg-white/85 backdrop-blur-sm border-4 border-white rounded-3xl px-8 py-5 shadow-xl flex items-center gap-6 story-float">
+          <span class="text-7xl sm:text-8xl">${page.mainEmoji}</span>
+          <span class="text-6xl sm:text-7xl">${page.secEmoji}</span>
+        </button>
+        <div class="bg-white/90 px-4 py-1.5 rounded-full text-xs font-black text-rose-600 shadow-sm">👆 Ketuk karakter untuk mendengar suara lagi!</div>`;
     } else if (page.type === 'collect') {
       let collected = 0;
-      const btns = Array.from({ length: page.count }, () => `<button type="button" class="story-collect-btn btn-3d bg-white border-[3px] border-amber-300 rounded-3xl w-20 h-20 text-5xl flex items-center justify-center shadow-md">${page.targetEmoji}</button>`).join('');
+      const countWordsId = ['', 'Satu!', 'Dua!', 'Tiga!', 'Empat!', 'Lima!'];
+      const countWordsEn = ['', 'One!', 'Two!', 'Three!', 'Four!', 'Five!'];
+      const btns = Array.from({ length: page.count }, (_, idx) => `
+        <button type="button" class="story-collect-btn btn-3d bg-white/95 border-4 border-amber-300 rounded-3xl w-20 h-20 sm:w-24 sm:h-24 text-5xl sm:text-6xl flex items-center justify-center shadow-lg story-float" style="animation-delay:${idx * 0.25}s">${page.targetEmoji}</button>
+      `).join('');
       content.innerHTML = `
         <div class="flex flex-wrap justify-center gap-4">${btns}</div>
-        <div class="text-5xl mt-2">${page.basketEmoji} <span id="story-collect-cnt" class="text-lg font-black text-emerald-700">0 / ${page.count}</span></div>`;
+        <div class="bg-white/90 border-2 border-emerald-200 rounded-2xl px-5 py-2.5 shadow-md flex items-center gap-3 mt-1">
+          <span id="story-basket-icon" class="text-4xl sm:text-5xl">${page.basketEmoji}</span>
+          <div id="story-collect-pips" class="flex items-center gap-1.5 text-xl">${Array.from({ length: page.count }, () => '☆').join('')}</div>
+          <span id="story-collect-cnt" class="text-base font-black text-emerald-700">0 / ${page.count}</span>
+        </div>`;
       content.querySelectorAll('.story-collect-btn').forEach(b => {
         b.onclick = () => {
           if (b.dataset.done === '1') return;
           b.dataset.done = '1';
           collected++;
           playSfxTap();
-          b.classList.add('opacity-25', 'scale-75');
+          b.classList.remove('story-float');
+          b.classList.add('opacity-20', 'scale-75', 'pointer-events-none');
+          const basket = document.getElementById('story-basket-icon');
+          if (basket) {
+            basket.classList.remove('story-wiggle');
+            void basket.offsetWidth;
+            basket.classList.add('story-wiggle');
+          }
+          const pips = document.getElementById('story-collect-pips');
+          if (pips) pips.textContent = '⭐'.repeat(collected) + '☆'.repeat(Math.max(0, page.count - collected));
           document.getElementById('story-collect-cnt').textContent = `${collected} / ${page.count}`;
+          speak(countWordsId[collected] || String(collected), countWordsEn[collected] || String(collected), 'vocab');
           if (collected >= page.count) {
             storyTaskDone = true;
             playSfxCorrect();
-            statusEl.textContent = '✅ Hebat! Ayo lanjut ke halaman berikutnya!';
+            launchConfetti();
+            statusEl.textContent = '✅ Hebat! Semua sudah terkumpul! Ketuk tombol Selanjutnya.';
             updateStoryNavButtons();
           }
         };
@@ -4777,7 +4842,8 @@
     } else if (page.type === 'tap_all') {
       const tapped = new Set();
       content.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.items.map((it, i) => `
-        <button type="button" data-idx="${i}" class="story-tap-btn btn-3d bg-white border-[3px] border-amber-200 rounded-2xl p-3 flex flex-col items-center gap-1 shadow-sm">
+        <button type="button" data-idx="${i}" class="story-tap-btn relative btn-3d bg-white/95 border-[3px] border-amber-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md">
+          <span class="story-tap-badge absolute -top-2 -right-2 bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm">Ketuk!</span>
           ${renderVisualHtml(it, 'w-16 h-16 sm:w-20 sm:h-20')}
         </button>`).join('')}</div>`;
       content.querySelectorAll('.story-tap-btn').forEach(b => {
@@ -4786,6 +4852,11 @@
           const it = page.items[i];
           tapped.add(i);
           b.classList.add('border-emerald-500', 'bg-emerald-50', 'anim-pop');
+          const badge = b.querySelector('.story-tap-badge');
+          if (badge) {
+            badge.textContent = '✓';
+            badge.className = 'story-tap-badge absolute -top-2 -right-2 bg-emerald-500 text-white w-6 h-6 rounded-full text-xs font-black flex items-center justify-center shadow-sm';
+          }
           statusEl.textContent = `💬 ${lang === 'en' ? it.en : it.id}`;
           speak(it.id, it.en, 'story');
           if (tapped.size === page.items.length) {
@@ -4797,9 +4868,9 @@
       });
     } else if (page.type === 'choice') {
       content.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.options.map((o, i) => `
-        <button type="button" data-idx="${i}" class="story-ch-btn btn-3d bg-white border-[3px] border-rose-200 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-sm">
+        <button type="button" data-idx="${i}" class="story-ch-btn btn-3d bg-white/95 border-[3px] border-rose-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md">
           ${renderVisualHtml(o, 'w-16 h-16 sm:w-20 sm:h-20')}
-          <span class="text-xs font-black text-slate-700">${lang === 'en' ? o.en : o.id}</span>
+          <span class="text-xs sm:text-sm font-black text-slate-700">${lang === 'en' ? o.en : o.id}</span>
         </button>`).join('')}</div>`;
       content.querySelectorAll('.story-ch-btn').forEach(b => {
         b.onclick = () => {
@@ -4808,8 +4879,9 @@
           if (o.ok) {
             storyTaskDone = true;
             playSfxCorrect();
+            launchConfetti();
             b.classList.add('border-emerald-500', 'bg-emerald-50', 'anim-pop');
-            statusEl.textContent = '🎉 Jawaban benar! Ketuk Selanjutnya.';
+            statusEl.textContent = '🎉 Jawaban benar! Ketuk tombol Selanjutnya.';
             speak('Benar sekali!', 'That is right!', 'praise', 'praise');
             updateStoryNavButtons();
           } else {
@@ -4831,6 +4903,7 @@
     const nextBtn = document.getElementById('btn-story-next');
     const isLast = storyPageIdx === activeStory.pages.length - 1;
     nextBtn.textContent = isLast ? '🌟 Selesai!' : 'Selanjutnya ▶';
+    nextBtn.classList.toggle('story-pulse-next', Boolean(storyTaskDone));
   }
 
   function speakCurrentStoryPage() {
