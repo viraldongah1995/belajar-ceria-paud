@@ -1313,6 +1313,17 @@
     '🏖️': 'Beach', '🏞️': 'Park'
   };
 
+  // Override Foto Asli Terkurasi (agar buah/benda terlihat jelas, bukan daun/diagram kimia/pabrik)
+  const DIRECT_PHOTO_URL_MAP = {
+    '🍋': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Lemon.jpg/500px-Lemon.jpg',
+    '🍉': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Watermelons.jpg/500px-Watermelons.jpg',
+    '🍆': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Aubergine_coupe.jpg/500px-Aubergine_coupe.jpg',
+    '🍜': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/330px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg',
+    '💧': 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Drinking_water.jpg',
+    '☂️': 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Umbrella.jpg',
+    '🧤': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Gloves2.jpg/500px-Gloves2.jpg'
+  };
+
   // Ilustrasi SVG Gaya Buku Cerita untuk Emosi, Benda Rumah Modern, Warna, Bentuk & Konsep Ruang
   const CUSTOM_STORYBOOK_SVGS = {
     // 10 Ekspresi Emosi (Jelas untuk Usia 2-3 Tahun)
@@ -1558,9 +1569,17 @@
     if (CUSTOM_STORYBOOK_SVGS[key]) {
       return `<div class="${sizeClass} mx-auto p-1.5 flex items-center justify-center">${CUSTOM_STORYBOOK_SVGS[key]}</div>`;
     }
-    const usePhoto = getVisualMode() === 'photo' && PHOTO_WIKI_MAP[item.e];
+    const usePhoto = getVisualMode() === 'photo' && (DIRECT_PHOTO_URL_MAP[item.e] || PHOTO_WIKI_MAP[item.e]);
     if (!usePhoto) {
       return `<div class="${sizeClass} mx-auto flex items-center justify-center text-6xl sm:text-7xl select-none">${item.e}</div>`;
+    }
+    const directUrl = DIRECT_PHOTO_URL_MAP[item.e];
+    if (directUrl) {
+      return `
+        <div class="photo-card-wrap ${sizeClass} mx-auto border-2 border-amber-100 shadow-sm">
+          <img src="${directUrl}" alt="${item.id}" class="real-photo-img loaded" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');">
+          <span class="hidden text-6xl sm:text-7xl">${item.e}</span>
+        </div>`;
     }
     const uid = `ph-${++visualElSeq}`;
     const wikiTitle = PHOTO_WIKI_MAP[item.e];
