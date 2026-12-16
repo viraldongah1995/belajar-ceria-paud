@@ -4016,25 +4016,30 @@
           </div>
         </button>`).join('');
     } else if (currentMenuTab === 'story') {
-      grid.innerHTML = INTERACTIVE_STORIES.map(st => `
+      grid.innerHTML = INTERACTIVE_STORIES.map(st => {
+        const stTitle = lang === 'en' ? st.titleEn : st.title;
+        const coverImg = (typeof STORY_COVER_IMAGES !== 'undefined' && STORY_COVER_IMAGES[st.id]) || '';
+        return `
         <button type="button" onclick="startStory('${st.id}')" class="btn-3d bg-white border-2 border-slate-200 hover:border-amber-400 rounded-2xl overflow-hidden text-left shadow-md flex flex-col justify-between">
-          <div class="relative h-28 sm:h-32 w-full bg-gradient-to-b from-sky-200 to-emerald-100 overflow-hidden flex items-center justify-center">
+          <div class="relative h-32 sm:h-36 w-full bg-gradient-to-b from-sky-200 to-emerald-100 overflow-hidden flex items-end justify-center pb-2.5">
             <div class="absolute inset-0 pointer-events-none">${STORY_SCENES_SVG[st.pages[0].bg] || ''}</div>
+            ${coverImg ? `<img src="${coverImg}" alt="${stTitle}" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-slate-900/10 to-transparent pointer-events-none"></div>
             <div class="relative z-10 flex flex-col items-center text-center px-2">
-              <span class="text-4xl sm:text-5xl drop-shadow-md story-float">${st.icon}</span>
-              <span class="font-display font-bold text-xs sm:text-sm text-amber-300 story-sticker-title mt-1 leading-tight">${lang === 'en' ? st.titleEn : st.title}</span>
+              <span class="font-display font-bold text-sm sm:text-base text-amber-300 story-sticker-title leading-tight">${stTitle}</span>
             </div>
           </div>
           <div class="p-3 space-y-1.5 flex-1">
             <span class="inline-flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-700 text-[10px] font-black px-2 py-0.5 rounded-full">👆 Interaktif</span>
-            <div class="font-display font-bold text-sm sm:text-base text-slate-800 leading-tight">${lang === 'en' ? st.titleEn : st.title}</div>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-800 leading-tight">${stTitle}</div>
             <div class="text-[11px] font-bold text-slate-500">${st.desc}</div>
           </div>
           <div class="bg-amber-50 border-t border-amber-100 px-3 py-2 flex items-center justify-between text-[10px] font-black text-amber-900">
             <span>Dasar Literasi &amp; PAUD</span>
             <span>›</span>
           </div>
-        </button>`).join('');
+        </button>`;
+      }).join('');
     }
   }
 
@@ -4788,6 +4793,15 @@
     if (modal) modal.classList.add('hidden');
   }
 
+  const STORY_COVER_IMAGES = {
+    st_kapo: 'story_kapo.jpg',
+    st_rumah: 'story_rumah.jpg',
+    st_farm: 'story_farm.jpg',
+    st_cuci: 'story_cuci.jpg',
+    st_bola: 'story_bola.jpg',
+    st_kebun: 'story_kebun.jpg'
+  };
+
   const STORY_SCENES_SVG = {
     orchard: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-90"><circle cx="700" cy="65" r="38" fill="#fde047"/><ellipse cx="140" cy="65" rx="55" ry="24" fill="#ffffff" opacity="0.85"/><ellipse cx="185" cy="60" rx="40" ry="20" fill="#ffffff" opacity="0.85"/><ellipse cx="440" cy="50" rx="50" ry="20" fill="#ffffff" opacity="0.75"/><path d="M0 280 Q220 220 460 265 T800 250 L800 360 L0 360 Z" fill="#86efac"/><path d="M0 305 Q300 260 600 300 T800 285 L800 360 L0 360 Z" fill="#4ade80"/><rect x="75" y="150" width="26" height="145" rx="8" fill="#92400e"/><circle cx="88" cy="135" r="55" fill="#22c55e"/><circle cx="52" cy="150" r="38" fill="#16a34a"/><circle cx="122" cy="150" r="38" fill="#16a34a"/></svg>`,
     farm: `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-90"><circle cx="110" cy="65" r="36" fill="#fde047"/><ellipse cx="320" cy="55" rx="55" ry="22" fill="#ffffff" opacity="0.85"/><ellipse cx="620" cy="70" rx="60" ry="22" fill="#ffffff" opacity="0.85"/><path d="M0 275 Q260 230 520 270 T800 260 L800 360 L0 360 Z" fill="#bef264"/><path d="M0 305 Q200 280 500 305 T800 295 L800 360 L0 360 Z" fill="#4ade80"/><rect x="590" y="175" width="140" height="105" rx="6" fill="#ef4444"/><polygon points="575,180 660,115 745,180" fill="#b91c1c"/><rect x="640" y="220" width="40" height="60" rx="4" fill="#fef3c7"/><line x1="640" y1="220" x2="680" y2="280" stroke="#d97706" stroke-width="3"/><line x1="680" y1="220" x2="640" y2="280" stroke="#d97706" stroke-width="3"/></svg>`,
@@ -4823,12 +4837,18 @@
     document.getElementById('story-header-title').textContent = `${activeStory.icon} ${storyTitle}`;
     statusEl.textContent = '';
 
+    const setStoryBackdrop = (bgKey, dimForPlay) => {
+      document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[bgKey] || 'bg-amber-50'}`;
+      if (!sceneEl) return;
+      const imgSrc = (bgKey === 'rainbow') ? 'story_rainbow.jpg' : (STORY_COVER_IMAGES[activeStory.id] || '');
+      const overlayCls = dimForPlay ? 'bg-white/25 backdrop-blur-[1px]' : 'bg-gradient-to-t from-slate-900/50 via-slate-900/15 to-transparent';
+      sceneEl.innerHTML = `${STORY_SCENES_SVG[bgKey] || ''}${imgSrc ? `<img src="${imgSrc}" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />` : ''}<div class="absolute inset-0 ${overlayCls}"></div>`;
+    };
+
     // 0. Layar Sampul / MULAI (storyPageIdx === -1)
     if (storyPageIdx < 0) {
       storyTaskDone = true;
       const coverBg = (activeStory.pages[0] && activeStory.pages[0].bg) || 'orchard';
-      const coverMain = (activeStory.pages[0] && activeStory.pages[0].mainEmoji) || activeStory.icon;
-      const coverSec = (activeStory.pages[0] && activeStory.pages[0].secEmoji) || '✨';
 
       document.getElementById('story-page-indicator').textContent = 'Sampul';
       document.getElementById('story-progress-bar').style.width = '0%';
@@ -4838,19 +4858,13 @@
       }
       document.getElementById('story-narration-main').textContent = storyTitle;
       document.getElementById('story-narration-sub').classList.add('hidden');
-      document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[coverBg] || 'bg-amber-50'}`;
-      if (sceneEl) sceneEl.innerHTML = STORY_SCENES_SVG[coverBg] || '';
+      setStoryBackdrop(coverBg, false);
       if (bottomPill) bottomPill.classList.add('hidden');
 
       content.innerHTML = `
-        <div class="flex flex-col items-center justify-center gap-4 text-center py-2">
-          <div class="flex items-end justify-center gap-3 story-float">
-            <span class="text-6xl sm:text-7xl drop-shadow-md">${coverMain}</span>
-            <span class="text-7xl sm:text-8xl drop-shadow-lg">${activeStory.icon}</span>
-            <span class="text-5xl sm:text-6xl drop-shadow-md">${coverSec}</span>
-          </div>
-          <h2 class="story-sticker-title font-display text-3xl sm:text-5xl font-extrabold text-amber-400 leading-tight px-3">${storyTitle}</h2>
-          <div class="bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full text-xs sm:text-sm font-black text-slate-700 shadow-sm">${activeStory.pages.length} Adegan Interaktif</div>
+        <div class="flex flex-col items-center justify-end gap-3.5 text-center pt-16 sm:pt-24 pb-2">
+          <h2 class="story-sticker-title font-display text-3xl sm:text-5xl font-extrabold text-amber-300 leading-tight px-3">${storyTitle}</h2>
+          <div class="bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full text-xs sm:text-sm font-black text-slate-700 shadow-sm">${activeStory.icon} ${activeStory.pages.length} Adegan Interaktif</div>
           <button type="button" onclick="navStoryPage(1)" class="btn-3d hud-btn-orange px-9 py-3.5 rounded-full text-white font-display text-xl sm:text-2xl font-extrabold tracking-wide shadow-xl story-pulse-next">MULAI ▶</button>
         </div>`;
 
@@ -4877,8 +4891,7 @@
     if (subText) { sub.textContent = subText; sub.classList.remove('hidden'); }
     else sub.classList.add('hidden');
 
-    document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[page.bg] || 'bg-amber-50'}`;
-    if (sceneEl) sceneEl.innerHTML = STORY_SCENES_SVG[page.bg] || '';
+    setStoryBackdrop(page.bg, page.type !== 'intro' && page.type !== 'end');
 
     const setBottomPrompt = (txt) => {
       if (!bottomPill) return;
