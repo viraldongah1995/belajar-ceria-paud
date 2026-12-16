@@ -218,10 +218,28 @@
     }
     .story-wiggle { animation: storyWiggle 0.45s ease-in-out; }
     @keyframes storyPulseNext {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); transform: scale(1); }
-      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); transform: scale(1.03); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); transform: scale(1); }
+      50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); transform: scale(1.07); }
     }
-    .story-pulse-next { animation: storyPulseNext 1.4s ease-in-out infinite; }
+    .story-pulse-next { animation: storyPulseNext 1.3s ease-in-out infinite; }
+    @keyframes handPointBounce {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-4px, -8px) scale(1.12); }
+    }
+    .hand-hint-anim { animation: handPointBounce 0.9s ease-in-out infinite; }
+    .hud-btn-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.25), inset 0 3px 4px rgba(255, 255, 255, 0.45);
+    }
+    .hud-btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.25), inset 0 3px 4px rgba(255, 255, 255, 0.45);
+    }
+    .story-sticker-title {
+      text-shadow: 0 3px 0 #78350f, -2px -2px 0 #78350f, 2px -2px 0 #78350f, -2px 2px 0 #78350f, 2px 2px 0 #78350f, 0 6px 14px rgba(0,0,0,0.28);
+    }
   </style>
 </head>
 <body class="selection:bg-orange-200">
@@ -571,64 +589,62 @@
       </div>
     </section>
 
-    <!-- 10. LAYAR CERITA INTERAKTIF (ADAPTASI RUANG MURID KEMENDIKDASMEN) -->
-    <section id="screen-story" class="screen space-y-4 max-w-3xl mx-auto">
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-4 py-2 rounded-2xl text-sm font-black shadow-sm">⬅️ Menu</button>
-        <div class="flex-1 max-w-xs mx-2">
-          <div class="flex justify-between text-xs font-black text-slate-600 mb-1">
-            <span id="story-header-title" class="truncate">Cerita Interaktif</span>
-            <span id="story-page-indicator">1 / 5</span>
-          </div>
-          <div class="w-full h-3 bg-white border border-rose-200 rounded-full overflow-hidden">
-            <div id="story-progress-bar" class="h-full bg-gradient-to-r from-rose-400 to-orange-400 rounded-full transition-all duration-300" style="width:20%"></div>
-          </div>
+    <!-- 10. LAYAR CERITA INTERAKTIF (GAYA RUANG MURID KEMENDIKDASMEN) -->
+    <section id="screen-story" class="screen space-y-3 max-w-4xl mx-auto">
+      <!-- Bar Atas Ringkas (Kembali ke Daftar Cerita + Indikator + Rekam Suara Orang Tua) -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="goBackToMenu()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-black shadow-sm">⬅️ Daftar Cerita</button>
+        <div class="flex items-center gap-2">
+          <span id="story-phase-badge" class="bg-amber-400 text-slate-900 px-3 py-1 rounded-full text-xs font-black shadow-sm">📖 Judul</span>
+          <span id="story-page-indicator" class="text-xs font-black text-slate-600 bg-white px-2.5 py-1 rounded-full border border-slate-200">0 / 5</span>
         </div>
-        <button type="button" onclick="speakCurrentStoryPage()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 px-3.5 py-2 rounded-2xl text-sm font-black shadow-sm">🔊 Bacakan</button>
-      </div>
-
-      <!-- Panggung Buku Cerita Interaktif -->
-      <div class="bg-white border-4 border-rose-200 rounded-3xl overflow-hidden shadow-lg">
-        <!-- Badge Fase Belajar -> Bermain -> Berlatih + Titik Halaman -->
-        <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 px-4 py-2.5 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span id="story-phase-badge" class="bg-rose-500 text-white px-3 py-0.5 rounded-full text-xs font-black shadow-sm">📖 Belajar</span>
-            <div id="story-dots" class="flex items-center gap-1.5"></div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="btn-story-rec" onclick="toggleRecordStoryPageAudio()" class="btn-3d bg-white border border-rose-300 text-rose-700 px-2.5 py-1 rounded-xl text-[11px] font-black">🎙️ Rekam Suara Asli</button>
-            <label class="btn-3d cursor-pointer bg-white border border-indigo-300 text-indigo-700 px-2.5 py-1 rounded-xl text-[11px] font-black">
-              📁 Impor Audio
-              <input type="file" accept="audio/*" class="hidden" onchange="importStoryPageAudio(this)">
-            </label>
-          </div>
-        </div>
-
-        <!-- Area Ilustrasi Panggung (Latar SVG Pemandangan Penuh) -->
-        <div id="story-stage-wrap" class="relative min-h-[280px] sm:min-h-[340px] p-4 sm:p-6 flex flex-col items-center justify-center overflow-hidden">
-          <div id="story-stage-bg" class="absolute inset-0 pointer-events-none"></div>
-          <div id="story-stage-scene" class="absolute inset-0 pointer-events-none"></div>
-          <div id="story-stage-content" class="relative z-10 w-full flex flex-col items-center justify-center gap-4"></div>
-        </div>
-
-        <!-- Narasi Bu Guru -->
-        <div class="p-4 sm:p-5 bg-white border-t-2 border-amber-100 space-y-2">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-2xl shrink-0">👩‍🏫</div>
-            <div class="flex-1 min-w-0">
-              <div id="story-narration-main" class="font-display text-lg sm:text-xl font-bold text-slate-800 leading-snug"></div>
-              <div id="story-narration-sub" class="text-sm font-extrabold text-indigo-600 mt-1 hidden"></div>
-              <div id="story-task-status" class="text-xs font-black text-emerald-700 mt-1.5"></div>
-            </div>
-          </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-story-rec" onclick="toggleRecordStoryPageAudio()" class="btn-3d bg-white border border-rose-300 text-rose-700 px-2.5 py-1 rounded-xl text-[11px] font-black">🎙️ Rekam</button>
+          <label class="btn-3d cursor-pointer bg-white border border-indigo-300 text-indigo-700 px-2.5 py-1 rounded-xl text-[11px] font-black">
+            📁 Audio
+            <input type="file" accept="audio/*" class="hidden" onchange="importStoryPageAudio(this)">
+          </label>
         </div>
       </div>
 
-      <!-- Navigasi Halaman Cerita -->
-      <div class="flex items-center justify-between gap-3">
-        <button type="button" id="btn-story-prev" onclick="navStoryPage(-1)" class="btn-3d flex-1 bg-white border-2 border-slate-200 text-slate-700 py-3.5 rounded-2xl text-sm sm:text-base font-black shadow-sm">◀ Sebelumnya</button>
-        <button type="button" id="btn-story-next" onclick="navStoryPage(1)" class="btn-3d flex-1 bg-gradient-to-r from-rose-500 to-orange-500 text-white py-3.5 rounded-2xl text-sm sm:text-base font-black shadow-md">Selanjutnya ▶</button>
+      <!-- Panggung Buku Cerita 16:10 Penuh (4-Corner Glossy HUD + Speech Bubbles + Interactive Props) -->
+      <div id="story-stage-wrap" class="relative w-full min-h-[380px] sm:min-h-[450px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white select-none flex flex-col justify-between">
+        <div id="story-stage-bg" class="absolute inset-0 pointer-events-none"></div>
+        <div id="story-stage-scene" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- HUD Atas (Kiri: Home Judul • Tengah: Titik Halaman • Kanan: Ulang Suara) -->
+        <div class="relative z-20 flex items-center justify-between p-3 sm:p-4 pointer-events-none">
+          <button type="button" onclick="goStoryTitleScreen()" title="Kembali ke Judul Cerita" class="pointer-events-auto btn-3d hud-btn-orange w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white text-xl sm:text-2xl flex items-center justify-center">🏠</button>
+          <div id="story-dots" class="bg-white/85 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm"></div>
+          <button type="button" onclick="speakCurrentStoryPage()" title="Dengarkan Suara" class="pointer-events-auto btn-3d hud-btn-orange w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white text-xl sm:text-2xl flex items-center justify-center">🔊</button>
+        </div>
+
+        <!-- Konten Utama Adegan di Tengah Panggung -->
+        <div id="story-stage-content" class="relative z-10 flex-1 w-full px-4 sm:px-8 py-2 flex flex-col items-center justify-center gap-3"></div>
+
+        <!-- HUD Bawah (Kiri: Panah Hijau Mundur • Tengah: Pill Prompt • Kanan: Panah Hijau Maju) -->
+        <div class="relative z-20 flex items-end justify-between gap-2 p-3 sm:p-4 pointer-events-none">
+          <button type="button" id="btn-story-prev" onclick="navStoryPage(-1)" title="Halaman Sebelumnya" class="pointer-events-auto btn-3d hud-btn-green w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white text-2xl font-black flex items-center justify-center shrink-0">◀</button>
+          <div id="story-bottom-pill" class="hidden max-w-lg bg-slate-900/80 backdrop-blur-sm text-white px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold text-center shadow-lg"></div>
+          <button type="button" id="btn-story-next" onclick="navStoryPage(1)" title="Halaman Berikutnya" class="pointer-events-auto btn-3d hud-btn-green w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white text-2xl font-black flex items-center justify-center shrink-0">▶</button>
+        </div>
+
+        <!-- Modal Zoom Benda (Saat Anak Mengetuk Benda di Adegan) -->
+        <div id="story-zoom-modal" onclick="if(event.target===this)closeStoryZoomModal()" class="hidden absolute inset-0 z-30 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center p-4 gap-3">
+          <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-200 flex items-center justify-center min-w-[180px] min-h-[180px]">
+            <button type="button" onclick="closeStoryZoomModal()" class="btn-3d absolute -top-3 -right-3 w-10 h-10 rounded-full bg-rose-500 border-[3px] border-white text-white font-black text-lg shadow-lg flex items-center justify-center">✕</button>
+            <div id="story-zoom-visual" class="w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center"></div>
+          </div>
+          <div id="story-zoom-label" class="bg-white text-slate-800 px-6 py-2 rounded-full font-display text-xl font-bold shadow-xl"></div>
+        </div>
       </div>
+
+      <!-- Elemen tersembunyi untuk kompatibilitas -->
+      <div id="story-header-title" class="hidden"></div>
+      <div id="story-progress-bar" class="hidden"></div>
+      <div id="story-narration-main" class="hidden"></div>
+      <div id="story-narration-sub" class="hidden"></div>
+      <div id="story-task-status" class="hidden"></div>
     </section>
 
     <!-- 11. LAYAR AREA ORANG TUA (DASHBOARD ANALISIS + PENGATURAN + CLOUD VOICE) -->
@@ -4001,15 +4017,22 @@
         </button>`).join('');
     } else if (currentMenuTab === 'story') {
       grid.innerHTML = INTERACTIVE_STORIES.map(st => `
-        <button type="button" onclick="startStory('${st.id}')" class="btn-3d bg-gradient-to-br ${st.color} border-2 rounded-3xl p-4 text-left shadow-md flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-16 h-16 rounded-2xl bg-white/85 border-2 border-white flex items-center justify-center text-4xl shadow-sm">${st.icon}</div>
-            <span class="bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm">📖 5 Hal</span>
+        <button type="button" onclick="startStory('${st.id}')" class="btn-3d bg-white border-2 border-slate-200 hover:border-amber-400 rounded-2xl overflow-hidden text-left shadow-md flex flex-col justify-between">
+          <div class="relative h-28 sm:h-32 w-full bg-gradient-to-b from-sky-200 to-emerald-100 overflow-hidden flex items-center justify-center">
+            <div class="absolute inset-0 pointer-events-none">${STORY_SCENES_SVG[st.pages[0].bg] || ''}</div>
+            <div class="relative z-10 flex flex-col items-center text-center px-2">
+              <span class="text-4xl sm:text-5xl drop-shadow-md story-float">${st.icon}</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-amber-300 story-sticker-title mt-1 leading-tight">${lang === 'en' ? st.titleEn : st.title}</span>
+            </div>
           </div>
-          <div>
-            <div class="font-display font-bold text-base sm:text-lg text-slate-800 leading-tight">${lang === 'en' ? st.titleEn : st.title}</div>
-            <div class="text-xs font-bold text-slate-600 mt-0.5">${st.desc}</div>
-            <div class="mt-2 inline-flex items-center gap-1 bg-white/80 text-rose-700 text-[10px] font-black px-2.5 py-1 rounded-full">▶ Baca &amp; Main</div>
+          <div class="p-3 space-y-1.5 flex-1">
+            <span class="inline-flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-700 text-[10px] font-black px-2 py-0.5 rounded-full">👆 Interaktif</span>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-800 leading-tight">${lang === 'en' ? st.titleEn : st.title}</div>
+            <div class="text-[11px] font-bold text-slate-500">${st.desc}</div>
+          </div>
+          <div class="bg-amber-50 border-t border-amber-100 px-3 py-2 flex items-center justify-between text-[10px] font-black text-amber-900">
+            <span>Dasar Literasi &amp; PAUD</span>
+            <span>›</span>
           </div>
         </button>`).join('');
     }
@@ -4731,14 +4754,38 @@
   /* =========================================================================
      10. MODE 4: 6 CERITA INTERAKTIF (KEMENDIKDASMEN BELAJAR -> BERMAIN -> BERLATIH)
      ========================================================================= */
-  let activeStory = null, storyPageIdx = 0, storyTaskDone = false;
+  let activeStory = null, storyPageIdx = -1, storyTaskDone = false;
 
   function startStory(storyId) {
     activeStory = INTERACTIVE_STORIES.find(s => s.id === storyId);
     if (!activeStory) return;
-    storyPageIdx = 0;
+    storyPageIdx = -1;
     showScreen('screen-story');
     renderStoryPage();
+  }
+
+  function goStoryTitleScreen() {
+    if (!activeStory) return;
+    storyPageIdx = -1;
+    closeStoryZoomModal();
+    playSfxTap();
+    renderStoryPage();
+  }
+
+  function openStoryZoomModal(item) {
+    const modal = document.getElementById('story-zoom-modal');
+    const vis = document.getElementById('story-zoom-visual');
+    const lbl = document.getElementById('story-zoom-label');
+    if (!modal || !vis || !lbl || !item) return;
+    const lang = getLangMode();
+    vis.innerHTML = renderVisualHtml(item, 'w-32 h-32 sm:w-40 sm:h-40');
+    lbl.textContent = lang === 'en' ? item.en : item.id;
+    modal.classList.remove('hidden');
+  }
+
+  function closeStoryZoomModal() {
+    const modal = document.getElementById('story-zoom-modal');
+    if (modal) modal.classList.add('hidden');
   }
 
   const STORY_SCENES_SVG = {
@@ -4754,25 +4801,8 @@
 
   function renderStoryPage() {
     if (!activeStory) return;
-    const page = activeStory.pages[storyPageIdx];
+    closeStoryZoomModal();
     const lang = getLangMode();
-    storyTaskDone = (page.type === 'intro' || page.type === 'end');
-
-    document.getElementById('story-header-title').textContent = `${activeStory.icon} ${lang === 'en' ? activeStory.titleEn : activeStory.title}`;
-    document.getElementById('story-page-indicator').textContent = `${storyPageIdx + 1} / ${activeStory.pages.length}`;
-    document.getElementById('story-progress-bar').style.width = Math.round(((storyPageIdx + 1) / activeStory.pages.length) * 100) + '%';
-    document.getElementById('story-phase-badge').textContent = page.phase;
-
-    const dotsEl = document.getElementById('story-dots');
-    if (dotsEl) {
-      dotsEl.innerHTML = activeStory.pages.map((_, idx) => `<span class="w-2.5 h-2.5 rounded-full transition-all ${idx === storyPageIdx ? 'bg-rose-500 scale-125' : idx < storyPageIdx ? 'bg-emerald-400' : 'bg-slate-300'}"></span>`).join('');
-    }
-
-    document.getElementById('story-narration-main').textContent = lang === 'en' ? page.en : page.id;
-    const sub = document.getElementById('story-narration-sub');
-    if (lang === 'bilingual') { sub.textContent = page.en; sub.classList.remove('hidden'); }
-    else sub.classList.add('hidden');
-
     const bgMap = {
       orchard: 'bg-gradient-to-b from-sky-200 via-sky-100 to-lime-100',
       living: 'bg-gradient-to-b from-amber-100 to-orange-100',
@@ -4783,71 +4813,173 @@
       garden: 'bg-gradient-to-b from-sky-100 to-emerald-100',
       rainbow: 'bg-gradient-to-b from-sky-100 via-rose-50 to-amber-50'
     };
-    document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[page.bg] || 'bg-amber-50'}`;
+    const dotsEl = document.getElementById('story-dots');
+    const content = document.getElementById('story-stage-content');
+    const bottomPill = document.getElementById('story-bottom-pill');
+    const statusEl = document.getElementById('story-task-status');
     const sceneEl = document.getElementById('story-stage-scene');
+    const storyTitle = lang === 'en' ? activeStory.titleEn : activeStory.title;
+
+    document.getElementById('story-header-title').textContent = `${activeStory.icon} ${storyTitle}`;
+    statusEl.textContent = '';
+
+    // 0. Layar Sampul / MULAI (storyPageIdx === -1)
+    if (storyPageIdx < 0) {
+      storyTaskDone = true;
+      const coverBg = (activeStory.pages[0] && activeStory.pages[0].bg) || 'orchard';
+      const coverMain = (activeStory.pages[0] && activeStory.pages[0].mainEmoji) || activeStory.icon;
+      const coverSec = (activeStory.pages[0] && activeStory.pages[0].secEmoji) || '✨';
+
+      document.getElementById('story-page-indicator').textContent = 'Sampul';
+      document.getElementById('story-progress-bar').style.width = '0%';
+      document.getElementById('story-phase-badge').textContent = '📖 Sampul Cerita';
+      if (dotsEl) {
+        dotsEl.innerHTML = activeStory.pages.map(() => '<span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>').join('');
+      }
+      document.getElementById('story-narration-main').textContent = storyTitle;
+      document.getElementById('story-narration-sub').classList.add('hidden');
+      document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[coverBg] || 'bg-amber-50'}`;
+      if (sceneEl) sceneEl.innerHTML = STORY_SCENES_SVG[coverBg] || '';
+      if (bottomPill) bottomPill.classList.add('hidden');
+
+      content.innerHTML = `
+        <div class="flex flex-col items-center justify-center gap-4 text-center py-2">
+          <div class="flex items-end justify-center gap-3 story-float">
+            <span class="text-6xl sm:text-7xl drop-shadow-md">${coverMain}</span>
+            <span class="text-7xl sm:text-8xl drop-shadow-lg">${activeStory.icon}</span>
+            <span class="text-5xl sm:text-6xl drop-shadow-md">${coverSec}</span>
+          </div>
+          <h2 class="story-sticker-title font-display text-3xl sm:text-5xl font-extrabold text-amber-400 leading-tight px-3">${storyTitle}</h2>
+          <div class="bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full text-xs sm:text-sm font-black text-slate-700 shadow-sm">${activeStory.pages.length} Adegan Interaktif</div>
+          <button type="button" onclick="navStoryPage(1)" class="btn-3d hud-btn-orange px-9 py-3.5 rounded-full text-white font-display text-xl sm:text-2xl font-extrabold tracking-wide shadow-xl story-pulse-next">MULAI ▶</button>
+        </div>`;
+
+      updateStoryNavButtons();
+      speakCurrentStoryPage();
+      return;
+    }
+
+    const page = activeStory.pages[storyPageIdx];
+    storyTaskDone = (page.type === 'intro' || page.type === 'end');
+
+    document.getElementById('story-page-indicator').textContent = `${storyPageIdx + 1} / ${activeStory.pages.length}`;
+    document.getElementById('story-progress-bar').style.width = Math.round(((storyPageIdx + 1) / activeStory.pages.length) * 100) + '%';
+    document.getElementById('story-phase-badge').textContent = page.phase;
+
+    if (dotsEl) {
+      dotsEl.innerHTML = activeStory.pages.map((_, idx) => `<span class="w-2.5 h-2.5 rounded-full transition-all ${idx === storyPageIdx ? 'bg-orange-500 scale-125' : idx < storyPageIdx ? 'bg-emerald-500' : 'bg-slate-300'}"></span>`).join('');
+    }
+
+    const mainText = lang === 'en' ? page.en : page.id;
+    const subText = lang === 'bilingual' ? page.en : '';
+    document.getElementById('story-narration-main').textContent = mainText;
+    const sub = document.getElementById('story-narration-sub');
+    if (subText) { sub.textContent = subText; sub.classList.remove('hidden'); }
+    else sub.classList.add('hidden');
+
+    document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[page.bg] || 'bg-amber-50'}`;
     if (sceneEl) sceneEl.innerHTML = STORY_SCENES_SVG[page.bg] || '';
 
-    const content = document.getElementById('story-stage-content');
-    const statusEl = document.getElementById('story-task-status');
-    statusEl.textContent = '';
+    const setBottomPrompt = (txt) => {
+      if (!bottomPill) return;
+      if (!txt) { bottomPill.classList.add('hidden'); return; }
+      bottomPill.textContent = txt;
+      bottomPill.classList.remove('hidden');
+    };
+
+    const renderCharacterBubble = (emojiMain, emojiSec = '') => `
+      <div class="w-full max-w-2xl flex items-center justify-center gap-3 sm:gap-4">
+        <button type="button" onclick="this.classList.add('story-wiggle'); setTimeout(()=>this.classList.remove('story-wiggle'), 500); playSfxTap(); speakCurrentStoryPage();" class="btn-3d shrink-0 bg-white/80 backdrop-blur-sm border-2 border-white rounded-3xl px-3 py-2 shadow-md flex items-center gap-1 story-float" title="Ketuk karakter untuk mendengar suara">
+          <span class="text-5xl sm:text-6xl">${emojiMain}</span>
+          ${emojiSec ? `<span class="text-3xl sm:text-4xl">${emojiSec}</span>` : ''}
+        </button>
+        <div onclick="playSfxTap(); speakCurrentStoryPage();" class="cursor-pointer relative bg-white rounded-3xl px-4 sm:px-5 py-3 shadow-lg border-2 border-white/95 max-w-md text-left">
+          <div class="font-display text-base sm:text-lg font-bold text-slate-800 leading-snug">${mainText}</div>
+          ${subText ? `<div class="text-xs font-extrabold text-indigo-600 mt-1">${subText}</div>` : ''}
+        </div>
+      </div>`;
 
     if (page.type === 'intro' || page.type === 'end') {
       content.innerHTML = `
-        <button type="button" onclick="this.classList.add('story-wiggle'); setTimeout(()=>this.classList.remove('story-wiggle'), 500); playSfxTap(); speakCurrentStoryPage();" class="btn-3d bg-white/85 backdrop-blur-sm border-4 border-white rounded-3xl px-8 py-5 shadow-xl flex items-center gap-6 story-float">
-          <span class="text-7xl sm:text-8xl">${page.mainEmoji}</span>
-          <span class="text-6xl sm:text-7xl">${page.secEmoji}</span>
-        </button>
-        <div class="bg-white/90 px-4 py-1.5 rounded-full text-xs font-black text-rose-600 shadow-sm">👆 Ketuk karakter untuk mendengar suara lagi!</div>`;
+        ${renderCharacterBubble(page.mainEmoji, page.secEmoji)}
+        <div class="flex items-center justify-center gap-5 py-2">
+          <span class="text-7xl sm:text-8xl drop-shadow-lg story-float">${page.mainEmoji}</span>
+          <span class="text-6xl sm:text-7xl drop-shadow-md story-float" style="animation-delay:0.35s">${page.secEmoji}</span>
+        </div>`;
+      setBottomPrompt(page.type === 'end' ? '🌟 Cerita selesai! Ketuk 🌟 di kanan bawah' : '👆 Ketuk karakter untuk suara • Ketuk ▶ lanjut');
     } else if (page.type === 'collect') {
       let collected = 0;
       const countWordsId = ['', 'Satu!', 'Dua!', 'Tiga!', 'Empat!', 'Lima!'];
       const countWordsEn = ['', 'One!', 'Two!', 'Three!', 'Four!', 'Five!'];
       const btns = Array.from({ length: page.count }, (_, idx) => `
-        <button type="button" class="story-collect-btn btn-3d bg-white/95 border-4 border-amber-300 rounded-3xl w-20 h-20 sm:w-24 sm:h-24 text-5xl sm:text-6xl flex items-center justify-center shadow-lg story-float" style="animation-delay:${idx * 0.25}s">${page.targetEmoji}</button>
+        <button type="button" class="story-collect-btn relative btn-3d bg-white/95 border-[3px] border-amber-300 rounded-3xl w-18 h-18 sm:w-22 sm:h-22 p-3 text-5xl sm:text-6xl flex items-center justify-center shadow-lg story-float" style="animation-delay:${idx * 0.25}s">
+          ${page.targetEmoji}
+          ${idx === 0 ? '<span class="story-hand-hint hand-hint-anim absolute -bottom-3 -right-2 text-2xl sm:text-3xl pointer-events-none select-none">👆</span>' : ''}
+        </button>
       `).join('');
+      const slots = Array.from({ length: page.count }, (_, idx) => `
+        <div id="story-slot-${idx}" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border-2 border-dashed border-emerald-400 bg-white/60 flex items-center justify-center text-2xl transition-all"></div>
+      `).join('');
+
       content.innerHTML = `
-        <div class="flex flex-wrap justify-center gap-4">${btns}</div>
-        <div class="bg-white/90 border-2 border-emerald-200 rounded-2xl px-5 py-2.5 shadow-md flex items-center gap-3 mt-1">
-          <span id="story-basket-icon" class="text-4xl sm:text-5xl">${page.basketEmoji}</span>
-          <div id="story-collect-pips" class="flex items-center gap-1.5 text-xl">${Array.from({ length: page.count }, () => '☆').join('')}</div>
-          <span id="story-collect-cnt" class="text-base font-black text-emerald-700">0 / ${page.count}</span>
+        ${renderCharacterBubble(activeStory.icon)}
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4">${btns}</div>
+        <div class="relative bg-white/90 border-2 border-emerald-200 rounded-2xl px-4 py-2 shadow-md flex items-center gap-2.5">
+          <span id="story-basket-icon" class="text-3xl sm:text-4xl">${page.basketEmoji}</span>
+          <div id="story-collect-slots" class="flex items-center gap-1.5">${slots}</div>
+          <span id="story-collect-badge" class="hidden w-7 h-7 rounded-full bg-emerald-500 border-2 border-white text-white text-sm font-black flex items-center justify-center shadow-sm">✓</span>
         </div>`;
+      setBottomPrompt(`👆 Ketuk semua ${page.targetEmoji} (${collected}/${page.count})`);
+
       content.querySelectorAll('.story-collect-btn').forEach(b => {
         b.onclick = () => {
           if (b.dataset.done === '1') return;
           b.dataset.done = '1';
+          content.querySelectorAll('.story-hand-hint').forEach(h => h.remove());
+          const slotEl = document.getElementById(`story-slot-${collected}`);
           collected++;
           playSfxTap();
           b.classList.remove('story-float');
           b.classList.add('opacity-20', 'scale-75', 'pointer-events-none');
+          if (slotEl) {
+            slotEl.textContent = page.targetEmoji;
+            slotEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center justify-center text-2xl anim-pop shadow-sm';
+          }
           const basket = document.getElementById('story-basket-icon');
           if (basket) {
             basket.classList.remove('story-wiggle');
             void basket.offsetWidth;
             basket.classList.add('story-wiggle');
           }
-          const pips = document.getElementById('story-collect-pips');
-          if (pips) pips.textContent = '⭐'.repeat(collected) + '☆'.repeat(Math.max(0, page.count - collected));
-          document.getElementById('story-collect-cnt').textContent = `${collected} / ${page.count}`;
+          setBottomPrompt(`👆 Ketuk semua ${page.targetEmoji} (${collected}/${page.count})`);
           speak(countWordsId[collected] || String(collected), countWordsEn[collected] || String(collected), 'vocab');
           if (collected >= page.count) {
             storyTaskDone = true;
             playSfxCorrect();
             launchConfetti();
-            statusEl.textContent = '✅ Hebat! Semua sudah terkumpul! Ketuk tombol Selanjutnya.';
+            const badge = document.getElementById('story-collect-badge');
+            if (badge) badge.classList.remove('hidden');
+            statusEl.textContent = '✅ Hebat! Semua sudah terkumpul!';
+            setBottomPrompt('✅ Hebat! Semua terkumpul! Ketuk ▶');
             updateStoryNavButtons();
           }
         };
       });
     } else if (page.type === 'tap_all') {
       const tapped = new Set();
-      content.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.items.map((it, i) => `
-        <button type="button" data-idx="${i}" class="story-tap-btn relative btn-3d bg-white/95 border-[3px] border-amber-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md">
-          <span class="story-tap-badge absolute -top-2 -right-2 bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm">Ketuk!</span>
-          ${renderVisualHtml(it, 'w-16 h-16 sm:w-20 sm:h-20')}
-        </button>`).join('')}</div>`;
+      content.innerHTML = `
+        ${renderCharacterBubble(activeStory.icon)}
+        <div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.items.map((it, i) => `
+          <button type="button" data-idx="${i}" class="story-tap-btn relative btn-3d bg-white/95 border-[3px] border-amber-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md">
+            <span class="story-tap-badge absolute -top-2 -right-2 bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm">Ketuk!</span>
+            ${renderVisualHtml(it, 'w-16 h-16 sm:w-20 sm:h-20')}
+            ${i === 0 ? '<span class="story-hand-hint hand-hint-anim absolute -bottom-3 -right-2 text-2xl pointer-events-none select-none">👆</span>' : ''}
+          </button>`).join('')}</div>`;
+      setBottomPrompt(`👆 Ketuk semua benda (0/${page.items.length})`);
+
       content.querySelectorAll('.story-tap-btn').forEach(b => {
         b.onclick = () => {
+          content.querySelectorAll('.story-hand-hint').forEach(h => h.remove());
           const i = parseInt(b.dataset.idx, 10);
           const it = page.items[i];
           tapped.add(i);
@@ -4855,23 +4987,31 @@
           const badge = b.querySelector('.story-tap-badge');
           if (badge) {
             badge.textContent = '✓';
-            badge.className = 'story-tap-badge absolute -top-2 -right-2 bg-emerald-500 text-white w-6 h-6 rounded-full text-xs font-black flex items-center justify-center shadow-sm';
+            badge.className = 'story-tap-badge absolute -top-2 -right-2 bg-emerald-500 border-2 border-white text-white w-7 h-7 rounded-full text-xs font-black flex items-center justify-center shadow-sm';
           }
+          openStoryZoomModal(it);
           statusEl.textContent = `💬 ${lang === 'en' ? it.en : it.id}`;
           speak(it.id, it.en, 'story');
           if (tapped.size === page.items.length) {
             storyTaskDone = true;
             statusEl.textContent = `💬 ${lang === 'en' ? it.en : it.id} — ✅ Semua benda sudah diketuk!`;
+            setBottomPrompt('✅ Semua benda sudah dilihat! Ketuk ▶');
             updateStoryNavButtons();
+          } else {
+            setBottomPrompt(`👆 Ketuk benda lainnya (${tapped.size}/${page.items.length})`);
           }
         };
       });
     } else if (page.type === 'choice') {
-      content.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.options.map((o, i) => `
-        <button type="button" data-idx="${i}" class="story-ch-btn btn-3d bg-white/95 border-[3px] border-rose-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md">
-          ${renderVisualHtml(o, 'w-16 h-16 sm:w-20 sm:h-20')}
-          <span class="text-xs sm:text-sm font-black text-slate-700">${lang === 'en' ? o.en : o.id}</span>
-        </button>`).join('')}</div>`;
+      content.innerHTML = `
+        ${renderCharacterBubble(activeStory.icon)}
+        <div class="grid grid-cols-3 gap-3 w-full max-w-lg">${page.options.map((o, i) => `
+          <button type="button" data-idx="${i}" class="story-ch-btn relative btn-3d bg-white/95 border-[3px] border-rose-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md">
+            ${renderVisualHtml(o, 'w-16 h-16 sm:w-20 sm:h-20')}
+            <span class="text-xs sm:text-sm font-black text-slate-700">${lang === 'en' ? o.en : o.id}</span>
+          </button>`).join('')}</div>`;
+      setBottomPrompt('🤔 Pilih jawaban yang paling tepat!');
+
       content.querySelectorAll('.story-ch-btn').forEach(b => {
         b.onclick = () => {
           const o = page.options[parseInt(b.dataset.idx, 10)];
@@ -4881,7 +5021,11 @@
             playSfxCorrect();
             launchConfetti();
             b.classList.add('border-emerald-500', 'bg-emerald-50', 'anim-pop');
-            statusEl.textContent = '🎉 Jawaban benar! Ketuk tombol Selanjutnya.';
+            if (!b.querySelector('.story-ch-check')) {
+              b.insertAdjacentHTML('beforeend', '<span class="story-ch-check absolute -top-2 -right-2 w-7 h-7 rounded-full bg-emerald-500 border-2 border-white text-white text-xs font-black flex items-center justify-center shadow-sm">✓</span>');
+            }
+            statusEl.textContent = '🎉 Jawaban benar! Ketuk tombol ▶.';
+            setBottomPrompt('🎉 Benar sekali! Ketuk ▶');
             speak('Benar sekali!', 'That is right!', 'praise', 'praise');
             updateStoryNavButtons();
           } else {
@@ -4899,15 +5043,37 @@
   }
 
   function updateStoryNavButtons() {
-    document.getElementById('btn-story-prev').disabled = storyPageIdx === 0;
+    const prevBtn = document.getElementById('btn-story-prev');
     const nextBtn = document.getElementById('btn-story-next');
-    const isLast = storyPageIdx === activeStory.pages.length - 1;
-    nextBtn.textContent = isLast ? '🌟 Selesai!' : 'Selanjutnya ▶';
-    nextBtn.classList.toggle('story-pulse-next', Boolean(storyTaskDone));
+    if (!prevBtn || !nextBtn || !activeStory) return;
+
+    if (storyPageIdx < 0) {
+      prevBtn.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      nextBtn.classList.remove('story-pulse-next');
+      return;
+    }
+
+    prevBtn.classList.remove('hidden');
+    prevBtn.disabled = false;
+
+    if (!storyTaskDone) {
+      nextBtn.classList.add('hidden');
+      nextBtn.classList.remove('story-pulse-next');
+    } else {
+      const isLast = storyPageIdx === activeStory.pages.length - 1;
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = isLast ? '🌟' : '▶';
+      nextBtn.classList.add('story-pulse-next');
+    }
   }
 
   function speakCurrentStoryPage() {
     if (!activeStory) return;
+    if (storyPageIdx < 0) {
+      speak(activeStory.title, activeStory.titleEn, 'story', `story_${activeStory.id}_title`);
+      return;
+    }
     const page = activeStory.pages[storyPageIdx];
     const slotKey = `story_${activeStory.id}_${storyPageIdx}`;
     speak(page.id, page.en, 'story', slotKey);
@@ -4915,7 +5081,7 @@
 
   function navStoryPage(dir) {
     if (!activeStory) return;
-    if (dir > 0 && !storyTaskDone) {
+    if (dir > 0 && storyPageIdx >= 0 && !storyTaskDone) {
       showToast('✨ Selesaikan aktivitas di halaman ini dulu ya!');
       return;
     }
@@ -4928,7 +5094,7 @@
       openCelebrateModal('Cerita Selesai!', `Kamu mendapat +3 ⭐ dari ${activeStory.title}`, () => startStory(activeStory.id));
       return;
     }
-    storyPageIdx = Math.max(0, Math.min(activeStory.pages.length - 1, storyPageIdx + dir));
+    storyPageIdx = Math.max(-1, Math.min(activeStory.pages.length - 1, storyPageIdx + dir));
     renderStoryPage();
   }
 
