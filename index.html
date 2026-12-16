@@ -1457,6 +1457,32 @@
     return pendingPhotoFetches[wikiTitle];
   }
 
+  const GEMINI_STICKER_MAP = {
+    '🐒': 'char_kapo.jpg',
+    '🐻': 'char_beruang.jpg',
+    '🐰': 'char_kelinci.jpg',
+    '👴': 'char_kakek.jpg',
+    '🛋️': 'item_sofa.jpg',
+    '📺': 'item_tv.jpg',
+    '💡': 'item_lampu.jpg',
+    '🛏️': 'item_kasur.jpg',
+    '🥦': 'item_brokoli.jpg',
+    '🌧️': 'item_awan.jpg',
+    '🐮': 'item_sapi.jpg',
+    '🐔': 'item_ayam.jpg'
+  };
+
+  function renderStoryStickerHtml(emoji, sizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
+    const imgSrc = GEMINI_STICKER_MAP[emoji];
+    if (imgSrc) {
+      return `<div class="${sizeClass} mx-auto rounded-2xl overflow-hidden bg-white flex items-center justify-center"><img src="${imgSrc}" alt="${emoji}" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"><span class="hidden text-5xl sm:text-6xl select-none">${emoji}</span></div>`;
+    }
+    if (typeof CUSTOM_STORYBOOK_SVGS !== 'undefined' && CUSTOM_STORYBOOK_SVGS[emoji]) {
+      return `<div class="${sizeClass} mx-auto p-1 flex items-center justify-center">${CUSTOM_STORYBOOK_SVGS[emoji]}</div>`;
+    }
+    return `<div class="${sizeClass} mx-auto flex items-center justify-center text-5xl sm:text-6xl select-none">${emoji}</div>`;
+  }
+
   let visualElSeq = 0;
   function renderVisualHtml(item, sizeClass = 'w-28 h-28 sm:w-36 sm:h-36') {
     const key = item.svgKey || item.e;
@@ -1465,6 +1491,9 @@
     }
     if (item.letterVal) {
       return `<div class="${sizeClass} mx-auto">${makeLetterCardHtml(item.letterVal, item.e)}</div>`;
+    }
+    if (!item.svgKey && GEMINI_STICKER_MAP[item.e]) {
+      return renderStoryStickerHtml(item.e, sizeClass);
     }
     if (CUSTOM_STORYBOOK_SVGS[key]) {
       return `<div class="${sizeClass} mx-auto p-1.5 flex items-center justify-center">${CUSTOM_STORYBOOK_SVGS[key]}</div>`;
@@ -4840,7 +4869,12 @@
     const setStoryBackdrop = (bgKey, dimForPlay) => {
       document.getElementById('story-stage-bg').className = `absolute inset-0 pointer-events-none ${bgMap[bgKey] || 'bg-amber-50'}`;
       if (!sceneEl) return;
-      const imgSrc = (bgKey === 'rainbow') ? 'story_rainbow.jpg' : (STORY_COVER_IMAGES[activeStory.id] || '');
+      const roomImgMap = {
+        rainbow: 'story_rainbow.jpg',
+        bedroom: 'story_bedroom.jpg',
+        kitchen: 'story_kitchen.jpg'
+      };
+      const imgSrc = roomImgMap[bgKey] || STORY_COVER_IMAGES[activeStory.id] || '';
       const overlayCls = dimForPlay ? 'bg-white/25 backdrop-blur-[1px]' : 'bg-gradient-to-t from-slate-900/50 via-slate-900/15 to-transparent';
       sceneEl.innerHTML = `${STORY_SCENES_SVG[bgKey] || ''}${imgSrc ? `<img src="${imgSrc}" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />` : ''}<div class="absolute inset-0 ${overlayCls}"></div>`;
     };
@@ -4902,9 +4936,9 @@
 
     const renderCharacterBubble = (emojiMain, emojiSec = '') => `
       <div class="w-full max-w-2xl flex items-center justify-center gap-3 sm:gap-4">
-        <button type="button" onclick="this.classList.add('story-wiggle'); setTimeout(()=>this.classList.remove('story-wiggle'), 500); playSfxTap(); speakCurrentStoryPage();" class="btn-3d shrink-0 bg-white/80 backdrop-blur-sm border-2 border-white rounded-3xl px-3 py-2 shadow-md flex items-center gap-1 story-float" title="Ketuk karakter untuk mendengar suara">
-          <span class="text-5xl sm:text-6xl">${emojiMain}</span>
-          ${emojiSec ? `<span class="text-3xl sm:text-4xl">${emojiSec}</span>` : ''}
+        <button type="button" onclick="this.classList.add('story-wiggle'); setTimeout(()=>this.classList.remove('story-wiggle'), 500); playSfxTap(); speakCurrentStoryPage();" class="btn-3d shrink-0 bg-white/90 backdrop-blur-sm border-2 border-white rounded-3xl p-2 shadow-md flex items-center gap-1.5 story-float" title="Ketuk karakter untuk mendengar suara">
+          ${renderStoryStickerHtml(emojiMain, 'w-14 h-14 sm:w-16 sm:h-16')}
+          ${emojiSec ? renderStoryStickerHtml(emojiSec, 'w-10 h-10 sm:w-12 sm:h-12') : ''}
         </button>
         <div onclick="playSfxTap(); speakCurrentStoryPage();" class="cursor-pointer relative bg-white rounded-3xl px-4 sm:px-5 py-3 shadow-lg border-2 border-white/95 max-w-md text-left">
           <div class="font-display text-base sm:text-lg font-bold text-slate-800 leading-snug">${mainText}</div>
@@ -4916,8 +4950,8 @@
       content.innerHTML = `
         ${renderCharacterBubble(page.mainEmoji, page.secEmoji)}
         <div class="flex items-center justify-center gap-5 py-2">
-          <span class="text-7xl sm:text-8xl drop-shadow-lg story-float">${page.mainEmoji}</span>
-          <span class="text-6xl sm:text-7xl drop-shadow-md story-float" style="animation-delay:0.35s">${page.secEmoji}</span>
+          <div class="bg-white/95 p-2 rounded-3xl shadow-xl border-4 border-white story-float">${renderStoryStickerHtml(page.mainEmoji, 'w-24 h-24 sm:w-32 sm:h-32')}</div>
+          <div class="bg-white/95 p-2 rounded-3xl shadow-lg border-4 border-white story-float" style="animation-delay:0.35s">${renderStoryStickerHtml(page.secEmoji, 'w-20 h-20 sm:w-28 sm:h-28')}</div>
         </div>`;
       setBottomPrompt(page.type === 'end' ? '🌟 Cerita selesai! Ketuk 🌟 di kanan bawah' : '👆 Ketuk karakter untuk suara • Ketuk ▶ lanjut');
     } else if (page.type === 'collect') {
@@ -4925,8 +4959,8 @@
       const countWordsId = ['', 'Satu!', 'Dua!', 'Tiga!', 'Empat!', 'Lima!'];
       const countWordsEn = ['', 'One!', 'Two!', 'Three!', 'Four!', 'Five!'];
       const btns = Array.from({ length: page.count }, (_, idx) => `
-        <button type="button" class="story-collect-btn relative btn-3d bg-white/95 border-[3px] border-amber-300 rounded-3xl w-18 h-18 sm:w-22 sm:h-22 p-3 text-5xl sm:text-6xl flex items-center justify-center shadow-lg story-float" style="animation-delay:${idx * 0.25}s">
-          ${page.targetEmoji}
+        <button type="button" class="story-collect-btn relative btn-3d bg-white/95 border-[3px] border-amber-300 rounded-3xl w-20 h-20 sm:w-24 sm:h-24 p-2 flex items-center justify-center shadow-lg story-float" style="animation-delay:${idx * 0.25}s">
+          ${renderStoryStickerHtml(page.targetEmoji, 'w-14 h-14 sm:w-16 sm:h-16')}
           ${idx === 0 ? '<span class="story-hand-hint hand-hint-anim absolute -bottom-3 -right-2 text-2xl sm:text-3xl pointer-events-none select-none">👆</span>' : ''}
         </button>
       `).join('');
@@ -4938,7 +4972,7 @@
         ${renderCharacterBubble(activeStory.icon)}
         <div class="flex flex-wrap justify-center gap-3 sm:gap-4">${btns}</div>
         <div class="relative bg-white/90 border-2 border-emerald-200 rounded-2xl px-4 py-2 shadow-md flex items-center gap-2.5">
-          <span id="story-basket-icon" class="text-3xl sm:text-4xl">${page.basketEmoji}</span>
+          <div id="story-basket-icon" class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center">${renderStoryStickerHtml(page.basketEmoji, 'w-10 h-10 sm:w-12 sm:h-12')}</div>
           <div id="story-collect-slots" class="flex items-center gap-1.5">${slots}</div>
           <span id="story-collect-badge" class="hidden w-7 h-7 rounded-full bg-emerald-500 border-2 border-white text-white text-sm font-black flex items-center justify-center shadow-sm">✓</span>
         </div>`;
@@ -4955,8 +4989,8 @@
           b.classList.remove('story-float');
           b.classList.add('opacity-20', 'scale-75', 'pointer-events-none');
           if (slotEl) {
-            slotEl.textContent = page.targetEmoji;
-            slotEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center justify-center text-2xl anim-pop shadow-sm';
+            slotEl.innerHTML = renderStoryStickerHtml(page.targetEmoji, 'w-8 h-8 sm:w-10 sm:h-10');
+            slotEl.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center justify-center p-1 anim-pop shadow-sm';
           }
           const basket = document.getElementById('story-basket-icon');
           if (basket) {
