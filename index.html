@@ -794,7 +794,10 @@
             <div>
               <label class="text-xs font-black text-slate-700 block mb-1">Karakter Suara Guru:</label>
               <select id="gemini-tts-voice" onchange="onCloudTtsSettingChange()" class="w-full bg-slate-50 border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-black">
-                <option value="Sulafat">👩‍🏫 Sulafat — Hangat &amp; Keibuan (Disarankan)</option>
+                <option value="id-id-tutor-1">🇮🇩 Ibu Guru PAUD (Indonesia Asli — Hangat &amp; Lembut, Disarankan)</option>
+                <option value="id-id-storyteller-1">🇮🇩 Kakak Pendongeng (Indonesia Asli — Ceria &amp; Alami)</option>
+                <option value="id-id-podcaster-2">🇮🇩 Bunda Ramah (Indonesia Asli — Tenang &amp; Mengayomi)</option>
+                <option value="Sulafat">👩‍🏫 Sulafat — Hangat &amp; Keibuan (Multibahasa)</option>
                 <option value="Aoede">🌸 Aoede — Lembut &amp; Bercerita</option>
                 <option value="Kore">🌟 Kore — Jelas &amp; Ramah</option>
                 <option value="Leda">🎀 Leda — Muda &amp; Ceria</option>
@@ -1110,7 +1113,7 @@
       cloudTtsProvider: 'none', // 'none' | 'gemini'
       cloudTtsKey: '',
       geminiModel: 'gemini-3.8-flash-lite-tts',
-      geminiVoice: 'Sulafat',
+      geminiVoice: 'id-id-tutor-1',
       aiQuotaScope: 'stories_praise', // 'stories_praise' | 'cache_only' | 'all'
       aiDailyCap: 60,
       aiQuotaDate: '',
@@ -2853,8 +2856,16 @@
         let chosen = prefName ? voices.find(v => v.name === prefName) : null;
         if (!chosen) {
           const prefix = lang.slice(0, 2).toLowerCase();
-          chosen = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix) && /enhanced|premium|natural|damayanti/i.test(v.name))
-                || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+          const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+          if (prefix === 'id') {
+            chosen = langVoices.find(v => /gadis|damayanti/i.test(v.name) && /enhanced|premium|natural|online/i.test(v.name))
+                  || langVoices.find(v => /gadis|damayanti|google bahasa indonesia/i.test(v.name))
+                  || langVoices.find(v => !/ardi|andika|\bmale\b/i.test(v.name))
+                  || langVoices[0];
+          } else {
+            chosen = langVoices.find(v => /enhanced|premium|natural|samantha|ava|allison/i.test(v.name))
+                  || langVoices[0];
+          }
         }
         if (chosen) u.voice = chosen;
         u.onend = () => resolve();
@@ -3754,7 +3765,7 @@
     setVal('cloud-tts-provider', s.cloudTtsProvider || 'none');
     setVal('cloud-tts-key', s.cloudTtsKey || '');
     setVal('gemini-tts-model', s.geminiModel || 'gemini-3.8-flash-lite-tts');
-    setVal('gemini-tts-voice', s.geminiVoice || 'Sulafat');
+    setVal('gemini-tts-voice', s.geminiVoice || 'id-id-tutor-1');
     setVal('ai-quota-scope', s.aiQuotaScope || 'stories_praise');
     setVal('ai-daily-cap', String(s.aiDailyCap || 60));
     updateQuotaUI();
